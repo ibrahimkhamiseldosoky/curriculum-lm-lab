@@ -22,6 +22,11 @@ from ..evaluation.metrics import ExposureTracker, current_rss_mb
 from ..evaluation.validation import evaluate
 from ..model.transformer import GPT, GPTConfig
 from ..samplers import build_sampler
+from ..samplers.probes import (
+    DEFAULT_MIN_PROBE_BLOCKS_PER_BUCKET,
+    probe_set_fingerprint,
+    validate_probe_sets,
+)
 from .checkpoint import capture_rng_state, load_checkpoint, restore_rng_state, save_checkpoint
 from .optimizer import build_optimizer
 from .scheduler import build_scheduler
@@ -153,8 +158,15 @@ class Trainer:
         self.grad_accum = int(batch_cfg["grad_accum_steps"])
         self.tokens_per_step = self.micro_batch_size * self.grad_accum * self.context_length
         max_tokens = int(self.training["budget"]["max_tokens"])
+        if max_tokens < self.tokens_per_step:
+            raise ValueError(
+                f"budget.max_tokens ({max_tokens}) is smaller than one full step "
+                f"({self.tokens_per_step} = micro_batch_size {self.micro_batch_size} x "
+                f"grad_accum_steps {self.grad_accum} x context_length {self.context_length})"
+            )
         self.max_tokens = max_tokens
-        self.total_steps = max(1, max_tokens // self.tokens_per_step)
+        self.total_steps = max_tokens // self.tokens_per_step
+        self.planned_tokens = self.total_steps * self.tokens_per_step
         self.effective_batch_tokens = self.tokens_per_step
 
         # ---- optimizer / scheduler / scaler ----
@@ -167,8 +179,25 @@ class Trainer:
         self.sampler = build_sampler(cfg["sampler"], num_examples=self.train_blocks.num_blocks, seed=self.seed)
         self.tracker = ExposureTracker(self.train_blocks.num_blocks)
 
-        # ---- logging cadence ----
+        # ---- probe sets: train-only, fixed, never used for gradient updates ----
         eval_cfg = self.training["evaluation"]
+        self.min_probe_blocks = int(
+            eval_cfg.get("min_probe_blocks_per_bucket", DEFAULT_MIN_PROBE_BLOCKS_PER_BUCKET)
+        )
+        raw_probes = self.sampler.probe_sets()
+        self.probe_sets: Dict[str, np.ndarray] = {}
+        self.probe_mask: Optional[np.ndarray] = None
+        self.probe_fingerprint: Optional[str] = None
+        if raw_probes is not None:
+            self.probe_sets = validate_probe_sets(
+                raw_probes, self.train_blocks.num_blocks, self.min_probe_blocks
+            )
+            self.probe_mask = np.zeros(self.train_blocks.num_blocks, dtype=bool)
+            for ids in self.probe_sets.values():
+                self.probe_mask[ids] = True
+            self.probe_fingerprint = probe_set_fingerprint(self.probe_sets)
+
+        # ---- logging cadence ----
         ckpt_cfg = self.training["checkpoint"]
         log_cfg = self.training["logging"]
         self.eval_interval = int(eval_cfg["interval_tokens"])
@@ -212,10 +241,19 @@ class Trainer:
         else:
             self._write_run_metadata()
         self.log.info(
-            "run_dir=%s device=%s precision=%s params=%d tokens/step=%d total_steps=%d max_tokens=%d",
+            "run_dir=%s device=%s precision=%s params=%d tokens/step=%d total_steps=%d "
+            "max_tokens=%d planned_tokens=%d unused_budget_tokens=%d",
             self.run_dir, self.device, self.precision, self.param_count,
             self.tokens_per_step, self.total_steps, self.max_tokens,
+            self.planned_tokens, self.max_tokens - self.planned_tokens,
         )
+        if self.probe_fingerprint is not None:
+            self.log.info(
+                "probe sets: %d buckets, sizes=%s, sha1=%s (excluded from gradient updates)",
+                len(self.probe_sets),
+                {k: int(len(v)) for k, v in self.probe_sets.items()},
+                self.probe_fingerprint,
+            )
 
     # ------------------------------------------------------------------ setup
     def _setup_logger(self) -> logging.Logger:
@@ -287,6 +325,18 @@ class Trainer:
             raise ValueError(
                 f"Checkpoint sampler '{saved_sampler_type}' != configured sampler '{self.cfg['sampler']['type']}'"
             )
+        saved_total_steps = ckpt.get("total_steps", ckpt.get("trainer_state", {}).get("total_steps"))
+        if saved_total_steps is not None and int(saved_total_steps) != self.total_steps:
+            raise ValueError(
+                f"Checkpoint total_steps ({saved_total_steps}) != configured total_steps "
+                f"({self.total_steps}); the learning-rate schedule needs the same budget"
+            )
+        saved_probe = ckpt.get("probe_sets_sha1")
+        if saved_probe != self.probe_fingerprint:
+            raise ValueError(
+                f"Checkpoint probe_sets_sha1 ({saved_probe}) != current probe sets "
+                f"({self.probe_fingerprint}); probe sets must stay fixed across resume"
+            )
         self.model.load_state_dict(ckpt["model"])
         self.model.to(self.device)
         self.optimizer.load_state_dict(ckpt["optimizer"])
@@ -338,12 +388,17 @@ class Trainer:
             "rng": capture_rng_state(),
             "step": self.step,
             "tokens_seen": self.tokens_seen,
+            "total_steps": self.total_steps,
+            "max_tokens": self.max_tokens,
+            "probe_sets_sha1": self.probe_fingerprint,
             "config": self.cfg,
             "model_config": self.model_cfg.to_dict(),
             "trainer_state": {
                 "wall_time_seconds": self.elapsed_s(),
                 "eval_time_seconds": self.eval_time_s,
                 "best_val_loss": self.best_val_loss,
+                "total_steps": self.total_steps,
+                "max_tokens": self.max_tokens,
             },
         }
         ckpt_dir = self.run_dir / "checkpoints"
@@ -439,16 +494,66 @@ class Trainer:
             self.log.info("eval step=%d tokens=%d test_loss=%.4f", self.step, self.tokens_seen, test["loss"])
 
         self._generate_samples()
-        self.sampler.on_eval(self.step, self.tokens_seen)
+
+        # Optional train-only probe losses for adaptive samplers. The sampler
+        # declares the probe block IDs; the loop only evaluates them.
+        probes = self.sampler.probe_sets()
+        probe_losses = None
+        probe_records = None
+        if self.probe_mask is None:
+            if probes is not None:
+                raise ValueError("Sampler returned probe sets at eval but declared none at start")
+        else:
+            if probes is None:
+                raise ValueError("Sampler stopped returning probe sets at eval")
+            current = validate_probe_sets(probes, self.train_blocks.num_blocks, 1)
+            if probe_set_fingerprint(current) != self.probe_fingerprint:
+                raise ValueError("Sampler probe sets changed during the run; probe sets must stay fixed")
+            probe_losses = {}
+            probe_records = {}
+            for name in sorted(self.probe_sets):
+                # evaluate() uses no_grad, eval mode (dropout off) and a fixed
+                # block order, so probe losses are comparable across evals.
+                res = evaluate(
+                    self.model,
+                    self.train_blocks,
+                    self.device,
+                    batch_size=self.eval_batch_size,
+                    autocast_ctx=self._autocast_ctx,
+                    indices=self.probe_sets[name],
+                )
+                probe_losses[name] = float(res["loss"])
+                probe_records[name] = res
+            self.log.info(
+                "eval step=%d tokens=%d probe_losses=%s",
+                self.step, self.tokens_seen,
+                {k: round(v, 4) for k, v in probe_losses.items()},
+            )
+        self.sampler.on_eval(self.step, self.tokens_seen, probe_losses=probe_losses)
         sampler_record = {
             "step": self.step,
             "tokens_seen": self.tokens_seen,
             "sampler": self.sampler.stats(),
             "exposure": self.tracker.summary(),
+            "probe_sets_sha1": self.probe_fingerprint,
+            "probe_losses": probe_records,
         }
         self._append_jsonl("sampler_stats.jsonl", sampler_record)
         self._eval_time_s += time.perf_counter() - t0
         return val
+
+    def _reject_probe_ids(self, ids: np.ndarray) -> None:
+        """Stop if the sampler draws a probe block for a gradient update."""
+        if self.probe_mask is None:
+            return
+        ids = np.asarray(ids, dtype=np.int64)
+        bad = ids[self.probe_mask[ids]]
+        if bad.size:
+            raise RuntimeError(
+                f"Sampler '{self.cfg['sampler']['type']}' returned {bad.size} probe block ID(s) "
+                f"for gradient training (e.g. {int(bad[0])}); probe blocks are reserved for "
+                "loss measurement"
+            )
 
     # ------------------------------------------------------------------ train
     def train(self, stop_after_steps: Optional[int] = None) -> Dict[str, Any]:
@@ -475,6 +580,7 @@ class Trainer:
             micro_loss_sum = 0.0
             for _ in range(self.grad_accum):
                 ids = self.sampler.next_ids(self.micro_batch_size)
+                self._reject_probe_ids(ids)
                 x, y = self.train_blocks.get_batch(ids, self.device)
                 with self._autocast_ctx():
                     _, loss = self.model(x, y)
@@ -571,6 +677,10 @@ class Trainer:
             "total_steps": self.total_steps,
             "tokens_seen": self.tokens_seen,
             "max_tokens": self.max_tokens,
+            "budget_requested_tokens": self.max_tokens,
+            "budget_planned_tokens": self.planned_tokens,
+            "tokens_unused_from_budget": self.max_tokens - self.tokens_seen,
+            "budget_utilization_fraction": self.tokens_seen / float(self.max_tokens),
             "tokens_per_step": self.tokens_per_step,
             "effective_batch_tokens": self.effective_batch_tokens,
             "micro_batch_size": self.micro_batch_size,
@@ -590,6 +700,9 @@ class Trainer:
             "peak_vram_mb": self._vram_stats()["vram_peak_mb"],
             "sampler_final_stats": self.sampler.stats(),
             "exposure_final": self.tracker.summary(),
+            "probe_sets_sha1": self.probe_fingerprint,
+            "probe_blocks_per_bucket": {k: int(len(v)) for k, v in self.probe_sets.items()},
+            "min_probe_blocks_per_bucket": self.min_probe_blocks,
             "final_checkpoint": str(final_ckpt.relative_to(self.run_dir)).replace("\\", "/"),
             "sampler_config": self.cfg["sampler"],
             "model_config": self.model_cfg.to_dict(),

@@ -30,6 +30,7 @@ evaluation:
   max_validation_blocks: null   # null -> evaluate all validation blocks
   max_test_blocks: null
   run_test_at_end: true
+  min_probe_blocks_per_bucket: 128   # adaptive sampler probes: minimum train blocks per bucket (128 x 512 = 65,536 scored tokens)
 
 checkpoint:
   interval_tokens: 5000000

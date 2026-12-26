@@ -5,9 +5,13 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pytest
 import torch
 
-from curriculum_lab.data.pack import pack_split
+from curriculum_lab.data.pack import PackedBlocks, pack_split
+from curriculum_lab.evaluation.validation import evaluate
+from curriculum_lab.model.transformer import GPT, GPTConfig
+from curriculum_lab.samplers import ShuffledSampler
 from curriculum_lab.training.checkpoint import load_checkpoint
 from curriculum_lab.training.train import Trainer
 
@@ -118,7 +122,6 @@ def test_trainer_runs_logs_and_saves_expected_outputs(tmp_path):
     assert ckpt["sampler"]["type"] == "shuffled"
     assert "torch" in ckpt["rng"] and "numpy" in ckpt["rng"]
     # run directory is never overwritten
-    import pytest
     with pytest.raises(FileExistsError):
         Trainer(cfg, run_dir)
 
@@ -159,6 +162,164 @@ def test_resume_matches_uninterrupted_run(tmp_path):
     evals_b = [json.loads(l) for l in (run_b / "evals.jsonl").read_text(encoding="utf-8").splitlines()]
     assert [e["tokens_seen"] for e in evals_a] == [e["tokens_seen"] for e in evals_b]
     assert abs(evals_a[-1]["loss"] - evals_b[-1]["loss"]) < 1e-6
+
+
+def test_budget_must_cover_one_step_and_reports_actual_tokens(tmp_path):
+    _prepare_data_dir(tmp_path)
+    tokens_per_step = 4 * 2 * CONTEXT  # 64
+    with pytest.raises(ValueError, match="smaller than one full step"):
+        Trainer(tiny_run_cfg(tmp_path, max_tokens=tokens_per_step - 1), tmp_path / "too_small")
+
+    requested = tokens_per_step * 3 + 5
+    cfg = tiny_run_cfg(tmp_path, max_tokens=requested)
+    run_dir = tmp_path / "partial_budget"
+    trainer = Trainer(cfg, run_dir)
+    assert trainer.total_steps == 3 and trainer.planned_tokens == tokens_per_step * 3
+    summary = trainer.train()
+    assert summary["step"] == 3
+    assert summary["tokens_seen"] == tokens_per_step * 3
+    assert summary["budget_requested_tokens"] == requested
+    assert summary["budget_planned_tokens"] == tokens_per_step * 3
+    assert summary["tokens_unused_from_budget"] == 5
+    assert summary["budget_utilization_fraction"] == pytest.approx((tokens_per_step * 3) / requested)
+
+    # A resume with a different budget (different total_steps / LR schedule) is rejected.
+    run_resume = tmp_path / "resume_budget"
+    Trainer(cfg, run_resume).train(stop_after_steps=1)
+    ckpt = run_resume / "checkpoints" / "step_0000001.pt"
+    cfg_changed = tiny_run_cfg(tmp_path, max_tokens=requested + tokens_per_step)
+    with pytest.raises(ValueError, match="total_steps"):
+        Trainer(cfg_changed, run_resume, resume_path=ckpt)
+
+
+def _patch_sampler(monkeypatch, sampler_cls, holder):
+    def make_sampler(sampler_cfg, num_examples, seed):
+        holder["sampler"] = sampler_cls(num_examples, seed)
+        return holder["sampler"]
+
+    monkeypatch.setattr("curriculum_lab.training.train.build_sampler", make_sampler)
+
+
+def test_probe_losses_are_passed_to_sampler(tmp_path, monkeypatch):
+    _prepare_data_dir(tmp_path)
+    tokens_per_step = 4 * 2 * CONTEXT  # 64
+    cfg = tiny_run_cfg(tmp_path, max_tokens=tokens_per_step * 4)
+    cfg["training"]["evaluation"]["min_probe_blocks_per_bucket"] = 4
+
+    class ProbeSampler(ShuffledSampler):
+        def __init__(self, num_examples, seed):
+            super().__init__(num_examples, seed)
+            self.allowed = np.arange(8, num_examples, dtype=np.int64)
+            self.received = []
+
+        def next_ids(self, n):
+            # Never draw probe blocks (0..7).
+            start = self.examples_returned
+            ids = np.array([self.allowed[(start + i) % len(self.allowed)] for i in range(n)], dtype=np.int64)
+            self.examples_returned += int(n)
+            return ids
+
+        def probe_sets(self):
+            return {"easy": np.arange(0, 4), "hard": np.arange(4, 8)}
+
+        def on_eval(self, step, tokens_seen, probe_losses=None):
+            super().on_eval(step, tokens_seen, probe_losses=probe_losses)
+            self.received.append((step, tokens_seen, probe_losses))
+
+    holder = {}
+    _patch_sampler(monkeypatch, ProbeSampler, holder)
+    run_dir = tmp_path / "probe_run"
+    summary = Trainer(cfg, run_dir).train()
+    assert summary["status"] == "completed"
+    received = holder["sampler"].received
+    assert len(received) == 2  # evals at 128 and 256 tokens
+    for step, tokens_seen, losses in received:
+        assert set(losses) == {"easy", "hard"}
+        assert all(np.isfinite(v) and v > 0 for v in losses.values())
+    rows = [json.loads(l) for l in (run_dir / "sampler_stats.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert rows[-1]["probe_losses"]["easy"]["blocks_evaluated"] == 4
+    assert rows[-1]["probe_losses"]["hard"]["blocks_evaluated"] == 4
+    assert rows[-1]["probe_losses"]["easy"]["tokens_evaluated"] == 4 * CONTEXT
+    # Probe fingerprint is recorded and stable across evals.
+    assert summary["probe_sets_sha1"] is not None
+    assert {r["probe_sets_sha1"] for r in rows} == {summary["probe_sets_sha1"]}
+    assert summary["probe_blocks_per_bucket"] == {"easy": 4, "hard": 4}
+    ckpt = load_checkpoint(run_dir / "checkpoints" / "final.pt")
+    assert ckpt["probe_sets_sha1"] == summary["probe_sets_sha1"]
+    # Probe blocks never appear in the exposure counts (4 steps x 2 x 4 = 32 draws).
+    counts = ckpt["tracker"]["counts"]
+    assert int(counts.sum()) == 32
+    assert np.all(counts[:8] == 0)
+    assert summary["exposure_final"]["unique_examples_seen"] == 32
+
+
+def test_probe_blocks_are_rejected_for_gradient_training(tmp_path, monkeypatch):
+    _prepare_data_dir(tmp_path)
+    tokens_per_step = 4 * 2 * CONTEXT
+    cfg = tiny_run_cfg(tmp_path, max_tokens=tokens_per_step * 2)
+    cfg["training"]["evaluation"]["min_probe_blocks_per_bucket"] = 4
+
+    class BadProbeSampler(ShuffledSampler):
+        def probe_sets(self):
+            return {"easy": np.array([0, 1, 2, 3]), "hard": np.array([4, 5, 6, 7])}
+
+        def next_ids(self, n):
+            # Draws a probe block (0) for a gradient update.
+            return np.array([0, 10, 11, 12][:n], dtype=np.int64)
+
+    holder = {}
+    _patch_sampler(monkeypatch, BadProbeSampler, holder)
+    with pytest.raises(RuntimeError, match="probe block"):
+        Trainer(cfg, tmp_path / "bad_probe_run").train()
+
+
+def test_probe_sets_are_validated(tmp_path, monkeypatch):
+    _prepare_data_dir(tmp_path)
+    tokens_per_step = 4 * 2 * CONTEXT
+
+    class FixedProbeSampler(ShuffledSampler):
+        probes = {"easy": np.arange(0, 4), "hard": np.arange(4, 8)}
+
+        def probe_sets(self):
+            return self.probes
+
+    holder = {}
+    _patch_sampler(monkeypatch, FixedProbeSampler, holder)
+
+    # Too few blocks per bucket.
+    cfg = tiny_run_cfg(tmp_path, max_tokens=tokens_per_step * 2)
+    cfg["training"]["evaluation"]["min_probe_blocks_per_bucket"] = 8
+    with pytest.raises(ValueError, match="at least 8"):
+        Trainer(cfg, tmp_path / "too_few")
+
+    # Overlapping buckets.
+    FixedProbeSampler.probes = {"easy": np.arange(0, 4), "hard": np.arange(2, 6)}
+    cfg = tiny_run_cfg(tmp_path, max_tokens=tokens_per_step * 2)
+    cfg["training"]["evaluation"]["min_probe_blocks_per_bucket"] = 4
+    with pytest.raises(ValueError, match="overlap"):
+        Trainer(cfg, tmp_path / "overlap")
+
+    # Out-of-range IDs (probe IDs must be training-split blocks).
+    FixedProbeSampler.probes = {"easy": np.arange(0, 4), "hard": np.arange(64, 68)}
+    with pytest.raises(ValueError, match="training split"):
+        Trainer(cfg, tmp_path / "out_of_range")
+
+
+def test_evaluate_ignores_dropout_and_restores_train_mode(tmp_path):
+    _prepare_data_dir(tmp_path)
+    model_cfg = dict(tiny_run_cfg(tmp_path, max_tokens=64)["model"])
+    model_cfg["dropout"] = 0.5
+    torch.manual_seed(0)
+    model = GPT(GPTConfig.from_dict(model_cfg))
+    blocks = PackedBlocks.from_processed_dir(tmp_path / "processed", "train")
+    indices = np.arange(8)
+    model.train()
+    first = evaluate(model, blocks, torch.device("cpu"), batch_size=4, indices=indices)
+    assert model.training is True
+    second = evaluate(model, blocks, torch.device("cpu"), batch_size=4, indices=indices)
+    assert model.training is True
+    assert first["loss"] == pytest.approx(second["loss"], abs=1e-6)
+    assert first["tokens_evaluated"] == 8 * CONTEXT
 
 
 def test_overfit_single_batch_reduces_loss(tmp_path):

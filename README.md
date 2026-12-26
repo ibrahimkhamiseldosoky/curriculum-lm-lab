@@ -4,7 +4,8 @@ Phase One research environment: can a language model learn better with the same
 architecture, data and token budget, only by changing the order of examples?
 
 Status: Stages 1-3 of the roadmap (data pipeline, Transformer, shuffled baseline).
-The other samplers are added after the baseline is verified.
+The other samplers are added after the baseline is verified. Rules that Stage 4
+builds on are settled in the section "Rules settled before Stage 4" below.
 
 ## Layout
 
@@ -14,7 +15,7 @@ data/        raw/ processed/ manifests/   (large files, not in git)
 artifacts/   tokenizers/ reference_model/ difficulty_scores/ checkpoints/
 src/curriculum_lab/
   config.py
-  data/      download.py preprocess.py tokenize.py pack.py
+  data/      download.py preprocess.py tokenize.py pack.py difficulty.py
   model/     attention.py transformer.py
   samplers/  base.py shuffled.py
   training/  train.py optimizer.py scheduler.py checkpoint.py
@@ -76,7 +77,9 @@ Steps, each recorded in `data/manifests/`:
 `GPT` in `src/curriculum_lab/model/transformer.py`: decoder-only, pre-LayerNorm,
 GELU (tanh approximation), learned positional embeddings, tied input/output
 embeddings, 6 layers, 5 heads x 64 head dim, hidden 320, MLP 1280, context 512,
-vocab 8,000. Parameter count is measured at run start: 10,104,960.
+vocab 8,000. Parameter count is measured at run start: 10,104,960. Each unique
+parameter tensor is initialized once; the tied input/output matrix is not
+initialized twice.
 
 `CausalSelfAttention` applies an additive mask to every position `j > i`.
 Tests verify that changing future tokens does not change earlier logits.
@@ -100,6 +103,36 @@ Tests verify that changing future tokens does not change earlier logits.
   `checkpoints/*.pt` (model, optimizer, scaler, sampler, exposure counts, RNG).
 - Resume: `python scripts/run_pilot.py --run-name <same> --resume results/<same>/checkpoints/<file>.pt`.
   The test suite checks that resume matches an uninterrupted run exactly.
+- Budget: `max_tokens` must cover at least one full step. Training uses
+  `floor(max_tokens / tokens_per_step)` steps. `summary.json` records requested
+  tokens, planned tokens, actual `tokens_seen`, unused budget tokens and
+  utilization. Resume rejects a checkpoint with a different `total_steps`.
+
+## Rules settled before Stage 4
+
+- **Block difficulty:** a block's 513 tokens give 512 targets (`block[1:]`).
+  Block difficulty is the target-token-weighted average of the story scores
+  for the stories that own those 512 target positions. Block position 0 has
+  weight 0. `data/difficulty.py` builds these weights from the saved block-to-
+  story map; weights sum to 512 for every block (checked on all splits).
+- **Adaptive sampler interface:** `Sampler.probe_sets()` returns train-only
+  probe block IDs per difficulty bucket (or `None`). The shared loop evaluates
+  them after each periodic eval and passes `probe_losses` (bucket -> mean NLL)
+  to `on_eval(step, tokens_seen, probe_losses=...)`. Losses are logged in
+  `sampler_stats.jsonl`. The sampler never reads model or loop internals.
+- **Probe rules (enforced by the loop):**
+  - Probe blocks come from the training split only. Out-of-range IDs fail.
+  - Probe sets are fixed: `samplers.probes.select_probe_sets` picks them with
+    a fixed probe seed and frozen difficulty buckets, not the run seed. The
+    run stops if the probe set changes during training or resume. The probe
+    set SHA-1 is logged, so every run and seed can be compared.
+  - Probe blocks are never used for gradient updates: the loop checks every
+    training batch and stops if a probe block is drawn.
+  - Buckets are disjoint and need at least
+    `evaluation.min_probe_blocks_per_bucket` (default 128) blocks each, i.e.
+    65,536 scored tokens per bucket.
+  - Probe loss uses the same `evaluate()` as validation: eval mode (dropout
+    off), no grad, fixed block order, float32 cross-entropy summed over tokens.
 
 ## Tests
 
@@ -108,6 +141,9 @@ Tests verify that changing future tokens does not change earlier logits.
 ```
 
 ## Pilot results (Stage 3, RTX 2070 Super 8 GB, seed 101)
+
+The pilot was re-run after the tied-weight initialization fix
+(`results/pilot_A_seed101_1p5M_initfix`); the earlier run is superseded.
 
 Micro-batch benchmark (30 steps each, AdamW lr 3e-4, fp16):
 
@@ -120,25 +156,25 @@ Micro-batch benchmark (30 steps each, AdamW lr 3e-4, fp16):
 Pilot command (default `micro_batch_size: 32` in `configs/training.yaml`):
 
 ```bash
-.venv/Scripts/python scripts/run_pilot.py --run-name pilot_A_seed101_1p5M \
+.venv/Scripts/python scripts/run_pilot.py --run-name pilot_A_seed101_1p5M_initfix \
   --max-tokens 1500000 --eval-interval-tokens 250000 \
   --checkpoint-interval-tokens 500000 --max-val-blocks 1024 --max-test-blocks 2048
 ```
 
-Results (`results/pilot_A_seed101_1p5M/summary.json`):
+Results (`results/pilot_A_seed101_1p5M_initfix/summary.json`):
 
-- 91 optimizer steps, 1,490,944 training tokens (99.4% of the 1.5M budget),
-  effective batch 16,384 tokens.
-- Validation loss: 6.77 (262k tokens) -> 5.60 (508k) -> 5.05 (754k) ->
-  4.79 (1.0M) -> 4.69 (1.26M) -> 4.64 (1.49M). Perplexity 104.
-- Test loss 4.655 (2,048 blocks = 1.05M tokens), close to validation.
-- Wall time 39.7 s: training 16.6 s (113.5k tokens/s), evaluation + test +
-  generation 22.8 s. Overall 37.6k tokens/s including evaluation.
-- Peak VRAM 4,457 MB; process RAM about 1.3 GB.
+- 91 optimizer steps, 1,490,944 training tokens (99.40% of the 1.5M budget;
+  9,056 tokens unused from whole-step spending), effective batch 16,384 tokens.
+- Validation loss: 6.60 (262k tokens) -> 5.47 (508k) -> 4.98 (754k) ->
+  4.75 (1.0M) -> 4.65 (1.26M) -> 4.60 (1.49M). Perplexity 99.9.
+- Test loss 4.616 (2,048 blocks = 1.05M tokens), close to validation.
+- Wall time 41.4 s: training 17.6 s (112.1k tokens/s), evaluation + test +
+  generation 23.4 s. Overall 36.0k tokens/s including evaluation.
+- Peak VRAM 4,457 MB; process RAM about 1.35 GB.
 - 2,912 unique blocks drawn out of 1,035,050 (one epoch = 1.03M blocks, so the
   1.5M-token pilot does not complete an epoch; a 25M-token run is about 1.5
   epochs).
-- Estimated time for a 25M-token run: about 4 minutes of training plus
+- Estimated time for a 25M-token run: about 3.7 minutes of training plus
   evaluation (full validation + test is about 21 s each).
 - Generated samples at 1.5M tokens are story-shaped but not fluent yet, as
   expected for a 10M model at this budget.

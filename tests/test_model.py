@@ -132,6 +132,33 @@ def test_initialization_is_deterministic_per_seed():
     assert abs(std - expected) / expected < 0.35
 
 
+def test_tied_weights_are_initialized_once():
+    cfg = tiny_config(tie_weights=True)
+    calls = []
+    orig = torch.nn.init.normal_
+
+    def recording_normal_(tensor, *args, **kwargs):
+        calls.append(id(tensor))
+        return orig(tensor, *args, **kwargs)
+
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(torch.nn.init, "normal_", recording_normal_)
+        model = GPT(cfg)
+        construction_calls = list(calls)
+        calls.clear()  # count only the deterministic run init
+        model.init_weights(generator=torch.Generator().manual_seed(0))
+    assert model.lm_head.weight is model.wte.weight
+    # Construction: each Embedding gets one default init plus one _init_weights_basic
+    # pass. The shared LM head must not add a third pass to wte.
+    assert construction_calls.count(id(model.wte.weight)) == construction_calls.count(id(model.wpe.weight))
+    # Run init: the tied matrix is drawn exactly once from the seeded generator.
+    assert calls.count(id(model.wte.weight)) == 1
+    # The only intentional second passes are the scaled residual projections.
+    allowed = {id(b.attn.proj.weight) for b in model.blocks} | {id(b.mlp.c_proj.weight) for b in model.blocks}
+    duplicates = {t for t in calls if calls.count(t) > 1}
+    assert duplicates <= allowed, "a non-residual weight was initialized more than once"
+
+
 def test_checkpoint_roundtrip_restores_model_optimizer_sampler_and_rng(tmp_path):
     cfg = tiny_config()
     model_cfg = load_yaml(ROOT / "configs" / "model.yaml")

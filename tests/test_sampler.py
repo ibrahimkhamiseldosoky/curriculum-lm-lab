@@ -7,6 +7,11 @@ import numpy as np
 import pytest
 
 from curriculum_lab.samplers import ShuffledSampler, build_sampler
+from curriculum_lab.samplers.probes import (
+    probe_set_fingerprint,
+    select_probe_sets,
+    validate_probe_sets,
+)
 
 
 def test_first_epoch_is_a_permutation():
@@ -69,3 +74,39 @@ def test_stats_and_registry():
         build_sampler({"type": "does_not_exist"}, num_examples=50, seed=1)
     with pytest.raises(ValueError):
         ShuffledSampler(0, 1)
+
+
+def test_select_probe_sets_is_fixed_and_train_only():
+    candidates = {
+        "easy": np.arange(0, 100),
+        "medium": np.arange(100, 200),
+        "hard": np.arange(200, 300),
+    }
+    a = select_probe_sets(candidates, blocks_per_bucket=10, seed=1234, num_train_blocks=300)
+    b = select_probe_sets(candidates, blocks_per_bucket=10, seed=1234, num_train_blocks=300)
+    assert list(a) == ["easy", "hard", "medium"]
+    for name in a:
+        assert a[name].size == 10
+        assert np.array_equal(a[name], b[name])
+        assert np.array_equal(a[name], np.sort(a[name]))
+        assert np.all(np.unique(a[name]) == a[name])
+        assert np.all(a[name] >= candidates[name].min())
+        assert np.all(a[name] < candidates[name].max() + 1)
+    # Fixed by the probe seed, not the run seed.
+    all_ids = np.concatenate(list(a.values()))
+    assert len(np.unique(all_ids)) == 30
+    assert probe_set_fingerprint(a) == probe_set_fingerprint(b)
+    assert probe_set_fingerprint(a) != probe_set_fingerprint(
+        select_probe_sets(candidates, blocks_per_bucket=10, seed=999, num_train_blocks=300)
+    )
+
+
+def test_validate_probe_sets_rejects_bad_sets():
+    with pytest.raises(ValueError, match="training split"):
+        validate_probe_sets({"a": [0, 1, 2, 9]}, num_train_blocks=8)
+    with pytest.raises(ValueError, match="overlap"):
+        validate_probe_sets({"a": [0, 1, 2, 3], "b": [3, 4, 5, 6]}, num_train_blocks=8)
+    with pytest.raises(ValueError, match="at least"):
+        validate_probe_sets({"a": [0, 1, 2, 3]}, num_train_blocks=8, min_blocks_per_bucket=5)
+    with pytest.raises(ValueError, match="duplicate"):
+        validate_probe_sets({"a": [0, 0, 1, 2]}, num_train_blocks=8)

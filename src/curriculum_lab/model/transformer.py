@@ -108,7 +108,16 @@ class GPT(nn.Module):
         self.apply(self._init_weights_basic)
 
     def _init_weights_basic(self, module: nn.Module) -> None:
-        nn.init.normal_(module.weight, mean=0.0, std=self.config.init_std) if isinstance(module, (nn.Linear, nn.Embedding)) else None
+        # The tied LM head shares its weight tensor with wte; initialize each
+        # unique parameter tensor only once.
+        if isinstance(module, (nn.Linear, nn.Embedding)):
+            seen = getattr(self, "_basic_init_seen", None)
+            if seen is None:
+                seen = set()
+                self._basic_init_seen = seen
+            if id(module.weight) not in seen:
+                seen.add(id(module.weight))
+                nn.init.normal_(module.weight, mean=0.0, std=self.config.init_std)
         if isinstance(module, nn.Linear) and module.bias is not None:
             nn.init.zeros_(module.bias)
 
@@ -120,13 +129,16 @@ class GPT(nn.Module):
         seed group start from identical weights.
         """
         std = self.config.init_std if std is None else float(std)
+        seen_weights = set()
         for module in self.modules():
-            if isinstance(module, nn.Linear):
-                nn.init.normal_(module.weight, mean=0.0, std=std, generator=generator)
-                if module.bias is not None:
+            if isinstance(module, (nn.Linear, nn.Embedding)):
+                # Tied parameters (wte.weight == lm_head.weight) share storage;
+                # initialize each unique tensor once, in module order.
+                if id(module.weight) not in seen_weights:
+                    seen_weights.add(id(module.weight))
+                    nn.init.normal_(module.weight, mean=0.0, std=std, generator=generator)
+                if isinstance(module, nn.Linear) and module.bias is not None:
                     nn.init.zeros_(module.bias)
-            elif isinstance(module, nn.Embedding):
-                nn.init.normal_(module.weight, mean=0.0, std=std, generator=generator)
             elif isinstance(module, nn.LayerNorm):
                 nn.init.ones_(module.weight)
                 nn.init.zeros_(module.bias)

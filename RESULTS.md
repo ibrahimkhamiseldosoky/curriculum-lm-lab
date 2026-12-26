@@ -126,7 +126,8 @@ Shared by all arms:
 - Pre-LayerNorm, GELU (tanh approximation), learned positional embeddings,
   no bias, dropout 0, input and output embeddings tied.
 - Initialization: normal with std 0.02; residual output projections scaled by
-  1/sqrt(2 x 6).
+  1/sqrt(2 x 6). Each unique parameter tensor is initialized once; the tied
+  input/output matrix is not drawn twice.
 - Attention uses an additive causal mask on every position `j > i`. A test
   confirms that changing future tokens does not change earlier logits.
 - Measured parameter count: **10,104,960** total, **7,381,120** excluding
@@ -149,13 +150,52 @@ Shared by all arms:
 - Validation loss is token-weighted cross-entropy. Test loss is computed once
   at the end. Evaluation can use a fixed strided subset of blocks to save time.
 
+## 5.1 Rules fixed before Stage 4
+
+1. **Block difficulty (target-token-weighted).** A block has 513 tokens but
+   only its last 512 tokens (`block[1:]`) are training targets. Each target
+   position belongs to the story whose token range contains it. Block
+   difficulty is the target-token-weighted average of the difficulty scores
+   of those stories. Block position 0 is an input only and has weight 0. The
+   block-to-story map is converted to target-position weights by
+   `data/difficulty.py`. Weights sum to 512 for every block; this was checked
+   on all 1,035,050 train blocks, 10,558 validation blocks and 10,477 test
+   blocks.
+2. **Adaptive sampler interface.** `Sampler.probe_sets()` returns a dict of
+   bucket name to train-only probe block IDs, or `None` if no probes are
+   needed. Before each `on_eval`, the shared training loop evaluates those
+   probe blocks on the training split (no grad, eval mode) and passes the
+   token-weighted mean losses to `on_eval(step, tokens_seen, probe_losses=...)`.
+   Probe losses are saved in `sampler_stats.jsonl`. The sampler never reads
+   model or loop internals. The loop enforces the probe rules: probe IDs must
+   be training-split blocks; the set must stay fixed across the run and across
+   resume (SHA-1 recorded in checkpoints, logs and summary); every training
+   batch is checked and training stops if a sampler draws a probe block;
+   buckets must be disjoint and hold at least
+   `evaluation.min_probe_blocks_per_bucket` (default 128) blocks, i.e. 65,536
+   scored tokens per bucket. Probe loss uses the same `evaluate()` as
+   validation: eval mode (dropout off), no grad, fixed block order, float32
+   cross-entropy summed over tokens, so losses are comparable across evals.
+3. **Budget contract.** `budget.max_tokens` must be at least one full step
+   (micro-batch x grad accumulation x context), or training refuses to start.
+   `total_steps = floor(max_tokens / tokens_per_step)`. Every summary records
+   requested tokens, planned tokens, actual `tokens_seen`, unused budget
+   tokens and utilization. Resume rejects a checkpoint with a different
+   `total_steps` (the learning-rate schedule needs the same budget).
+4. **Tied-weight initialization.** The shared input/output matrix is
+   initialized once per init pass, not once through `wte` and again through
+   `lm_head`. A test checks this for both construction and the seeded run init.
+
 ## 6. Tests
 
 The automated test suite (pytest) covers: data cleaning and split policy,
-tokenizer training and round-trip, the causal mask, gradient flow, parameter
-count (10,104,960), checkpoint save/load, sampler epochs, exact resume
-equivalence, and an overfit sanity check. At the last run all **19 tests
-passed**.
+tokenizer training and round-trip, target-token-weighted block difficulty,
+the causal mask, gradient flow, parameter count (10,104,960), tied-weight
+initialization, checkpoint save/load, sampler epochs, probe-loss delivery to
+the sampler, probe rejection in gradient batches, probe-set validation and
+fixed selection, dropout-free probe evaluation, the budget contract, exact
+resume equivalence, and an overfit sanity check. At the last run all
+**28 tests passed**.
 
 ## 7. Micro-batch benchmark (30 optimizer steps each)
 
@@ -184,10 +224,16 @@ batches 16, 32 and 48.
 
 ## 8. Baseline pilot (Arm A, seed 101)
 
+The pilot was re-run after the Stage 3 fixes above, in particular the
+tied-weight initialization fix, which changes the seeded initial weights.
+The numbers in this section are from `results/pilot_A_seed101_1p5M_initfix`.
+The earlier pilot run is kept in `results/pilot_A_seed101_1p5M` and is
+superseded.
+
 Command:
 
 ```bash
-.venv/Scripts/python scripts/run_pilot.py --run-name pilot_A_seed101_1p5M \
+.venv/Scripts/python scripts/run_pilot.py --run-name pilot_A_seed101_1p5M_initfix \
   --max-tokens 1500000 --eval-interval-tokens 250000 \
   --checkpoint-interval-tokens 500000 --max-val-blocks 1024 --max-test-blocks 2048
 ```
@@ -196,8 +242,9 @@ Setup actually used:
 
 - Sampler: shuffled, seed 101, model init seed 101.
 - Micro-batch 32, grad accumulation 1, 16,384 tokens per step.
-- Budget 1,500,000 tokens; realized as 91 steps = **1,490,944 tokens**
-  (99.4% of the budget).
+- Budget 1,500,000 tokens; planned 91 steps = 1,490,944 tokens; actual
+  `tokens_seen` = **1,490,944 tokens** (99.40% of the budget, 9,056 tokens
+  unused because of whole-step spending).
 - Evaluation every 250,000 tokens on 1,024 fixed validation blocks
   (524,288 tokens); test at the end on 2,048 blocks (1,048,576 tokens).
 - Checkpoints every 500,000 tokens, keep last 3.
@@ -209,15 +256,15 @@ Setup actually used:
 
 | Tokens seen | Step | Validation loss | Perplexity |
 | --- | --- | --- | --- |
-| 262,144 | 16 | 6.768 | 869.7 |
-| 507,904 | 31 | 5.597 | 269.7 |
-| 753,664 | 46 | 5.046 | 155.3 |
-| 1,015,808 | 62 | 4.794 | 120.8 |
-| 1,261,568 | 77 | 4.690 | 108.9 |
-| 1,490,944 | 91 | **4.644** | **104.0** |
+| 262,144 | 16 | 6.598 | 733.8 |
+| 507,904 | 31 | 5.475 | 238.6 |
+| 753,664 | 46 | 4.979 | 145.3 |
+| 1,015,808 | 62 | 4.746 | 115.1 |
+| 1,261,568 | 77 | 4.648 | 104.3 |
+| 1,490,944 | 91 | **4.604** | **99.9** |
 
-Test at step 91: loss **4.655**, perplexity **105.1** (2,048 blocks,
-1,048,576 tokens). Test and validation are close (difference 0.011), so at
+Test at step 91: loss **4.616**, perplexity **101.1** (2,048 blocks,
+1,048,576 tokens). Test and validation are close (difference 0.012), so at
 this size there is no sign of a train/test gap.
 
 For scale: a random-init model has cross-entropy about ln(8000) = 8.99.
@@ -226,32 +273,32 @@ For scale: a random-init model has cross-entropy about ln(8000) = 8.99.
 
 | Step | Tokens | LR | Train loss | Grad norm | Tok/s |
 | --- | --- | --- | --- | --- | --- |
-| 10 | 163,840 | 2.97e-4 | 8.040 | 2.123 | 72.1k |
-| 20 | 327,680 | 2.79e-4 | 7.182 | 1.800 | 107.3k |
-| 30 | 491,520 | 2.46e-4 | 6.011 | 1.356 | 113.1k |
-| 40 | 655,360 | 2.03e-4 | 5.432 | 0.888 | 100.5k |
-| 50 | 819,200 | 1.55e-4 | 5.095 | 0.795 | 113.1k |
-| 60 | 983,040 | 1.09e-4 | 4.889 | 0.776 | 113.1k |
-| 70 | 1,146,880 | 6.95e-5 | 4.773 | 0.575 | 107.0k |
-| 80 | 1,310,720 | 4.22e-5 | 4.706 | 0.554 | 109.7k |
-| 90 | 1,474,560 | 3.03e-5 | 4.663 | 0.514 | 112.9k |
-| 91 | 1,490,944 | 3.01e-5 | 4.660 | 0.525 | 113.5k |
+| 10 | 163,840 | 2.97e-4 | 8.024 | 2.086 | 70.8k |
+| 20 | 327,680 | 2.79e-4 | 6.764 | 1.777 | 104.7k |
+| 30 | 491,520 | 2.46e-4 | 5.862 | 1.202 | 111.9k |
+| 40 | 655,360 | 2.03e-4 | 5.330 | 0.836 | 92.7k |
+| 50 | 819,200 | 1.55e-4 | 5.025 | 0.682 | 112.0k |
+| 60 | 983,040 | 1.09e-4 | 4.835 | 0.867 | 111.5k |
+| 70 | 1,146,880 | 6.95e-5 | 4.727 | 0.589 | 105.2k |
+| 80 | 1,310,720 | 4.22e-5 | 4.665 | 0.564 | 111.9k |
+| 90 | 1,474,560 | 3.03e-5 | 4.623 | 0.508 | 112.0k |
+| 91 | 1,490,944 | 3.01e-5 | 4.613 | 0.521 | 112.1k |
 
-The average step time per logging interval was 0.14 to 0.23 s. The first
-interval (0.23 s/step) includes GPU warm-up; normal steps were about 0.145 s.
+The average step time per logging interval was 0.146 to 0.231 s. The first
+interval (0.231 s/step) includes GPU warm-up; normal steps were about 0.146 s.
 
 ### 8.3 Time and memory
 
-- Wall time: **39.7 s** total.
-  - Training: 16.6 s (113.5k tokens/s).
-  - Evaluation, test and generation: 22.8 s.
-  - Overall including evaluation: 37.6k tokens/s.
-- The 22.8 s of evaluation time covers six validation checks (1,024 blocks
+- Wall time: **41.4 s** total.
+  - Training: 17.6 s (112.1k tokens/s steady rate at the last step).
+  - Evaluation, test and generation: 23.4 s.
+  - Overall including evaluation: 36.0k tokens/s.
+- The 23.4 s of evaluation time covers six validation checks (1,024 blocks
   each), one test pass (2,048 blocks) and six generations (2 prompts x 80
   tokens each).
-- Peak VRAM: **4,457 MB**. Process RAM: about 1.34 GB at the end
+- Peak VRAM: **4,457 MB**. Process RAM: about 1.35 GB at the end
   (1.19 GB after the first 10 steps).
-- Each checkpoint is about 121 MB.
+- Each checkpoint is about 132.5 MiB (138.9 MB).
 
 ### 8.4 Data coverage in the pilot
 
@@ -261,10 +308,13 @@ interval (0.23 s/step) includes GPU warm-up; normal steps were about 0.145 s.
   distribution entropy over blocks is 13.85 nats (about ln(1,035,050)).
 - One pass over all training blocks is 1.035M blocks = 530.7M tokens, so the
   1.5M-token pilot is 0.3% of one epoch. A 25M-token run is about 1.5 epochs.
-- Estimated time for a 25M-token run: about 4 minutes of training (25M /
-  113.5k tok/s = 220 s, plus about a second of warm-up), plus evaluation
-  time. The pilot spent 22.8 s on 6 validation checks of 1,024 blocks, one
+- Estimated time for a 25M-token run: about 3.7 minutes of training (25M /
+  112.1k tok/s = 223 s, plus about a second of warm-up), plus evaluation
+  time. The pilot spent 23.4 s on 6 validation checks of 1,024 blocks, one
   test pass of 2,048 blocks and 6 generations.
+- The exposure ratio `max_over_mean_exposure` reaches 355 at the end of the
+  pilot. This is expected: the mean divides by all 1,035,050 train blocks,
+  including the 1,032,138 blocks not drawn yet, so the ratio is not an error.
 
 ### 8.5 Generated text
 
@@ -272,19 +322,15 @@ Samples at step 91 (final), 80 new tokens, seed 1234:
 
 Prompt `Once upon a time`:
 
-> , "It's mom, the box.
-> "Hello, "I. Sam. The boy named
-> The big, mom." I on her mom. She was very happy so happy.
-> The not on. They played with the sky.
-> One day, and a girl named Tim and wanted the water. She made the ball, She in the sun the room. They would play happy
+> , ". The big, the her park, "Mom, "I. Sam. The boy named
+> The big, Tom could be time, and thought's mom and Sam said, and. She."
+> One day, a big, but you, but it is a girl named Tim and Tim the water. She was sad,, and in the sun the room. They would play with
 
 Prompt `The little dog`:
 
-> . The. The bird that the box.
-> " fun.
-> Lily. Sam. The boy was a small, his mom." I on the ball. She was very happy so happy.
-> The dog on the tree and saw the sky.
-> One day, and a girl named Tim and Tim the water. She was sad. She was in the sun the room. They would play happy
+> . The. The bird that the her mom said, fun.
+> Tim. Sam. They found a big's be his mom." I on her mom.'s mom and the bird all to the ground."
+> One day, and the big, and the girl and the cat. They the store. the water. She was sad. She was in the sun the room. They would play with
 
 At step 16 the samples were mostly broken fragments (for example
 `. They. He.\n were one time, loved. because can to the park.`). At step 91
@@ -304,9 +350,13 @@ Verified:
 - The model has the required shape and 10,104,960 parameters.
 - Attention is causal.
 - The training loop runs, logs losses, saves checkpoints and resumes exactly.
-- The shuffled baseline learns: validation loss falls from 6.77 to 4.64 over
+- The shuffled baseline learns: validation loss falls from 6.60 to 4.60 over
   91 steps, and test loss matches validation.
-- 19 automated tests pass.
+- Block difficulty weights sum to 512 for every block in every split.
+- The adaptive-sampler probe contract (train-only, fixed, excluded from
+  gradient batches, minimum bucket size, eval mode/no dropout), the budget
+  contract and tied-weight initialization have tests.
+- 28 automated tests pass.
 
 Not done yet (next stages):
 

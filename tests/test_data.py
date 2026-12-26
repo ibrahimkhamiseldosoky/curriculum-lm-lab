@@ -7,6 +7,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from curriculum_lab.data.difficulty import (
+    block_difficulty_from_story_scores,
+    target_story_weights_from_arrays,
+)
 from curriculum_lab.data.download import sha256_file
 from curriculum_lab.data.pack import PackedBlocks, pack_split
 from curriculum_lab.data.preprocess import iter_stories, preprocess_dataset, text_hash
@@ -198,6 +202,52 @@ def test_tokenizer_train_tokenize_and_pack(tmp_path):
     assert sids.min() >= 0 and sids.max() < n_stories
     assert meta["first_block_id"] == "train-blk-0000000"
     assert (tmp_path / "processed" / "test_tokens.bin").exists() is False
+
+
+def test_block_difficulty_uses_target_token_weighted_story_scores():
+    # block_len = 9 (8 targets per block), 3 blocks, 3 stories:
+    # story 0 = [0, 5), story 1 = [5, 17), story 2 = [17, 27)
+    # block 0 = [0, 9): story 0 covers positions 0..4, story 1 covers 5..8
+    #   targets 1..8 -> weights (4, 4)
+    # block 1 = [9, 18): story 1 covers positions 0..7, story 2 covers 8
+    #   targets 1..8 -> weights (7, 1)
+    # block 2 = [18, 27): story 2 covers all positions -> weight (8,)
+    block_len = 9
+    offsets = np.array([0, 5, 17, 27], dtype=np.int64)
+    ptr = np.array([0, 2, 4, 5], dtype=np.int64)
+    story_ids = np.array([0, 1, 1, 2, 2], dtype=np.int32)
+    overlap = np.array([5, 4, 8, 1, 9], dtype=np.uint16)
+
+    w = target_story_weights_from_arrays(3, block_len, ptr, story_ids, overlap, offsets)
+    assert w["ptr"].tolist() == [0, 2, 4, 5]
+    assert w["story_ids"].tolist() == [0, 1, 1, 2, 2]
+    assert w["target_tokens"].tolist() == [4, 4, 7, 1, 8]
+    per_block = np.add.reduceat(w["target_tokens"], w["ptr"][:-1])
+    assert per_block.tolist() == [8, 8, 8]  # context_length targets per block
+
+    scores = np.array([1.0, 2.0, 4.0])
+    block_scores = block_difficulty_from_story_scores(
+        scores, w["ptr"], w["story_ids"], w["target_tokens"], num_blocks=3
+    )
+    assert np.allclose(block_scores, [ (4 * 1.0 + 4 * 2.0) / 8, (7 * 2.0 + 1 * 4.0) / 8, 4.0 ])
+
+    # zero-weight pairs are dropped: a story can overlap only the input token
+    # (block position 0) and then contributes nothing to targets.
+    # block_len 9, 2 blocks = 18 tokens; stories [0,1), [1,17), [17,18).
+    # block 0: story 0 at position 0 (weight 0), story 1 at positions 1..8 (weight 8)
+    # block 1: story 1 at positions 0..7 (weight 7), story 2 at position 8 (weight 1)
+    offsets2 = np.array([0, 1, 17, 18], dtype=np.int64)
+    ptr2 = np.array([0, 2, 4], dtype=np.int64)
+    sids2 = np.array([0, 1, 1, 2], dtype=np.int32)
+    overlap2 = np.array([1, 8, 8, 1], dtype=np.uint16)
+    w2 = target_story_weights_from_arrays(2, 9, ptr2, sids2, overlap2, offsets2)
+    assert w2["ptr"].tolist() == [0, 1, 3]
+    assert w2["story_ids"].tolist() == [1, 1, 2]
+    assert w2["target_tokens"].tolist() == [8, 7, 1]
+    s2 = block_difficulty_from_story_scores(
+        np.array([99.0, 3.0, 5.0]), w2["ptr"], w2["story_ids"], w2["target_tokens"]
+    )
+    assert np.allclose(s2, [3.0, (7 * 3.0 + 1 * 5.0) / 8])
 
 
 def test_load_tokenizer_config_returns_saved_metadata(tmp_path):
