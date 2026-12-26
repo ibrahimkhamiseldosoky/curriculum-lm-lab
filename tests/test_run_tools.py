@@ -144,3 +144,62 @@ def test_matrix_process_job_resumes_incomplete_and_fails_without_checkpoint(tmp_
     off = run_matrix.process_job(job2, results_dir, types.SimpleNamespace(no_resume_incomplete=True))
     assert off["status"] == "failed_incomplete_no_resume"
     assert not (empty_dir2 / "summary.json").exists()
+
+
+def test_matrix_resume_falls_back_from_corrupt_checkpoint(tmp_path):
+    """A zero-filled newest checkpoint falls back to the last valid one."""
+    import torch
+    from curriculum_lab.training.checkpoint import load_checkpoint
+
+    _prepare_data_dir(tmp_path)
+    cfg, _, _, _, _ = _arm_cfg(tmp_path, "random", max_tokens=64 * 6)
+    cfg = json.loads(json.dumps(cfg))
+    cfg["training"]["checkpoint"]["keep_last"] = 3
+    run_name = "matrix_corrupt_latest"
+    cfg["run_name"] = run_name
+    results_dir = tmp_path / "results"
+    run_dir = results_dir / run_name
+
+    # Uninterrupted reference in a separate results dir with the same run name.
+    full_dir = tmp_path / "results_full" / run_name
+    Trainer(cfg, full_dir).train()
+
+    # Incomplete through step 4: valid checkpoints at steps 2 and 4.
+    result = Trainer(cfg, run_dir).train(stop_after_steps=4)
+    assert result["status"] == "interrupted"
+    ckpt2 = run_dir / "checkpoints" / "step_0000002.pt"
+    ckpt4 = run_dir / "checkpoints" / "step_0000004.pt"
+    assert ckpt2.is_file() and ckpt4.is_file()
+    # Simulate a host crash that zero-fills the newest checkpoint file.
+    ckpt4.write_bytes(b"\x00" * 4096)
+
+    job = _job(tmp_path, cfg, run_name)
+    out = run_matrix.process_job(job, results_dir, _args())
+    assert out["status"] == "resumed_completed_validated", out.get("error")
+    assert out["resumed_from"].endswith("step_0000002.pt")
+    assert out["validation"]["valid"] is True and out["validation"]["step"] == 6
+
+    resumed = load_checkpoint(run_dir / "checkpoints" / "final.pt", map_location="cpu")
+    reference = load_checkpoint(full_dir / "checkpoints" / "final.pt", map_location="cpu")
+    assert resumed["step"] == reference["step"] == 6
+    for name, tensor in reference["model"].items():
+        assert torch.equal(tensor, resumed["model"][name]), name
+    resumed_summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
+    reference_summary = json.loads((full_dir / "summary.json").read_text(encoding="utf-8"))
+    for key in ("step", "tokens_seen", "final_validation_loss", "final_test_loss",
+                "sampler_final_stats"):
+        assert resumed_summary[key] == reference_summary[key], key
+
+    # A directory whose only checkpoint is corrupt fails and is not overwritten.
+    corrupt_name = "matrix_corrupt_only"
+    corrupt_dir = results_dir / corrupt_name
+    (corrupt_dir / "checkpoints").mkdir(parents=True)
+    (corrupt_dir / "checkpoints" / "step_0000002.pt").write_bytes(b"\x00" * 4096)
+    (corrupt_dir / "keep.txt").write_text("preserve", encoding="utf-8")
+    cfg_bad = json.loads(json.dumps(cfg))
+    cfg_bad["run_name"] = corrupt_name
+    bad = run_matrix.process_job(_job(tmp_path, cfg_bad, corrupt_name), results_dir, _args())
+    assert bad["status"] == "failed_no_checkpoint"
+    assert "failed verification" in bad["error"]
+    assert (corrupt_dir / "keep.txt").read_text(encoding="utf-8") == "preserve"
+    assert not (corrupt_dir / "summary.json").exists()

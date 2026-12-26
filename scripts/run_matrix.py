@@ -144,13 +144,21 @@ def _git_porcelain() -> str:
 
 
 def _latest_checkpoint(run_dir: Path) -> Optional[Path]:
+    """Return the newest checkpoint that actually loads, or None.
+
+    A host crash can leave the newest checkpoint file truncated or zero-filled
+    even though an older periodic checkpoint is intact, so every candidate is
+    verified (loads, step matches the filename) and the search falls back.
+    """
+    from curriculum_lab.training.checkpoint import load_checkpoint
+
     ckpt_dir = run_dir / "checkpoints"
     if not ckpt_dir.is_dir():
         return None
+    candidates = []
     final = ckpt_dir / "final.pt"
     if final.is_file():
-        return final
-    candidates = []
+        candidates.append((float("inf"), final))
     for p in ckpt_dir.glob("step_*.pt"):
         stem = p.stem
         try:
@@ -158,9 +166,16 @@ def _latest_checkpoint(run_dir: Path) -> Optional[Path]:
         except ValueError:
             continue
         candidates.append((step, p))
-    if not candidates:
-        return None
-    return max(candidates)[1]
+    for step, p in sorted(candidates, key=lambda x: x[0], reverse=True):
+        try:
+            ckpt = load_checkpoint(p, map_location="cpu")
+        except Exception:
+            continue
+        if isinstance(ckpt, dict) and "step" in ckpt:
+            if step != float("inf") and int(ckpt["step"]) != int(step):
+                continue
+            return p
+    return None
 
 
 def _compact_validation(report: Dict[str, Any]) -> Dict[str, Any]:
@@ -278,8 +293,16 @@ def process_job(job: Dict[str, Any], results_dir: Path, args: argparse.Namespace
             return record
         ckpt = _latest_checkpoint(run_dir)
         if ckpt is None:
+            had_ckpts = (run_dir / "checkpoints").is_dir() and any(
+                (run_dir / "checkpoints").glob("*.pt")
+            )
             record["status"] = "failed_no_checkpoint"
-            record["error"] = "Incomplete run directory has no resumable checkpoint; refusing to overwrite"
+            record["error"] = (
+                "Incomplete run directory has no valid resumable checkpoint "
+                "(existing checkpoint files failed verification)"
+                if had_ckpts
+                else "Incomplete run directory has no resumable checkpoint"
+            ) + "; refusing to overwrite"
             return record
         record["resumed_from"] = str(ckpt)
         run_info = _run_experiment(job, results_dir, ckpt)

@@ -5,6 +5,7 @@ import datetime as _dt
 import hashlib
 import json
 import logging
+import os
 import platform
 import random
 import subprocess
@@ -616,6 +617,24 @@ class Trainer:
         with open(self.run_dir / name, "a", encoding="utf-8") as f:
             f.write(json.dumps(record) + "\n")
 
+    def _fsync_jsonl_logs(self) -> None:
+        for name in (
+            "metrics.jsonl",
+            "evals.jsonl",
+            "sampler_stats.jsonl",
+            "generations.jsonl",
+            "sampled_ids.jsonl",
+        ):
+            path = self.run_dir / name
+            if not path.exists():
+                continue
+            try:
+                with open(path, "r+b") as f:
+                    f.flush()
+                    os.fsync(f.fileno())
+            except OSError:
+                pass
+
     # ------------------------------------------------------------------ checkpoint
     def _save_checkpoint(self, filename: str) -> Path:
         payload = {
@@ -648,6 +667,9 @@ class Trainer:
             },
         }
         ckpt_dir = self.run_dir / "checkpoints"
+        # Make JSONL records up to this step durable before the checkpoint is
+        # committed; resume truncates anything written after the checkpoint.
+        self._fsync_jsonl_logs()
         path = save_checkpoint(ckpt_dir / filename, payload)
         # Prune old periodic checkpoints, keep the newest `keep_last`.
         periodic = sorted(ckpt_dir.glob("step_*.pt"))
@@ -994,6 +1016,11 @@ class Trainer:
             "model_config": self.model_cfg.to_dict(),
         }
         path = self.run_dir / "summary.json"
-        path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+        tmp = path.with_suffix(".json.tmp")
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write(json.dumps(summary, indent=2))
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(str(tmp), str(path))
         self.log.info("summary -> %s", path)
         return summary
