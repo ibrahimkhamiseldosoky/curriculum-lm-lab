@@ -32,6 +32,12 @@ evaluation:
   run_test_at_end: true
   min_probe_blocks_per_bucket: 128   # adaptive sampler probes: minimum train blocks per bucket (128 x 512 = 65,536 scored tokens)
 
+# Fixed probe settings shared by every arm and every run seed. The adaptive
+# sampler selects probe blocks with this seed, never the run seed.
+probe:
+  seed: 9001
+  blocks_per_bucket: 128
+
 checkpoint:
   interval_tokens: 5000000
   keep_last: 3

@@ -51,6 +51,21 @@ class Sampler(abc.ABC):
         """
         return None
 
+    def probe_info(self) -> Dict[str, Any]:
+        """Describe how the probe sets were built (required when ``probe_sets()`` is set).
+
+        Required keys:
+
+        - ``seed``: fixed probe seed (not the run seed).
+        - ``blocks_per_bucket``: number of probe blocks selected per bucket.
+        - ``candidate_buckets_sha1``: fingerprint of the frozen candidate
+          bucket map, from ``samplers.probes.bucket_map_fingerprint``.
+
+        The loop checks these against the shared ``probe`` config and stores
+        them in checkpoints, logs and summaries.
+        """
+        return {}
+
     def on_eval(
         self,
         step: int,

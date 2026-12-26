@@ -176,6 +176,17 @@ Shared by all arms:
    scored tokens per bucket. Probe loss uses the same `evaluate()` as
    validation: eval mode (dropout off), no grad, fixed block order, float32
    cross-entropy summed over tokens, so losses are comparable across evals.
+   Gradient batches are validated before the probe check: one-dimensional,
+   length = micro_batch_size, IDs in 0..num_train_blocks-1, so negative IDs
+   cannot use NumPy negative indexing to bypass probe protection. Cross-run
+   consistency uses the shared `probe` config (`seed: 9001`,
+   `blocks_per_bucket: 128`, read from `training.yaml` by every arm). The
+   sampler reports the seed, the count per bucket and a fingerprint of the
+   frozen candidate bucket map (`candidate_buckets_sha1`) in `probe_info()`;
+   the loop rejects a mismatch, requires exactly `blocks_per_bucket` probes
+   per bucket, and saves both SHA-1s (candidate buckets and selected probes)
+   in checkpoints, logs and summary. Resume rejects a changed fingerprint or
+   probe seed.
 3. **Budget contract.** `budget.max_tokens` must be at least one full step
    (micro-batch x grad accumulation x context), or training refuses to start.
    `total_steps = floor(max_tokens / tokens_per_step)`. Every summary records
@@ -192,10 +203,12 @@ The automated test suite (pytest) covers: data cleaning and split policy,
 tokenizer training and round-trip, target-token-weighted block difficulty,
 the causal mask, gradient flow, parameter count (10,104,960), tied-weight
 initialization, checkpoint save/load, sampler epochs, probe-loss delivery to
-the sampler, probe rejection in gradient batches, probe-set validation and
-fixed selection, dropout-free probe evaluation, the budget contract, exact
-resume equivalence, and an overfit sanity check. At the last run all
-**28 tests passed**.
+the sampler, probe rejection in gradient batches, gradient-batch ID
+validation (negative, out-of-range, wrong shape and length), probe-set
+validation and fixed probe selection, bucket-map fingerprint, probe config
+checks, dropout-free probe evaluation, the budget contract, exact resume
+equivalence, and an overfit sanity check. At the last run all **31 tests
+passed**.
 
 ## 7. Micro-batch benchmark (30 optimizer steps each)
 
@@ -356,7 +369,7 @@ Verified:
 - The adaptive-sampler probe contract (train-only, fixed, excluded from
   gradient batches, minimum bucket size, eval mode/no dropout), the budget
   contract and tied-weight initialization have tests.
-- 28 automated tests pass.
+- 31 automated tests pass.
 
 Not done yet (next stages):
 

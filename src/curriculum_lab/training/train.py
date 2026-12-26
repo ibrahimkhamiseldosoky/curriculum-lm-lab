@@ -24,6 +24,8 @@ from ..model.transformer import GPT, GPTConfig
 from ..samplers import build_sampler
 from ..samplers.probes import (
     DEFAULT_MIN_PROBE_BLOCKS_PER_BUCKET,
+    DEFAULT_PROBE_BLOCKS_PER_BUCKET,
+    DEFAULT_PROBE_SEED,
     probe_set_fingerprint,
     validate_probe_sets,
 )
@@ -176,7 +178,13 @@ class Trainer:
         self.scaler = self._build_scaler()
 
         # ---- sampler / exposure tracker ----
-        self.sampler = build_sampler(cfg["sampler"], num_examples=self.train_blocks.num_blocks, seed=self.seed)
+        probe_cfg = cfg.get("probe") or {}
+        self.sampler = build_sampler(
+            cfg["sampler"],
+            num_examples=self.train_blocks.num_blocks,
+            seed=self.seed,
+            probe_cfg=probe_cfg,
+        )
         self.tracker = ExposureTracker(self.train_blocks.num_blocks)
 
         # ---- probe sets: train-only, fixed, never used for gradient updates ----
@@ -184,14 +192,50 @@ class Trainer:
         self.min_probe_blocks = int(
             eval_cfg.get("min_probe_blocks_per_bucket", DEFAULT_MIN_PROBE_BLOCKS_PER_BUCKET)
         )
+        self.probe_seed = int(probe_cfg.get("seed", DEFAULT_PROBE_SEED))
+        self.probe_blocks_per_bucket = int(
+            probe_cfg.get("blocks_per_bucket", DEFAULT_PROBE_BLOCKS_PER_BUCKET)
+        )
         raw_probes = self.sampler.probe_sets()
         self.probe_sets: Dict[str, np.ndarray] = {}
         self.probe_mask: Optional[np.ndarray] = None
         self.probe_fingerprint: Optional[str] = None
+        self.candidate_buckets_sha1: Optional[str] = None
         if raw_probes is not None:
+            if self.probe_blocks_per_bucket < self.min_probe_blocks:
+                raise ValueError(
+                    f"probe.blocks_per_bucket ({self.probe_blocks_per_bucket}) is smaller than "
+                    f"evaluation.min_probe_blocks_per_bucket ({self.min_probe_blocks})"
+                )
             self.probe_sets = validate_probe_sets(
                 raw_probes, self.train_blocks.num_blocks, self.min_probe_blocks
             )
+            sizes = {k: int(len(v)) for k, v in self.probe_sets.items()}
+            if any(size != self.probe_blocks_per_bucket for size in sizes.values()):
+                raise ValueError(
+                    f"Every probe bucket must have exactly probe.blocks_per_bucket "
+                    f"({self.probe_blocks_per_bucket}) blocks; got {sizes}"
+                )
+            info = self.sampler.probe_info()
+            if not isinstance(info, dict):
+                raise TypeError("sampler.probe_info() must return a dict")
+            if info.get("seed") is None or int(info["seed"]) != self.probe_seed:
+                raise ValueError(
+                    f"Sampler probe seed ({info.get('seed')}) != configured probe.seed "
+                    f"({self.probe_seed}); all arms and run seeds must use the fixed probe seed"
+                )
+            if info.get("blocks_per_bucket") is None or int(info["blocks_per_bucket"]) != self.probe_blocks_per_bucket:
+                raise ValueError(
+                    f"Sampler probe blocks_per_bucket ({info.get('blocks_per_bucket')}) != "
+                    f"configured probe.blocks_per_bucket ({self.probe_blocks_per_bucket})"
+                )
+            candidate_sha1 = info.get("candidate_buckets_sha1")
+            if not isinstance(candidate_sha1, str) or len(candidate_sha1) != 40:
+                raise ValueError(
+                    "sampler.probe_info() must include candidate_buckets_sha1 "
+                    "(use samplers.probes.bucket_map_fingerprint on the frozen bucket map)"
+                )
+            self.candidate_buckets_sha1 = candidate_sha1
             self.probe_mask = np.zeros(self.train_blocks.num_blocks, dtype=bool)
             for ids in self.probe_sets.values():
                 self.probe_mask[ids] = True
@@ -249,10 +293,13 @@ class Trainer:
         )
         if self.probe_fingerprint is not None:
             self.log.info(
-                "probe sets: %d buckets, sizes=%s, sha1=%s (excluded from gradient updates)",
+                "probe sets: %d buckets, sizes=%s, probe_seed=%d, probe_sets_sha1=%s, "
+                "candidate_buckets_sha1=%s (excluded from gradient updates)",
                 len(self.probe_sets),
                 {k: int(len(v)) for k, v in self.probe_sets.items()},
+                self.probe_seed,
                 self.probe_fingerprint,
+                self.candidate_buckets_sha1,
             )
 
     # ------------------------------------------------------------------ setup
@@ -337,6 +384,17 @@ class Trainer:
                 f"Checkpoint probe_sets_sha1 ({saved_probe}) != current probe sets "
                 f"({self.probe_fingerprint}); probe sets must stay fixed across resume"
             )
+        saved_candidates = ckpt.get("probe_candidate_buckets_sha1")
+        if saved_candidates != self.candidate_buckets_sha1:
+            raise ValueError(
+                f"Checkpoint probe_candidate_buckets_sha1 ({saved_candidates}) != current buckets "
+                f"({self.candidate_buckets_sha1}); difficulty buckets must stay fixed across resume"
+            )
+        saved_probe_seed = ckpt.get("probe_seed")
+        if saved_probe_seed is not None and int(saved_probe_seed) != self.probe_seed:
+            raise ValueError(
+                f"Checkpoint probe_seed ({saved_probe_seed}) != configured probe.seed ({self.probe_seed})"
+            )
         self.model.load_state_dict(ckpt["model"])
         self.model.to(self.device)
         self.optimizer.load_state_dict(ckpt["optimizer"])
@@ -391,6 +449,8 @@ class Trainer:
             "total_steps": self.total_steps,
             "max_tokens": self.max_tokens,
             "probe_sets_sha1": self.probe_fingerprint,
+            "probe_candidate_buckets_sha1": self.candidate_buckets_sha1,
+            "probe_seed": self.probe_seed,
             "config": self.cfg,
             "model_config": self.model_cfg.to_dict(),
             "trainer_state": {
@@ -536,17 +596,34 @@ class Trainer:
             "sampler": self.sampler.stats(),
             "exposure": self.tracker.summary(),
             "probe_sets_sha1": self.probe_fingerprint,
+            "probe_candidate_buckets_sha1": self.candidate_buckets_sha1,
+            "probe_seed": self.probe_seed,
             "probe_losses": probe_records,
         }
         self._append_jsonl("sampler_stats.jsonl", sampler_record)
         self._eval_time_s += time.perf_counter() - t0
         return val
 
-    def _reject_probe_ids(self, ids: np.ndarray) -> None:
-        """Stop if the sampler draws a probe block for a gradient update."""
+    def _check_gradient_ids(self, ids: np.ndarray) -> None:
+        """Validate a gradient batch and reject probe blocks.
+
+        Range checks run before indexing the probe mask, so negative IDs cannot
+        use NumPy negative indexing to bypass probe protection.
+        """
+        ids = np.asarray(ids, dtype=np.int64)
+        if ids.ndim != 1:
+            raise ValueError("Sampler IDs must be a one-dimensional array")
+        if ids.size != self.micro_batch_size:
+            raise ValueError(
+                f"Sampler returned {ids.size} IDs; expected micro_batch_size {self.micro_batch_size}"
+            )
+        if np.any(ids < 0) or np.any(ids >= self.train_blocks.num_blocks):
+            raise ValueError(
+                f"Sampler returned out-of-range training block IDs "
+                f"(valid range 0..{self.train_blocks.num_blocks - 1})"
+            )
         if self.probe_mask is None:
             return
-        ids = np.asarray(ids, dtype=np.int64)
         bad = ids[self.probe_mask[ids]]
         if bad.size:
             raise RuntimeError(
@@ -580,7 +657,7 @@ class Trainer:
             micro_loss_sum = 0.0
             for _ in range(self.grad_accum):
                 ids = self.sampler.next_ids(self.micro_batch_size)
-                self._reject_probe_ids(ids)
+                self._check_gradient_ids(ids)
                 x, y = self.train_blocks.get_batch(ids, self.device)
                 with self._autocast_ctx():
                     _, loss = self.model(x, y)
@@ -701,7 +778,10 @@ class Trainer:
             "sampler_final_stats": self.sampler.stats(),
             "exposure_final": self.tracker.summary(),
             "probe_sets_sha1": self.probe_fingerprint,
+            "probe_candidate_buckets_sha1": self.candidate_buckets_sha1,
+            "probe_seed": self.probe_seed,
             "probe_blocks_per_bucket": {k: int(len(v)) for k, v in self.probe_sets.items()},
+            "probe_blocks_selected_per_bucket": self.probe_blocks_per_bucket,
             "min_probe_blocks_per_bucket": self.min_probe_blocks,
             "final_checkpoint": str(final_ckpt.relative_to(self.run_dir)).replace("\\", "/"),
             "sampler_config": self.cfg["sampler"],

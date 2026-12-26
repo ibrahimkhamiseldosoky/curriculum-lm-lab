@@ -20,6 +20,8 @@ from typing import Dict, Mapping, Optional, Sequence
 import numpy as np
 
 DEFAULT_MIN_PROBE_BLOCKS_PER_BUCKET = 128
+DEFAULT_PROBE_BLOCKS_PER_BUCKET = 128
+DEFAULT_PROBE_SEED = 9001
 
 
 def validate_probe_sets(
@@ -61,6 +63,24 @@ def validate_probe_sets(
         seen[indices] = True
         clean[name] = np.sort(indices)
     return clean
+
+
+def bucket_map_fingerprint(bucket_candidates: Mapping[str, Sequence[int]]) -> str:
+    """Stable SHA-1 fingerprint of the candidate train blocks per bucket.
+
+    This identifies the frozen difficulty buckets, independent of which probe
+    blocks are selected from them. Record it together with
+    ``probe_set_fingerprint`` so both the buckets and the selected probes can
+    be compared across arms, runs and seeds.
+    """
+    if not isinstance(bucket_candidates, Mapping) or len(bucket_candidates) == 0:
+        raise ValueError("bucket_candidates must be a non-empty dict of bucket -> block IDs")
+    payload = {}
+    for name in sorted(bucket_candidates):
+        ids = np.unique(np.asarray(bucket_candidates[name], dtype=np.int64))
+        payload[str(name)] = [int(i) for i in ids]
+    blob = json.dumps(payload, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha1(blob).hexdigest()
 
 
 def probe_set_fingerprint(probe_sets: Mapping[str, Sequence[int]]) -> Optional[str]:

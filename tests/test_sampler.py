@@ -110,3 +110,18 @@ def test_validate_probe_sets_rejects_bad_sets():
         validate_probe_sets({"a": [0, 1, 2, 3]}, num_train_blocks=8, min_blocks_per_bucket=5)
     with pytest.raises(ValueError, match="duplicate"):
         validate_probe_sets({"a": [0, 0, 1, 2]}, num_train_blocks=8)
+
+
+def test_bucket_map_fingerprint_tracks_candidate_buckets():
+    from curriculum_lab.samplers.probes import bucket_map_fingerprint
+
+    base = {"easy": np.arange(0, 100), "hard": np.arange(100, 200)}
+    same = {"hard": np.arange(100, 200), "easy": np.arange(0, 100)}
+    moved = {"easy": np.arange(0, 99), "hard": np.arange(99, 200)}
+    fp = bucket_map_fingerprint(base)
+    assert len(fp) == 40
+    assert fp == bucket_map_fingerprint(same)
+    assert fp != bucket_map_fingerprint(moved)
+    # Bucket map fingerprint is separate from the selected probe fingerprint.
+    probes = select_probe_sets(base, blocks_per_bucket=10, seed=9001, num_train_blocks=200)
+    assert fp != probe_set_fingerprint(probes)

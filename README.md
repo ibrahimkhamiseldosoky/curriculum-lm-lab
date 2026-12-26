@@ -122,15 +122,21 @@ Tests verify that changing future tokens does not change earlier logits.
   `sampler_stats.jsonl`. The sampler never reads model or loop internals.
 - **Probe rules (enforced by the loop):**
   - Probe blocks come from the training split only. Out-of-range IDs fail.
-  - Probe sets are fixed: `samplers.probes.select_probe_sets` picks them with
-    a fixed probe seed and frozen difficulty buckets, not the run seed. The
-    run stops if the probe set changes during training or resume. The probe
-    set SHA-1 is logged, so every run and seed can be compared.
-  - Probe blocks are never used for gradient updates: the loop checks every
-    training batch and stops if a probe block is drawn.
-  - Buckets are disjoint and need at least
-    `evaluation.min_probe_blocks_per_bucket` (default 128) blocks each, i.e.
-    65,536 scored tokens per bucket.
+  - Probe sets are fixed: the shared config has `probe.seed` (9001) and
+    `probe.blocks_per_bucket` (128). `samplers.probes.select_probe_sets` picks
+    probe blocks with that seed and frozen difficulty buckets, not the run
+    seed. The sampler must report the same seed, count and a fingerprint of
+    the candidate bucket map (`bucket_map_fingerprint`) in `probe_info()`; the
+    loop checks these and saves both SHA-1s (candidate buckets and selected
+    probes) in checkpoints, logs and summary. Resume rejects a change in
+    either fingerprint or in the probe seed.
+  - Probe blocks are never used for gradient updates: every training batch is
+    checked. Shape (1-D, length = micro_batch_size) and range (0 to number of
+    train blocks - 1) are checked before the probe mask is indexed, so
+    negative IDs cannot get around probe protection.
+  - Buckets are disjoint and each must have exactly `probe.blocks_per_bucket`
+    blocks: at least `evaluation.min_probe_blocks_per_bucket` (default 128),
+    i.e. 65,536 scored tokens per bucket.
   - Probe loss uses the same `evaluate()` as validation: eval mode (dropout
     off), no grad, fixed block order, float32 cross-entropy summed over tokens.
 

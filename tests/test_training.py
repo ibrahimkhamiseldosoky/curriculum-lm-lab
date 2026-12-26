@@ -12,6 +12,7 @@ from curriculum_lab.data.pack import PackedBlocks, pack_split
 from curriculum_lab.evaluation.validation import evaluate
 from curriculum_lab.model.transformer import GPT, GPTConfig
 from curriculum_lab.samplers import ShuffledSampler
+from curriculum_lab.samplers.probes import bucket_map_fingerprint
 from curriculum_lab.training.checkpoint import load_checkpoint
 from curriculum_lab.training.train import Trainer
 
@@ -193,8 +194,9 @@ def test_budget_must_cover_one_step_and_reports_actual_tokens(tmp_path):
 
 
 def _patch_sampler(monkeypatch, sampler_cls, holder):
-    def make_sampler(sampler_cfg, num_examples, seed):
+    def make_sampler(sampler_cfg, num_examples, seed, probe_cfg=None):
         holder["sampler"] = sampler_cls(num_examples, seed)
+        holder["probe_cfg"] = probe_cfg
         return holder["sampler"]
 
     monkeypatch.setattr("curriculum_lab.training.train.build_sampler", make_sampler)
@@ -204,6 +206,7 @@ def test_probe_losses_are_passed_to_sampler(tmp_path, monkeypatch):
     _prepare_data_dir(tmp_path)
     tokens_per_step = 4 * 2 * CONTEXT  # 64
     cfg = tiny_run_cfg(tmp_path, max_tokens=tokens_per_step * 4)
+    cfg["probe"] = {"seed": 9001, "blocks_per_bucket": 4}
     cfg["training"]["evaluation"]["min_probe_blocks_per_bucket"] = 4
 
     class ProbeSampler(ShuffledSampler):
@@ -211,6 +214,15 @@ def test_probe_losses_are_passed_to_sampler(tmp_path, monkeypatch):
             super().__init__(num_examples, seed)
             self.allowed = np.arange(8, num_examples, dtype=np.int64)
             self.received = []
+
+        def probe_info(self):
+            return {
+                "seed": 9001,
+                "blocks_per_bucket": 4,
+                "candidate_buckets_sha1": bucket_map_fingerprint(
+                    {"easy": np.arange(0, 4), "hard": np.arange(4, 8)}
+                ),
+            }
 
         def next_ids(self, n):
             # Never draw probe blocks (0..7).
@@ -231,6 +243,7 @@ def test_probe_losses_are_passed_to_sampler(tmp_path, monkeypatch):
     run_dir = tmp_path / "probe_run"
     summary = Trainer(cfg, run_dir).train()
     assert summary["status"] == "completed"
+    assert holder["probe_cfg"] == cfg.get("probe")
     received = holder["sampler"].received
     assert len(received) == 2  # evals at 128 and 256 tokens
     for step, tokens_seen, losses in received:
@@ -242,10 +255,17 @@ def test_probe_losses_are_passed_to_sampler(tmp_path, monkeypatch):
     assert rows[-1]["probe_losses"]["easy"]["tokens_evaluated"] == 4 * CONTEXT
     # Probe fingerprint is recorded and stable across evals.
     assert summary["probe_sets_sha1"] is not None
+    assert summary["probe_seed"] == 9001
+    expected_candidates = holder["sampler"].probe_info()["candidate_buckets_sha1"]
+    assert summary["probe_candidate_buckets_sha1"] == expected_candidates
     assert {r["probe_sets_sha1"] for r in rows} == {summary["probe_sets_sha1"]}
+    assert {r["probe_candidate_buckets_sha1"] for r in rows} == {expected_candidates}
+    assert {r["probe_seed"] for r in rows} == {9001}
     assert summary["probe_blocks_per_bucket"] == {"easy": 4, "hard": 4}
     ckpt = load_checkpoint(run_dir / "checkpoints" / "final.pt")
     assert ckpt["probe_sets_sha1"] == summary["probe_sets_sha1"]
+    assert ckpt["probe_candidate_buckets_sha1"] == expected_candidates
+    assert ckpt["probe_seed"] == 9001
     # Probe blocks never appear in the exposure counts (4 steps x 2 x 4 = 32 draws).
     counts = ckpt["tracker"]["counts"]
     assert int(counts.sum()) == 32
@@ -253,24 +273,101 @@ def test_probe_losses_are_passed_to_sampler(tmp_path, monkeypatch):
     assert summary["exposure_final"]["unique_examples_seen"] == 32
 
 
-def test_probe_blocks_are_rejected_for_gradient_training(tmp_path, monkeypatch):
-    _prepare_data_dir(tmp_path)
+class _ProbeBase(ShuffledSampler):
+    def probe_sets(self):
+        return {"easy": np.arange(0, 4), "hard": np.arange(4, 8)}
+
+    def probe_info(self):
+        return {
+            "seed": 9001,
+            "blocks_per_bucket": 4,
+            "candidate_buckets_sha1": bucket_map_fingerprint(self.probe_sets()),
+        }
+
+
+def _probe_cfg(tmp_path):
     tokens_per_step = 4 * 2 * CONTEXT
     cfg = tiny_run_cfg(tmp_path, max_tokens=tokens_per_step * 2)
+    cfg["probe"] = {"seed": 9001, "blocks_per_bucket": 4}
     cfg["training"]["evaluation"]["min_probe_blocks_per_bucket"] = 4
+    return cfg
 
-    class BadProbeSampler(ShuffledSampler):
-        def probe_sets(self):
-            return {"easy": np.array([0, 1, 2, 3]), "hard": np.array([4, 5, 6, 7])}
 
+def test_probe_blocks_are_rejected_for_gradient_training(tmp_path, monkeypatch):
+    _prepare_data_dir(tmp_path)
+    cfg = _probe_cfg(tmp_path)
+
+    class BadProbeSampler(_ProbeBase):
         def next_ids(self, n):
             # Draws a probe block (0) for a gradient update.
-            return np.array([0, 10, 11, 12][:n], dtype=np.int64)
+            return np.array([0, 10, 11, 12], dtype=np.int64)
 
     holder = {}
     _patch_sampler(monkeypatch, BadProbeSampler, holder)
     with pytest.raises(RuntimeError, match="probe block"):
         Trainer(cfg, tmp_path / "bad_probe_run").train()
+
+
+def test_gradient_ids_are_validated_before_probe_check(tmp_path, monkeypatch):
+    _prepare_data_dir(tmp_path)
+    cfg = _probe_cfg(tmp_path)
+    # Block 63 is the last block and is not a probe. A negative ID must not pass.
+    cases = [
+        ("negative", np.array([-1, 10, 11, 12], dtype=np.int64), "out-of-range"),
+        ("out_of_range", np.array([64, 10, 11, 12], dtype=np.int64), "out-of-range"),
+        ("short_batch", np.array([10, 11, 12], dtype=np.int64), "expected micro_batch_size"),
+        ("two_dim", np.array([[10, 11, 12, 13]], dtype=np.int64), "one-dimensional"),
+    ]
+    for name, batch, match in cases:
+        class BadIdSampler(_ProbeBase):
+            def next_ids(self, n, _batch=batch):
+                return _batch
+
+        holder = {}
+        _patch_sampler(monkeypatch, BadIdSampler, holder)
+        with pytest.raises(ValueError, match=match):
+            Trainer(cfg, tmp_path / f"bad_ids_{name}").train()
+
+
+def test_probe_info_must_match_shared_probe_config(tmp_path, monkeypatch):
+    _prepare_data_dir(tmp_path)
+    cfg = _probe_cfg(tmp_path)
+    good = {
+        "seed": 9001,
+        "blocks_per_bucket": 4,
+        "candidate_buckets_sha1": bucket_map_fingerprint(
+            {"easy": np.arange(0, 4), "hard": np.arange(4, 8)}
+        ),
+    }
+    cases = [
+        ("wrong_seed", {**good, "seed": 1}, "probe seed"),
+        ("wrong_count", {**good, "blocks_per_bucket": 5}, "blocks_per_bucket"),
+        (
+            "missing_candidates",
+            {k: v for k, v in good.items() if k != "candidate_buckets_sha1"},
+            "candidate_buckets_sha1",
+        ),
+    ]
+
+    class InfoSampler(_ProbeBase):
+        info = {}
+
+        def probe_info(self):
+            return self.info
+
+    for name, info, match in cases:
+        InfoSampler.info = info
+        holder = {}
+        _patch_sampler(monkeypatch, InfoSampler, holder)
+        with pytest.raises(ValueError, match=match):
+            Trainer(cfg, tmp_path / f"bad_info_{name}")
+
+    # The shared probe config must also give every bucket the selected count.
+    cfg_bad = _probe_cfg(tmp_path)
+    cfg_bad["probe"]["blocks_per_bucket"] = 6
+    InfoSampler.info = {**good, "blocks_per_bucket": 6}
+    with pytest.raises(ValueError, match="exactly probe.blocks_per_bucket"):
+        Trainer(cfg_bad, tmp_path / "bad_probe_count")
 
 
 def test_probe_sets_are_validated(tmp_path, monkeypatch):
