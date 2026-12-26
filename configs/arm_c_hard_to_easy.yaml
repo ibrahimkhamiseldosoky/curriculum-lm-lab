@@ -1,0 +1,18 @@
+# Model C - Hard-to-easy (anti-curriculum): start with p_hard, interpolate
+# linearly to p_easy. Same endpoints, sharpness and bounds as Model B; only
+# the schedule direction differs.
+name: C
+description: Hard-to-easy anti-curriculum over frozen training-only difficulty buckets
+run_name: C_seed101
+seed: 101
+
+sampler:
+  type: hard_to_easy
+  kappa: 2.0
+  probability_floor: 0.02
+  probability_cap: 0.25
+  schedule: linear
+
+model: model.yaml
+training: training.yaml
+data: data.yaml

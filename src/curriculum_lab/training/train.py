@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime as _dt
+import hashlib
 import json
 import logging
 import platform
@@ -61,6 +62,21 @@ def _git_info() -> Dict[str, Any]:
     except Exception:
         pass
     return info
+
+
+def _sha256_file(path: Path) -> Optional[str]:
+    if not path.exists() or not path.is_file():
+        return None
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _canonical_sha256(value: Any) -> str:
+    blob = json.dumps(value, sort_keys=True, separators=(",", ":"), default=str).encode("utf-8")
+    return hashlib.sha256(blob).hexdigest()
 
 
 def environment_info() -> Dict[str, Any]:
@@ -179,12 +195,18 @@ class Trainer:
         self.scaler = self._build_scaler()
 
         # ---- sampler / exposure tracker ----
-        probe_cfg = cfg.get("probe") or {}
+        probe_cfg = cfg.get("probe") or self.training.get("probe") or {}
         self.sampler = build_sampler(
             cfg["sampler"],
             num_examples=self.train_blocks.num_blocks,
             seed=self.seed,
             probe_cfg=probe_cfg,
+            difficulty_cfg=self.training.get("difficulty"),
+        )
+        self.sampler.on_train_start(
+            total_steps=self.total_steps,
+            tokens_per_step=self.tokens_per_step,
+            context_length=self.context_length,
         )
         self.tracker = ExposureTracker(self.train_blocks.num_blocks)
 
@@ -251,6 +273,10 @@ class Trainer:
         self.eval_interval = int(eval_cfg["interval_tokens"])
         self.eval_batch_size = int(eval_cfg.get("batch_size", 32))
         self.max_val_blocks = eval_cfg.get("max_validation_blocks")
+        if "final_max_validation_blocks" in eval_cfg:
+            self.final_max_val_blocks = eval_cfg.get("final_max_validation_blocks")
+        else:
+            self.final_max_val_blocks = self.max_val_blocks
         self.max_test_blocks = eval_cfg.get("max_test_blocks")
         self.run_test_at_end = bool(eval_cfg.get("run_test_at_end", True))
         self.ckpt_interval = int(ckpt_cfg["interval_tokens"])
@@ -358,6 +384,104 @@ class Trainer:
             "trainable_tensors": len({id(p) for p in self.model.parameters()}),
         }
         (self.run_dir / "model_info.json").write_text(json.dumps(model_info, indent=2), encoding="utf-8")
+        self._write_provenance_metadata(env)
+
+    def _write_provenance_metadata(self, env: Dict[str, Any]) -> None:
+        """Write reproducible provenance: hashes, fingerprints, environment."""
+        paths = self.paths
+        manifests = paths["manifests_dir"]
+        tokenizer_name = str(self.cfg["data"]["tokenizer"]["name"])
+        tok_dir = paths["tokenizer_dir"] / tokenizer_name
+        difficulty_cfg = self.training.get("difficulty") or {}
+        packing_meta: Dict[str, Any] = {}
+        packing_path = manifests / "packing_manifest.json"
+        if packing_path.exists():
+            raw = json.loads(packing_path.read_text(encoding="utf-8"))
+            packing_meta = {
+                "splits": {
+                    name: {
+                        "num_blocks": split.get("num_blocks"),
+                        "blocks_sha256": split.get("blocks_sha256"),
+                    }
+                    for name, split in (raw.get("splits") or {}).items()
+                }
+            }
+        tokenizer_manifest: Dict[str, Any] = {}
+        tok_manifest_path = manifests / "tokenizer_manifest.json"
+        if tok_manifest_path.exists():
+            raw = json.loads(tok_manifest_path.read_text(encoding="utf-8"))
+            tokenizer_manifest = {
+                "name": raw.get("name"),
+                "vocab_size": raw.get("vocab_size"),
+                "tokenizer_sha256": raw.get("tokenizer_sha256"),
+                "trained_on_split": raw.get("trained_on_split"),
+            }
+        difficulty_meta = {
+            "candidate_buckets_sha1": self.candidate_buckets_sha1,
+            "probe_sets_sha1": self.probe_fingerprint,
+            "probe_seed": self.probe_seed if self.probe_fingerprint is not None else None,
+            "probe_blocks_per_bucket": (
+                self.probe_blocks_per_bucket if self.probe_fingerprint is not None else None
+            ),
+            "min_probe_blocks_per_bucket": self.min_probe_blocks,
+            "num_blocks": self.train_blocks.num_blocks,
+            "meta_file_sha256": _sha256_file(
+                Path(difficulty_cfg["meta_path"])
+                if difficulty_cfg.get("meta_path") and Path(difficulty_cfg["meta_path"]).is_absolute()
+                else ROOT / difficulty_cfg["meta_path"]
+            ) if difficulty_cfg.get("meta_path") else None,
+            "buckets_file_sha256": _sha256_file(
+                Path(difficulty_cfg["buckets_path"])
+                if difficulty_cfg.get("buckets_path") and Path(difficulty_cfg["buckets_path"]).is_absolute()
+                else ROOT / difficulty_cfg["buckets_path"]
+            ) if difficulty_cfg.get("buckets_path") else None,
+            "probes_file_sha256": _sha256_file(
+                Path(difficulty_cfg["probes_path"])
+                if difficulty_cfg.get("probes_path") and Path(difficulty_cfg["probes_path"]).is_absolute()
+                else ROOT / difficulty_cfg["probes_path"]
+            ) if difficulty_cfg.get("probes_path") else None,
+        }
+        metadata = {
+            "schema_version": 1,
+            "created_at_utc": _dt.datetime.now(_dt.timezone.utc).isoformat(),
+            "run_name": self.run_dir.name,
+            "arm": self.cfg.get("name"),
+            "description": self.cfg.get("description"),
+            "seed": self.seed,
+            "model_init_seed": self.model_init_seed,
+            "device": str(self.device),
+            "precision": self.precision,
+            "sampler_type": self.cfg["sampler"]["type"],
+            "sampler_config": self.cfg["sampler"],
+            "probe_config": self.cfg.get("probe") or self.training.get("probe") or {},
+            "budget": {
+                "max_tokens": self.max_tokens,
+                "tokens_per_step": self.tokens_per_step,
+                "total_steps": self.total_steps,
+                "planned_tokens": self.planned_tokens,
+            },
+            "config_sha256": _canonical_sha256(self.cfg),
+            "model_config_sha256": _canonical_sha256(self.model_cfg.to_dict()),
+            "git": env.get("git"),
+            "environment": env,
+            "fingerprints": {
+                "dataset": {
+                    "revision": self.cfg["data"]["dataset"].get("revision"),
+                    "packing": packing_meta,
+                    "tokenizer_manifest": tokenizer_manifest,
+                },
+                "tokenizer": {
+                    "name": tokenizer_name,
+                    "tokenizer_json_sha256": _sha256_file(tok_dir / "tokenizer.json"),
+                    "tokenizer_config_sha256": _sha256_file(tok_dir / "tokenizer_config.json"),
+                },
+                "difficulty": difficulty_meta,
+            },
+            "full_config": self.cfg,
+        }
+        (self.run_dir / "run_metadata.json").write_text(
+            json.dumps(metadata, indent=2), encoding="utf-8"
+        )
 
     def _reset_interval_stats(self) -> None:
         self._int_steps = 0
@@ -399,6 +523,29 @@ class Trainer:
             raise ValueError(
                 f"Checkpoint probe_seed ({saved_probe_seed}) != configured probe.seed ({self.probe_seed})"
             )
+        saved_probe_count = ckpt.get("probe_blocks_per_bucket")
+        if saved_probe_count is not None and int(saved_probe_count) != self.probe_blocks_per_bucket:
+            raise ValueError(
+                f"Checkpoint probe.blocks_per_bucket ({saved_probe_count}) != configured "
+                f"probe.blocks_per_bucket ({self.probe_blocks_per_bucket})"
+            )
+        saved_min_probe = ckpt.get("min_probe_blocks_per_bucket")
+        if saved_min_probe is not None and int(saved_min_probe) != self.min_probe_blocks:
+            raise ValueError(
+                f"Checkpoint evaluation.min_probe_blocks_per_bucket ({saved_min_probe}) != configured "
+                f"({self.min_probe_blocks})"
+            )
+        saved_config = ckpt.get("config")
+        if saved_config is not None and json.dumps(saved_config, sort_keys=True, default=str) != json.dumps(
+            self.cfg, sort_keys=True, default=str
+        ):
+            raise ValueError(
+                "Checkpoint configuration does not match the current configuration; "
+                "resume only with identical config"
+            )
+        saved_config_sha = ckpt.get("config_sha256")
+        if saved_config_sha is not None and saved_config_sha != _canonical_sha256(self.cfg):
+            raise ValueError("Checkpoint config_sha256 does not match the current configuration")
         self.model.load_state_dict(ckpt["model"])
         self.model.to(self.device)
         self.optimizer.load_state_dict(ckpt["optimizer"])
@@ -408,6 +555,7 @@ class Trainer:
         restore_rng_state(ckpt["rng"])
         self.step = int(ckpt["step"])
         self.tokens_seen = int(ckpt["tokens_seen"])
+        self._truncate_jsonl_after_step(self.step)
         ts = ckpt.get("trainer_state", {})
         self.prior_wall_s = float(ts.get("wall_time_seconds", 0.0))
         self.prior_eval_s = float(ts.get("eval_time_seconds", 0.0))
@@ -415,6 +563,37 @@ class Trainer:
         self.next_eval_tokens = max(self.eval_interval, ((self.tokens_seen // self.eval_interval) + 1) * self.eval_interval)
         self.next_ckpt_tokens = max(self.ckpt_interval, ((self.tokens_seen // self.ckpt_interval) + 1) * self.ckpt_interval)
         self.log.info("resumed from %s at step=%d tokens_seen=%d", path, self.step, self.tokens_seen)
+
+    def _truncate_jsonl_after_step(self, step: int) -> None:
+        """Drop log records past a resume checkpoint (crash-recovery safety).
+
+        Records at the checkpoint step are kept because the checkpoint was
+        written after they were flushed. Later records were produced after
+        the checkpoint and would otherwise be duplicated on resume.
+        """
+        for name in (
+            "metrics.jsonl",
+            "evals.jsonl",
+            "sampler_stats.jsonl",
+            "generations.jsonl",
+            "sampled_ids.jsonl",
+        ):
+            path = self.run_dir / name
+            if not path.exists():
+                continue
+            kept = []
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                try:
+                    rec = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                rec_step = rec.get("step")
+                if rec_step is not None and int(rec_step) > step:
+                    continue
+                kept.append(line)
+            path.write_text("\n".join(kept) + ("\n" if kept else ""), encoding="utf-8")
 
     # ------------------------------------------------------------------ helpers
     def elapsed_s(self) -> float:
@@ -455,7 +634,10 @@ class Trainer:
             "probe_sets_sha1": self.probe_fingerprint,
             "probe_candidate_buckets_sha1": self.candidate_buckets_sha1,
             "probe_seed": self.probe_seed,
+            "probe_blocks_per_bucket": self.probe_blocks_per_bucket,
+            "min_probe_blocks_per_bucket": self.min_probe_blocks,
             "config": self.cfg,
+            "config_sha256": _canonical_sha256(self.cfg),
             "model_config": self.model_cfg.to_dict(),
             "trainer_state": {
                 "wall_time_seconds": self.elapsed_s(),
@@ -524,7 +706,7 @@ class Trainer:
             self.device,
             batch_size=self.eval_batch_size,
             autocast_ctx=self._autocast_ctx,
-            max_blocks=self.max_val_blocks,
+            max_blocks=self.final_max_val_blocks if final else self.max_val_blocks,
         )
         record = {
             "split": "validation",
@@ -614,9 +796,14 @@ class Trainer:
         Range checks run before indexing the probe mask, so negative IDs cannot
         use NumPy negative indexing to bypass probe protection.
         """
-        ids = np.asarray(ids, dtype=np.int64)
-        if ids.ndim != 1:
+        raw = np.asarray(ids)
+        if raw.ndim != 1:
             raise ValueError("Sampler IDs must be a one-dimensional array")
+        if raw.dtype == np.bool_ or not np.issubdtype(raw.dtype, np.integer):
+            raise ValueError(
+                f"Sampler IDs must be integers (got {raw.dtype}); non-integer IDs are rejected"
+            )
+        ids = raw.astype(np.int64, copy=False)
         if ids.size != self.micro_batch_size:
             raise ValueError(
                 f"Sampler returned {ids.size} IDs; expected micro_batch_size {self.micro_batch_size}"
@@ -659,6 +846,7 @@ class Trainer:
             t_step = time.perf_counter()
             self.optimizer.zero_grad(set_to_none=True)
             micro_loss_sum = 0.0
+            step_draw_ids = []
             for _ in range(self.grad_accum):
                 ids = self.sampler.next_ids(self.micro_batch_size)
                 self._check_gradient_ids(ids)
@@ -666,6 +854,7 @@ class Trainer:
                 with self._autocast_ctx():
                     _, loss = self.model(x, y)
                 self.tracker.update(ids)
+                step_draw_ids.append(np.asarray(ids, dtype=np.int64).copy())
                 self.scaler.scale(loss / float(self.grad_accum)).backward()
                 micro_loss_sum += float(loss.item())
             train_loss = micro_loss_sum / float(self.grad_accum)
@@ -682,6 +871,16 @@ class Trainer:
             step_time = time.perf_counter() - t_step
             self.step += 1
             self.tokens_seen += self.tokens_per_step
+            flat_draw_ids = np.concatenate(step_draw_ids).astype(np.int64)
+            self._append_jsonl(
+                "sampled_ids.jsonl",
+                {
+                    "step": self.step,
+                    "tokens_seen": self.tokens_seen,
+                    "num_draws": int(flat_draw_ids.size),
+                    "ids": flat_draw_ids.tolist(),
+                },
+            )
 
             self._int_steps += 1
             self._int_loss_sum += train_loss
@@ -781,6 +980,9 @@ class Trainer:
             "peak_vram_mb": self._vram_stats()["vram_peak_mb"],
             "sampler_final_stats": self.sampler.stats(),
             "exposure_final": self.tracker.summary(),
+            "sampled_ids_sha256": _sha256_file(self.run_dir / "sampled_ids.jsonl"),
+            "run_metadata_sha256": _sha256_file(self.run_dir / "run_metadata.json"),
+            "git": _git_info(),
             "probe_sets_sha1": self.probe_fingerprint,
             "probe_candidate_buckets_sha1": self.candidate_buckets_sha1,
             "probe_seed": self.probe_seed,

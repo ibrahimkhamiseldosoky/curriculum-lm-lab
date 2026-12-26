@@ -1,0 +1,13 @@
+# Model A - Uniform random baseline: IID draws with replacement from all
+# eligible train blocks (all 10 difficulty buckets, fixed probes excluded).
+name: A
+description: Uniform random sampling over eligible training blocks (baseline)
+run_name: A_seed101
+seed: 101
+
+sampler:
+  type: random
+
+model: model.yaml
+training: training.yaml
+data: data.yaml

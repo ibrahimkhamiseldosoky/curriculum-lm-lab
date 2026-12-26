@@ -25,9 +25,10 @@ budget:
   max_tokens: 25000000       # training tokens (input tokens) per run; identical for every arm
 
 evaluation:
-  interval_tokens: 500000    # validation cadence, in training tokens
+  interval_tokens: 1000000    # main-experiment validation cadence (pilot overrides to 250k via CLI)
   batch_size: 32
-  max_validation_blocks: null   # null -> evaluate all validation blocks
+  max_validation_blocks: 1024    # fixed strided subset for periodic validation curves
+  final_max_validation_blocks: null   # null -> all validation blocks for the final primary metric
   max_test_blocks: null
   run_test_at_end: true
   min_probe_blocks_per_bucket: 128   # adaptive sampler probes: minimum train blocks per bucket (128 x 512 = 65,536 scored tokens)
@@ -37,6 +38,15 @@ evaluation:
 probe:
   seed: 9001
   blocks_per_bucket: 128
+
+# Frozen training-only difficulty map shared by every arm. Fingerprints are
+# checked against difficulty_meta.json and the saved files on every run.
+difficulty:
+  meta_path: artifacts/difficulty_scores/difficulty_meta.json
+  buckets_path: artifacts/difficulty_scores/train_difficulty_buckets.npz
+  probes_path: artifacts/difficulty_scores/train_probe_sets.npz
+  candidate_buckets_sha1: 6a427de930b47f581a26f9e87ae4dc1578ce1625
+  probe_sets_sha1: efcbc310b85b8be9ae4f6e8aab548443539c2a8b
 
 checkpoint:
   interval_tokens: 5000000

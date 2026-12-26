@@ -1,0 +1,17 @@
+# Model D - Adaptive learning-progress sampling: updates bucket probabilities
+# only from fixed train-only probe losses measured at each periodic eval.
+name: D
+description: Adaptive learning-progress sampling on frozen train-only probe sets
+run_name: D_seed101
+seed: 101
+
+sampler:
+  type: adaptive
+  progress_smoothing_beta: 0.5
+  uniform_mix_alpha: 0.2
+  probability_floor: 0.02
+  probability_cap: 0.25
+
+model: model.yaml
+training: training.yaml
+data: data.yaml

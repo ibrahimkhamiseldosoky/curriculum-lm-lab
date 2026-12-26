@@ -66,6 +66,13 @@ class Sampler(abc.ABC):
         """
         return {}
 
+    def on_train_start(self, total_steps: int, tokens_per_step: int, context_length: int) -> None:
+        """Optional hook called once by the shared loop before training starts.
+
+        Gives probability schedules the exact training horizon without reading
+        loop internals. Samplers without a time-based schedule ignore it.
+        """
+
     def on_eval(
         self,
         step: int,

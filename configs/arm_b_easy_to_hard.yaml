@@ -1,0 +1,17 @@
+# Model B - Easy-to-hard curriculum: start with p_easy (frozen difficulty
+# buckets), interpolate linearly to p_hard over the training budget.
+name: B
+description: Easy-to-hard curriculum over frozen training-only difficulty buckets
+run_name: B_seed101
+seed: 101
+
+sampler:
+  type: easy_to_hard
+  kappa: 2.0
+  probability_floor: 0.02
+  probability_cap: 0.25
+  schedule: linear
+
+model: model.yaml
+training: training.yaml
+data: data.yaml

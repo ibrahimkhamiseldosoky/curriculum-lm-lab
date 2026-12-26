@@ -194,9 +194,10 @@ def test_budget_must_cover_one_step_and_reports_actual_tokens(tmp_path):
 
 
 def _patch_sampler(monkeypatch, sampler_cls, holder):
-    def make_sampler(sampler_cfg, num_examples, seed, probe_cfg=None):
+    def make_sampler(sampler_cfg, num_examples, seed, probe_cfg=None, difficulty_cfg=None):
         holder["sampler"] = sampler_cls(num_examples, seed)
         holder["probe_cfg"] = probe_cfg
+        holder["difficulty_cfg"] = difficulty_cfg
         return holder["sampler"]
 
     monkeypatch.setattr("curriculum_lab.training.train.build_sampler", make_sampler)
@@ -220,7 +221,7 @@ def test_probe_losses_are_passed_to_sampler(tmp_path, monkeypatch):
                 "seed": 9001,
                 "blocks_per_bucket": 4,
                 "candidate_buckets_sha1": bucket_map_fingerprint(
-                    {"easy": np.arange(0, 4), "hard": np.arange(4, 8)}, self.num_examples
+                    {"easy": np.arange(0, 4), "hard": np.arange(4, self.num_examples)}, self.num_examples
                 ),
             }
 
@@ -281,7 +282,9 @@ class _ProbeBase(ShuffledSampler):
         return {
             "seed": 9001,
             "blocks_per_bucket": 4,
-            "candidate_buckets_sha1": bucket_map_fingerprint(self.probe_sets(), self.num_examples),
+            "candidate_buckets_sha1": bucket_map_fingerprint(
+                {"easy": np.arange(0, 4), "hard": np.arange(4, self.num_examples)}, self.num_examples
+            ),
         }
 
 
@@ -336,7 +339,7 @@ def test_probe_info_must_match_shared_probe_config(tmp_path, monkeypatch):
         "seed": 9001,
         "blocks_per_bucket": 4,
         "candidate_buckets_sha1": bucket_map_fingerprint(
-            {"easy": np.arange(0, 4), "hard": np.arange(4, 8)}, 64
+            {"easy": np.arange(0, 4), "hard": np.arange(4, 64)}, 64
         ),
     }
     cases = [
