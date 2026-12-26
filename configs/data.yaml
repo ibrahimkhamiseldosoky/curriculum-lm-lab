@@ -1,0 +1,26 @@
+dataset:
+  repo_id: roneneldan/TinyStories
+  revision: f54c09fd23315a6f9c86f9dc80f725de7d8f9c64   # pinned commit on the Hugging Face Hub
+  license: cdla-sharing-1.0
+  train_file: TinyStoriesV2-GPT4-train.txt
+  valid_file: TinyStoriesV2-GPT4-valid.txt
+  delimiter: "<|endoftext|>"
+
+split:
+  # TinyStories has no official test split. We carve a deterministic test split
+  # from the training file (hash based) and never use it for training.
+  test_fraction: 0.01
+  seed: 1234
+
+tokenizer:
+  name: tokenizer_8k
+  vocab_size: 8000
+  eos_token: "<|eos|>"
+  min_frequency: 2
+  context_length: 512
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  manifests_dir: data/manifests
+  tokenizer_dir: artifacts/tokenizers

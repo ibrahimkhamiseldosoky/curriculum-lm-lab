@@ -1,0 +1,47 @@
+{
+  "created_at_utc": "2026-12-26T15:18:16.119921+00:00",
+  "tokenizer": {
+    "name": "tokenizer_8k",
+    "vocab_size": 8000,
+    "eos_token": "<|eos|>",
+    "eos_id": 0,
+    "tokenizer_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53"
+  },
+  "per_story_eos": true,
+  "dtype": "uint16",
+  "splits": {
+    "train": {
+      "stories": 2690294,
+      "tokens": 530980901,
+      "mean_tokens_per_story": 197.36909832159608,
+      "max_tokens_per_story": 1570,
+      "min_tokens_per_story": 2,
+      "tokens_bin_bytes": 1061961802,
+      "tokens_bin_sha256": "08e8d566f596aaacad707b5aaae08a992f51b5c652c715fb067e1d6fc3ba2848",
+      "tokens_bin": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\data\\processed\\train_tokens.bin",
+      "offsets_npy": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\data\\processed\\train_stories.npy"
+    },
+    "validation": {
+      "stories": 27630,
+      "tokens": 5416343,
+      "mean_tokens_per_story": 196.03123416576184,
+      "max_tokens_per_story": 1108,
+      "min_tokens_per_story": 59,
+      "tokens_bin_bytes": 10832686,
+      "tokens_bin_sha256": "753a9430cb5d8e48c4ee618d8957e1a98b3a88d65c2276cd94dc2965c5900c19",
+      "tokens_bin": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\data\\processed\\validation_tokens.bin",
+      "offsets_npy": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\data\\processed\\validation_stories.npy"
+    },
+    "test": {
+      "stories": 27200,
+      "tokens": 5375045,
+      "mean_tokens_per_story": 197.61194852941176,
+      "max_tokens_per_story": 1080,
+      "min_tokens_per_story": 74,
+      "tokens_bin_bytes": 10750090,
+      "tokens_bin_sha256": "cff3563f081fdccaa4652f5dad2433dbfe3ff908742a869183bf4cfed95f6d9e",
+      "tokens_bin": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\data\\processed\\test_tokens.bin",
+      "offsets_npy": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\data\\processed\\test_stories.npy"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "created_at_utc": "2026-12-26T15:15:10.174484+00:00",
+  "dataset": {
+    "repo_id": "roneneldan/TinyStories",
+    "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+    "license": "cdla-sharing-1.0"
+  },
+  "text_transform": "strip leading/trailing whitespace around the story delimiter; text otherwise unchanged",
+  "deduplication": "exact text duplicates (sha1 of stripped UTF-8 text); first occurrence kept",
+  "id_scheme": "ts-<train|valid|test>-<first 16 hex chars of sha1(text)>",
+  "split_policy": {
+    "validation": "official TinyStories validation file (minus duplicates of train)",
+    "test": "deterministic hash carve-out of 0.0100 of train-source stories (seed 1234); never used for training or difficulty calibration"
+  },
+  "splits": {
+    "train": {
+      "records": 2690294,
+      "chars": 2163087658,
+      "empty_removed": 205,
+      "duplicates_removed_within_source": 1,
+      "duplicates_removed_cross_source": 0,
+      "source_records": 2717700,
+      "final_records": 2690294,
+      "jsonl": "data/processed/train.jsonl",
+      "jsonl_sha256": "df8c6e4991084a3bb518ce76eea6324a2946592f9c40f8d4468e5faca74faf53",
+      "jsonl_bytes": 2428575962
+    },
+    "validation": {
+      "records": 27630,
+      "chars": 22067904,
+      "empty_removed": 1,
+      "duplicates_removed_within_source": 0,
+      "duplicates_removed_cross_source": 0,
+      "source_records": 27631,
+      "final_records": 27630,
+      "jsonl": "data/processed/validation.jsonl",
+      "jsonl_sha256": "4760456951f092aab2380f281ed6dd0090a5c9a21f8eabdefa870d3ba8af731f",
+      "jsonl_bytes": 24874937
+    },
+    "test": {
+      "records": 27200,
+      "chars": 21899684,
+      "empty_removed": 0,
+      "duplicates_removed_within_source": 0,
+      "duplicates_removed_cross_source": 0,
+      "final_records": 27200,
+      "jsonl": "data/processed/test.jsonl",
+      "jsonl_sha256": "7e660769ded0da9962e48e8818f8c1741d8cf9bcbf02005cd7c3f5b3ee83be0c",
+      "jsonl_bytes": 24530434
+    }
+  },
+  "duplicate_examples": [
+    {
+      "source": "train_source",
+      "source_index": 1832475,
+      "kept_id": "ts-train-d9c768782ea8653d",
+      "kept_split": "train",
+      "kind": "duplicates_removed_within_source",
+      "preview": "Once"
+    }
+  ]
+}

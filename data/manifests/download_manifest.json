@@ -1,0 +1,24 @@
+{
+  "repo_id": "roneneldan/TinyStories",
+  "revision_requested": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+  "revision_resolved": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+  "license": "cdla-sharing-1.0",
+  "last_modified": "2024-08-12 13:27:26+00:00",
+  "downloaded_at_utc": "2026-12-26T15:06:52.657107+00:00",
+  "files": [
+    {
+      "split": "train_source",
+      "filename": "TinyStoriesV2-GPT4-train.txt",
+      "path": "data/raw/TinyStoriesV2-GPT4-train.txt",
+      "bytes": 2227753162,
+      "sha256": "6418d412de72888f52b5142c761ac21a582f7d1166f0bfbdb5f03ccfdec90443"
+    },
+    {
+      "split": "validation_source",
+      "filename": "TinyStoriesV2-GPT4-valid.txt",
+      "path": "data/raw/TinyStoriesV2-GPT4-valid.txt",
+      "bytes": 22502601,
+      "sha256": "6874bae9a4c1a4e7edcf0e53b86c17817e9cf881fc75ff2368da457b80c0585d"
+    }
+  ]
+}

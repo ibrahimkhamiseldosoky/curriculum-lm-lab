@@ -1,0 +1,62 @@
+{
+  "created_at_utc": "2026-12-26T15:23:34.219378+00:00",
+  "context_length": 512,
+  "block_len": 513,
+  "packing": "stories concatenated in order with per-story EOS; blocks of context_length+1 tokens; next-token targets shifted by one",
+  "splits": {
+    "train": {
+      "split": "train",
+      "num_blocks": 1035050,
+      "block_len": 513,
+      "context_length": 512,
+      "num_stories": 2690294,
+      "num_tokens_total": 530980901,
+      "num_tokens_used": 530980650,
+      "remainder_tokens_dropped": 251,
+      "first_block_id": "train-blk-0000000",
+      "last_block_id": "train-blk-1035049",
+      "blocks_bin": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\data\\processed\\train_blocks.bin",
+      "blocks_sha256": "844f6aaf766c0ee1e2727b77469e3ce9869d7254bdb172070097e9c95abdcfc8",
+      "stories_map": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\data\\processed\\train_blocks_stories.npz",
+      "source_tokens_bin": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\data\\processed\\train_tokens.bin",
+      "source_tokens_sha256": "08e8d566f596aaacad707b5aaae08a992f51b5c652c715fb067e1d6fc3ba2848",
+      "created_at_utc": "2026-12-26T15:24:12.976726+00:00"
+    },
+    "validation": {
+      "split": "validation",
+      "num_blocks": 10558,
+      "block_len": 513,
+      "context_length": 512,
+      "num_stories": 27630,
+      "num_tokens_total": 5416343,
+      "num_tokens_used": 5416254,
+      "remainder_tokens_dropped": 89,
+      "first_block_id": "validation-blk-0000000",
+      "last_block_id": "validation-blk-0010557",
+      "blocks_bin": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\data\\processed\\validation_blocks.bin",
+      "blocks_sha256": "9ce905d7a772801e695f9aa980f07a1172543467f61daf72d124788329cb9239",
+      "stories_map": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\data\\processed\\validation_blocks_stories.npz",
+      "source_tokens_bin": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\data\\processed\\validation_tokens.bin",
+      "source_tokens_sha256": "753a9430cb5d8e48c4ee618d8957e1a98b3a88d65c2276cd94dc2965c5900c19",
+      "created_at_utc": "2026-12-26T15:24:13.511463+00:00"
+    },
+    "test": {
+      "split": "test",
+      "num_blocks": 10477,
+      "block_len": 513,
+      "context_length": 512,
+      "num_stories": 27200,
+      "num_tokens_total": 5375045,
+      "num_tokens_used": 5374701,
+      "remainder_tokens_dropped": 344,
+      "first_block_id": "test-blk-0000000",
+      "last_block_id": "test-blk-0010476",
+      "blocks_bin": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\data\\processed\\test_blocks.bin",
+      "blocks_sha256": "49f06c4722f7912749e8bec55028fe7bd45c1276d7f27a33d28b6f8e180583b4",
+      "stories_map": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\data\\processed\\test_blocks_stories.npz",
+      "source_tokens_bin": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\data\\processed\\test_tokens.bin",
+      "source_tokens_sha256": "cff3563f081fdccaa4652f5dad2433dbfe3ff908742a869183bf4cfed95f6d9e",
+      "created_at_utc": "2026-12-26T15:24:13.741433+00:00"
+    }
+  }
+}

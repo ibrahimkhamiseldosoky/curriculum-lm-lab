@@ -1,0 +1,12 @@
+# Model A - Conventional training (baseline): examples in random order, new order each epoch.
+name: A
+description: Conventional shuffled training (baseline)
+run_name: A_seed101
+seed: 101
+
+sampler:
+  type: shuffled
+
+model: model.yaml
+training: training.yaml
+data: data.yaml

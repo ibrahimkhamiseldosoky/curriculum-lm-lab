@@ -1,0 +1,15 @@
+{
+  "name": "tokenizer_8k",
+  "type": "byte_level_bpe",
+  "vocab_size": 8000,
+  "eos_token": "<|eos|>",
+  "eos_id": 0,
+  "trained_on_split": "train",
+  "trained_on_file": "data/processed/train.jsonl",
+  "trained_on_sha256": "df8c6e4991084a3bb518ce76eea6324a2946592f9c40f8d4468e5faca74faf53",
+  "training_stories": 2690294,
+  "min_frequency": 2,
+  "context_length": 512,
+  "tokenizer_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+  "trained_at_utc": "2026-12-26T15:18:16.081745+00:00"
+}

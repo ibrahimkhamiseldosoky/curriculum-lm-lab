@@ -1,0 +1,46 @@
+# Shared training configuration. The sampler is the only per-arm difference.
+seed: 101
+model_init_seed: null        # null -> use seed. Same seed group => same initial weights.
+device: cuda                 # falls back to cpu if CUDA is not available
+precision: fp16              # fp16 | bf16 | fp32 (mixed precision on CUDA)
+
+optimizer:
+  name: adamw
+  lr: 0.0003
+  betas: [0.9, 0.95]
+  eps: 1.0e-8
+  weight_decay: 0.1
+  grad_clip: 1.0
+
+scheduler:
+  name: cosine
+  warmup_fraction: 0.03      # 3% of updates
+  min_lr_ratio: 0.1
+
+batch:
+  micro_batch_size: 32       # sequences per forward/backward (each is context_length tokens); pilot choice on RTX 2070 Super 8 GB (peak 4.46 GB)
+  grad_accum_steps: 1        # effective batch = micro_batch_size * grad_accum_steps * context_length tokens (16384 with the values above)
+
+budget:
+  max_tokens: 25000000       # training tokens (input tokens) per run; identical for every arm
+
+evaluation:
+  interval_tokens: 500000    # validation cadence, in training tokens
+  batch_size: 32
+  max_validation_blocks: null   # null -> evaluate all validation blocks
+  max_test_blocks: null
+  run_test_at_end: true
+
+checkpoint:
+  interval_tokens: 5000000
+  keep_last: 3
+
+logging:
+  interval_steps: 10
+  sample_prompts:
+    - "Once upon a time"
+    - "The little dog"
+  max_new_tokens: 80
+  temperature: 0.8
+  top_k: 50
+  generation_seed: 1234

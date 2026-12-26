@@ -1,0 +1,19 @@
+# Shared decoder-only Transformer configuration (identical for all four arms).
+architecture: gpt_decoder_only
+vocab_size: 8000        # must equal the tokenizer vocabulary size
+n_layer: 6
+n_head: 5
+n_embd: 320
+mlp_dim: 1280
+context_length: 512
+activation: gelu_tanh
+norm: pre_layernorm
+norm_eps: 1.0e-5
+position_encoding: learned
+tie_weights: true       # input embedding and LM head share one weight matrix
+dropout: 0.0
+bias: false
+init:
+  scheme: gpt2_normal
+  std: 0.02
+  residual_projection_scaled: true   # proj weights ~ N(0, std / sqrt(2 * n_layer))
