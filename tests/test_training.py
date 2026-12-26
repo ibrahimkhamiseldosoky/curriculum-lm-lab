@@ -220,7 +220,7 @@ def test_probe_losses_are_passed_to_sampler(tmp_path, monkeypatch):
                 "seed": 9001,
                 "blocks_per_bucket": 4,
                 "candidate_buckets_sha1": bucket_map_fingerprint(
-                    {"easy": np.arange(0, 4), "hard": np.arange(4, 8)}
+                    {"easy": np.arange(0, 4), "hard": np.arange(4, 8)}, self.num_examples
                 ),
             }
 
@@ -281,7 +281,7 @@ class _ProbeBase(ShuffledSampler):
         return {
             "seed": 9001,
             "blocks_per_bucket": 4,
-            "candidate_buckets_sha1": bucket_map_fingerprint(self.probe_sets()),
+            "candidate_buckets_sha1": bucket_map_fingerprint(self.probe_sets(), self.num_examples),
         }
 
 
@@ -336,7 +336,7 @@ def test_probe_info_must_match_shared_probe_config(tmp_path, monkeypatch):
         "seed": 9001,
         "blocks_per_bucket": 4,
         "candidate_buckets_sha1": bucket_map_fingerprint(
-            {"easy": np.arange(0, 4), "hard": np.arange(4, 8)}
+            {"easy": np.arange(0, 4), "hard": np.arange(4, 8)}, 64
         ),
     }
     cases = [
@@ -347,6 +347,8 @@ def test_probe_info_must_match_shared_probe_config(tmp_path, monkeypatch):
             {k: v for k, v in good.items() if k != "candidate_buckets_sha1"},
             "candidate_buckets_sha1",
         ),
+        ("not_hex", {**good, "candidate_buckets_sha1": "z" * 40}, "candidate_buckets_sha1"),
+        ("too_short", {**good, "candidate_buckets_sha1": "a" * 39}, "candidate_buckets_sha1"),
     ]
 
     class InfoSampler(_ProbeBase):

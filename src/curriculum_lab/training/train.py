@@ -26,6 +26,7 @@ from ..samplers.probes import (
     DEFAULT_MIN_PROBE_BLOCKS_PER_BUCKET,
     DEFAULT_PROBE_BLOCKS_PER_BUCKET,
     DEFAULT_PROBE_SEED,
+    is_sha1_hex,
     probe_set_fingerprint,
     validate_probe_sets,
 )
@@ -230,16 +231,19 @@ class Trainer:
                     f"configured probe.blocks_per_bucket ({self.probe_blocks_per_bucket})"
                 )
             candidate_sha1 = info.get("candidate_buckets_sha1")
-            if not isinstance(candidate_sha1, str) or len(candidate_sha1) != 40:
+            if not is_sha1_hex(candidate_sha1):
                 raise ValueError(
-                    "sampler.probe_info() must include candidate_buckets_sha1 "
-                    "(use samplers.probes.bucket_map_fingerprint on the frozen bucket map)"
+                    "sampler.probe_info() must include candidate_buckets_sha1 as a "
+                    "40-character lowercase hex SHA-1 (use samplers.probes.bucket_map_fingerprint "
+                    "on the frozen bucket map)"
                 )
             self.candidate_buckets_sha1 = candidate_sha1
             self.probe_mask = np.zeros(self.train_blocks.num_blocks, dtype=bool)
             for ids in self.probe_sets.values():
                 self.probe_mask[ids] = True
             self.probe_fingerprint = probe_set_fingerprint(self.probe_sets)
+            if not is_sha1_hex(self.probe_fingerprint):
+                raise ValueError("Probe set fingerprint is not a hex SHA-1")
 
         # ---- logging cadence ----
         ckpt_cfg = self.training["checkpoint"]

@@ -3,24 +3,25 @@
 Phase One research environment: can a language model learn better with the same
 architecture, data and token budget, only by changing the order of examples?
 
-Status: Stages 1-3 of the roadmap (data pipeline, Transformer, shuffled baseline).
-The other samplers are added after the baseline is verified. Rules that Stage 4
-builds on are settled in the section "Rules settled before Stage 4" below.
+Status: Stages 1-4 of the roadmap (data pipeline, Transformer, shuffled
+baseline, reference model and frozen difficulty scores). The other samplers
+are added after the baseline is verified. Rules settled before Stage 4 are in
+the section "Rules settled before Stage 4" below.
 
 ## Layout
 
 ```plaintext
-configs/     model.yaml, training.yaml, data.yaml, arm_a_shuffled.yaml
+configs/     model.yaml training.yaml data.yaml arm_a_shuffled.yaml reference_model.yaml
 data/        raw/ processed/ manifests/   (large files, not in git)
 artifacts/   tokenizers/ reference_model/ difficulty_scores/ checkpoints/
 src/curriculum_lab/
   config.py
-  data/      download.py preprocess.py tokenize.py pack.py difficulty.py
+  data/      download.py preprocess.py tokenize.py pack.py difficulty.py scoring.py
   model/     attention.py transformer.py
-  samplers/  base.py shuffled.py
+  samplers/  base.py shuffled.py probes.py
   training/  train.py optimizer.py scheduler.py checkpoint.py
   evaluation/ validation.py generation.py metrics.py
-scripts/     prepare_data.py run_pilot.py
+scripts/     prepare_data.py run_pilot.py train_reference.py score_difficulty.py
 tests/
 results/     one directory per run (not in git)
 ```
@@ -129,7 +130,11 @@ Tests verify that changing future tokens does not change earlier logits.
     the candidate bucket map (`bucket_map_fingerprint`) in `probe_info()`; the
     loop checks these and saves both SHA-1s (candidate buckets and selected
     probes) in checkpoints, logs and summary. Resume rejects a change in
-    either fingerprint or in the probe seed.
+    either fingerprint or in the probe seed. `bucket_map_fingerprint`
+    validates the map before hashing: non-empty bucket names, one-dimensional
+    integer IDs, IDs in the training split, no duplicates in a bucket, and no
+    block in two buckets. The loop also checks that the reported fingerprints
+    are 40-character lowercase hex SHA-1 strings.
   - Probe blocks are never used for gradient updates: every training batch is
     checked. Shape (1-D, length = micro_batch_size) and range (0 to number of
     train blocks - 1) are checked before the probe mask is indexed, so
@@ -139,6 +144,45 @@ Tests verify that changing future tokens does not change earlier logits.
     i.e. 65,536 scored tokens per bucket.
   - Probe loss uses the same `evaluate()` as validation: eval mode (dropout
     off), no grad, fixed block order, float32 cross-entropy summed over tokens.
+
+## Stage 4: reference model and difficulty scores
+
+```bash
+.venv/Scripts/python scripts/train_reference.py
+.venv/Scripts/python scripts/score_difficulty.py
+.venv/Scripts/python scripts/verify_stage4.py
+```
+
+- Reference model (`configs/reference_model.yaml`, `artifacts/reference_model/`):
+  3 layers, 4 heads, hidden 128, MLP 512, context 512, 1,681,152 parameters.
+  It trains on 4,096 fixed train-split blocks (calibration seed 4242) for
+  9,994,240 tokens (305 steps, 32 s, final train loss 3.73) and is then
+  frozen. Validation and test data are never used. It is not one of the four
+  arms.
+- Story score: mean next-token NLL per scored token under the frozen
+  reference model. Each story is scored alone with windows of at most 512
+  targets (EOS is a target; windows never cross a story boundary). All
+  2,690,294 train stories were scored (528,290,607 targets, 24.4 min on the
+  8 GB GPU). Mean score 3.706, std 0.429, range 1.51 to 9.94.
+- Block difficulty: target-token-weighted mean story score over `block[1:]`
+  using the block-to-story map. Weights sum to 512 for all 1,035,050 blocks.
+  Mean 3.748, std 0.249, range 2.92 to 7.64.
+- Difficulty buckets: 10 equal-count buckets of 103,505 train blocks each,
+  sorted by (block difficulty, block index). `bucket_00` is the easiest (mean
+  block difficulty 3.363); `bucket_09` is the hardest (4.229).
+- Frozen outputs in `artifacts/difficulty_scores/`: `train_story_scores.npy`,
+  `train_block_difficulty.npy`, `train_difficulty_buckets.npz`,
+  `train_probe_sets.npz` (fixed 128-block probe set per bucket, probe seed
+  9001) and `difficulty_meta.json`. Fingerprints:
+  - candidate buckets SHA-1: `6a427de930b47f581a26f9e87ae4dc1578ce1625`
+  - probe sets SHA-1: `efcbc310b85b8be9ae4f6e8aab548443539c2a8b`
+- `scripts/verify_stage4.py` checks that the 10 buckets cover every train block
+  exactly once, have increasing mean difficulty, that the 1,280 probe blocks
+  are disjoint with 128 per bucket, and that both fingerprints match the
+  metadata.
+- Validation and test sets are never scored for calibration. The reference
+  model saw only 2.1M of the 531M train tokens (0.4%), so the difficulty
+  score is relative to this small model, not a measure of absolute difficulty.
 
 ## Tests
 
@@ -195,7 +239,7 @@ final budget, and the evaluation set size for frequent validation.
 | 1 | Environment, data pipeline, tokenizer | done |
 | 2 | Transformer, attention, checkpointing | done |
 | 3 | Shuffled baseline, training loop, pilot | done (pilot above) |
-| 4 | Reference model + difficulty scoring | next |
+| 4 | Reference model + difficulty scoring | done (frozen in `artifacts/`) |
 | 5 | Easy-to-hard and hard-to-easy samplers | next |
 | 6 | Adaptive sampler | next |
 | 7 | Pilot all four arms, power analysis | next |

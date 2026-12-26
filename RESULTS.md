@@ -23,10 +23,11 @@ Rule: the training loop is shared by all arms. It asks a sampler for example
 IDs. Only the sampler differs between arms. All arms in one seed group start
 from the same initial weights.
 
-Current status: only Arm A (shuffled) is implemented and has run. Arms B, C
-and D, the reference model, difficulty scores, diagnostics and the main
-experiment are not built yet. So the results below are a verified baseline and
-its pilot run, not yet a test of the research question.
+Current status: Arm A (shuffled) is implemented and has run. The frozen
+reference model and the difficulty scores exist (Stage 4, section 5.2). Arms
+B, C and D, diagnostics and the main experiment are not built yet. So the
+results below are a verified baseline, its pilot run and the frozen
+difficulty data, not yet a test of the research question.
 
 ## 2. Hardware and software
 
@@ -197,6 +198,70 @@ Shared by all arms:
    initialized once per init pass, not once through `wte` and again through
    `lm_head`. A test checks this for both construction and the seeded run init.
 
+## 5.2 Stage 4: frozen reference model and difficulty scores
+
+Reference model (`configs/reference_model.yaml`, `artifacts/reference_model/`):
+
+- Decoder-only Transformer with the same code as the main model: 3 layers,
+  4 heads x 32, hidden 128, MLP 512, context 512, vocab 8,000, tied
+  embeddings, dropout 0, seed 2025. Measured parameter count: **1,681,152**.
+- Training data: 4,096 fixed train-split blocks chosen at random without
+  replacement (calibration seed 4242), i.e. 2,097,152 tokens per pass. Only
+  the train split is used; validation and test data are never used.
+- Trained for 305 steps of 32,768 tokens = 9,994,240 tokens (4.8 passes over
+  the calibration blocks). Train loss 7.60 at step 25, 3.73 at step 305.
+  Wall time 32.3 s, 309.5k tokens/s, fp16 on the RTX 2070 Super.
+- Model file SHA-256: `2598f0dea7a685b747cdaf8420416be875ed0a5c9bb6b856ea59623175bd064a`.
+  It is frozen and not overwritten; script refuses to run if metadata exists.
+
+The reference model saw only 0.4% of the train tokens. Its scores are a
+consistent relative difficulty signal under this model, not absolute story
+difficulty and not a claim about the 10M main model.
+
+Scoring (`scripts/score_difficulty.py`, `artifacts/difficulty_scores/`):
+
+- Story score = mean next-token NLL (nats per scored token) of the story alone
+  under the frozen reference model. Story tokens end with EOS; targets are
+  `t[1..L-1]`; windows of at most 512 targets never cross a story boundary.
+  Model is in eval mode with no gradients, fp16 autocast, float32 NLL.
+- All 2,690,294 train stories scored: 528,290,607 targets, 24.4 min wall time.
+  Story score mean 3.706, std 0.429, min 1.505, max 9.944. Percentiles
+  1/5/25/50/75/95/99: 2.920 / 3.112 / 3.406 / 3.641 / 3.941 / 4.531 / 4.917.
+- Block difficulty = target-token-weighted mean story score over `block[1:]`
+  using the saved block-to-story map. Target weights sum to 512 for every one
+  of the 1,035,050 train blocks (checked during the run). Block difficulty
+  mean 3.748, std 0.249, min 2.921, max 7.637.
+- Ten equal-count difficulty buckets of 103,505 train blocks each, sorted by
+  (block difficulty, block index). `bucket_00` is the easiest; `bucket_09` is
+  the hardest. Mean block difficulty per bucket:
+
+| Bucket | Blocks | Mean difficulty | Min | Max | Probe blocks |
+| --- | --- | --- | --- | --- | --- |
+| bucket_00 | 103,505 | 3.363 | 2.921 | 3.448 | 128 |
+| bucket_01 | 103,505 | 3.494 | 3.448 | 3.535 | 128 |
+| bucket_02 | 103,505 | 3.570 | 3.535 | 3.603 | 128 |
+| bucket_03 | 103,505 | 3.634 | 3.603 | 3.664 | 128 |
+| bucket_04 | 103,505 | 3.695 | 3.664 | 3.725 | 128 |
+| bucket_05 | 103,505 | 3.757 | 3.725 | 3.789 | 128 |
+| bucket_06 | 103,505 | 3.824 | 3.789 | 3.861 | 128 |
+| bucket_07 | 103,505 | 3.903 | 3.861 | 3.949 | 128 |
+| bucket_08 | 103,505 | 4.008 | 3.949 | 4.078 | 128 |
+| bucket_09 | 103,505 | 4.229 | 4.078 | 7.637 | 128 |
+
+- Fixed probe sets: 128 blocks per bucket selected with probe seed 9001 (from
+  the shared `probe` config, not a run seed). 1,280 probes, all disjoint.
+- Fingerprints: candidate bucket map SHA-1
+  `6a427de930b47f581a26f9e87ae4dc1578ce1625`; selected probe sets SHA-1
+  `efcbc310b85b8be9ae4f6e8aab548443539c2a8b`.
+- `scripts/verify_stage4.py` re-checked the saved files: bucket coverage (every
+  train block once), increasing bucket mean difficulty, probe size and
+  disjointness, score counts, finite values, and both fingerprints.
+- Validation and test stories were not scored.
+- Scoring speed note: padding width is rounded up to multiples of 32 (capped
+  at context 512) and batch rows are 48. This cut scoring from about 4 hours
+  to 24.4 minutes, because each new GPU tensor shape has a large warm-up cost
+  and large batches hit the 8 GB memory limit.
+
 ## 6. Tests
 
 The automated test suite (pytest) covers: data cleaning and split policy,
@@ -205,10 +270,12 @@ the causal mask, gradient flow, parameter count (10,104,960), tied-weight
 initialization, checkpoint save/load, sampler epochs, probe-loss delivery to
 the sampler, probe rejection in gradient batches, gradient-batch ID
 validation (negative, out-of-range, wrong shape and length), probe-set
-validation and fixed probe selection, bucket-map fingerprint, probe config
-checks, dropout-free probe evaluation, the budget contract, exact resume
-equivalence, and an overfit sanity check. At the last run all **31 tests
-passed**.
+validation and fixed probe selection, bucket-map fingerprint validation and
+hex SHA-1 checks, probe config checks, dropout-free probe evaluation, the
+budget contract, exact resume equivalence, story-window coverage,
+reference-model story scoring against a manual forward pass, score
+independence from batch order, difficulty bucket assignment, and an overfit
+sanity check. At the last run all **36 tests passed**.
 
 ## 7. Micro-batch benchmark (30 optimizer steps each)
 
@@ -367,14 +434,16 @@ Verified:
   91 steps, and test loss matches validation.
 - Block difficulty weights sum to 512 for every block in every split.
 - The adaptive-sampler probe contract (train-only, fixed, excluded from
-  gradient batches, minimum bucket size, eval mode/no dropout), the budget
-  contract and tied-weight initialization have tests.
-- 31 automated tests pass.
+  gradient batches, minimum bucket size, eval mode/no dropout), gradient-batch
+  ID validation, candidate bucket map validation, and hex SHA-1 checks have
+  tests.
+- Stage 4: the reference model trained on train-only calibration blocks and is
+  frozen; all train stories are scored; 10 buckets cover all train blocks;
+  both fingerprints match the saved files (`scripts/verify_stage4.py`).
+- 36 automated tests pass.
 
 Not done yet (next stages):
 
-- Stage 4: reference model for difficulty scores, and scoring all train
-  stories. No difficulty score exists yet.
 - Stage 5: easy-to-hard and hard-to-easy samplers (Arms B and C).
 - Stage 6: adaptive sampler (Arm D) with train-only probe sets and learning
   progress.
@@ -383,5 +452,5 @@ Not done yet (next stages):
 - Stages 8-9: main experiment and analysis.
 
 Therefore no claim can yet be made about whether example order helps. The
-current result is a trustworthy, reproducible shuffled baseline and a
-measured sense of its cost and speed on this machine.
+current result is a trustworthy, reproducible shuffled baseline, frozen
+difficulty data and a measured sense of their cost and speed on this machine.

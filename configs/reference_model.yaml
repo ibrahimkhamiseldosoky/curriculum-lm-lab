@@ -1,0 +1,53 @@
+# Stage 4: frozen reference model for story difficulty scores.
+# It is trained on train-split blocks only. It is not one of the four arms.
+name: reference_model
+seed: 2025
+
+model:
+  vocab_size: 8000
+  n_layer: 3
+  n_head: 4
+  n_embd: 128
+  mlp_dim: 512
+  context_length: 512
+  activation: gelu_tanh
+  norm: pre_layernorm
+  norm_eps: 1.0e-5
+  position_encoding: learned
+  tie_weights: true
+  dropout: 0.0
+  bias: false
+  init:
+    scheme: gpt2_normal
+    std: 0.02
+    residual_projection_scaled: true
+
+training:
+  seed: 2025
+  device: cuda               # falls back to cpu if CUDA is not available
+  precision: fp16            # fp16 | bf16 | fp32
+  optimizer:
+    name: adamw
+    lr: 0.001
+    betas: [0.9, 0.95]
+    eps: 1.0e-8
+    weight_decay: 0.1
+    grad_clip: 1.0
+  scheduler:
+    name: cosine
+    warmup_fraction: 0.03
+    min_lr_ratio: 0.1
+  batch:
+    micro_batch_size: 64
+    grad_accum_steps: 1
+  budget:
+    max_tokens: 10000000      # tokens trained on the calibration blocks (train split only)
+  logging:
+    interval_steps: 25
+
+calibration:
+  # Fixed random subset of train-split blocks used to fit the reference model.
+  blocks: 4096               # 4096 x 512 = 2,097,152 tokens per pass
+  seed: 4242
+
+data: data.yaml

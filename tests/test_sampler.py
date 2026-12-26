@@ -118,10 +118,41 @@ def test_bucket_map_fingerprint_tracks_candidate_buckets():
     base = {"easy": np.arange(0, 100), "hard": np.arange(100, 200)}
     same = {"hard": np.arange(100, 200), "easy": np.arange(0, 100)}
     moved = {"easy": np.arange(0, 99), "hard": np.arange(99, 200)}
-    fp = bucket_map_fingerprint(base)
+    fp = bucket_map_fingerprint(base, 200)
     assert len(fp) == 40
-    assert fp == bucket_map_fingerprint(same)
-    assert fp != bucket_map_fingerprint(moved)
+    assert fp == bucket_map_fingerprint(same, 200)
+    assert fp != bucket_map_fingerprint(moved, 200)
     # Bucket map fingerprint is separate from the selected probe fingerprint.
     probes = select_probe_sets(base, blocks_per_bucket=10, seed=9001, num_train_blocks=200)
     assert fp != probe_set_fingerprint(probes)
+
+
+def test_bucket_map_fingerprint_validates_before_hashing():
+    from curriculum_lab.samplers.probes import bucket_map_fingerprint, is_sha1_hex
+
+    base = {"a": np.arange(0, 10), "b": np.arange(10, 20)}
+    fp = bucket_map_fingerprint(base, 20)
+    assert is_sha1_hex(fp)
+    assert not is_sha1_hex(fp.upper())
+    assert not is_sha1_hex("z" * 40)
+    assert not is_sha1_hex("a" * 39)
+    assert not is_sha1_hex(None)
+    with pytest.raises(ValueError, match="non-empty strings"):
+        bucket_map_fingerprint({"": np.arange(0, 5)}, 20)
+    with pytest.raises(ValueError, match="one-dimensional"):
+        bucket_map_fingerprint({"a": np.arange(0, 6).reshape(2, 3)}, 20)
+    with pytest.raises(ValueError, match="integers"):
+        bucket_map_fingerprint({"a": np.arange(0, 4, dtype=np.float32)}, 20)
+    with pytest.raises(ValueError, match="duplicate"):
+        bucket_map_fingerprint({"a": [0, 1, 1, 2]}, 20)
+    with pytest.raises(ValueError, match="training split"):
+        bucket_map_fingerprint({"a": [0, 1, 20]}, 20)
+    with pytest.raises(ValueError, match="training split"):
+        bucket_map_fingerprint({"a": [-1, 1, 2]}, 20)
+    with pytest.raises(ValueError, match="overlap"):
+        bucket_map_fingerprint({"a": [0, 1, 2], "b": [2, 3, 4]}, 20)
+    with pytest.raises(ValueError, match="no block IDs"):
+        bucket_map_fingerprint({"a": []}, 20)
+    # select_probe_sets runs the same validation before selecting.
+    with pytest.raises(ValueError, match="overlap"):
+        select_probe_sets({"a": [0, 1, 2], "b": [2, 3, 4]}, blocks_per_bucket=1, seed=1, num_train_blocks=20)
