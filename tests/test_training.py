@@ -88,6 +88,30 @@ def _prepare_data_dir(tmp_path: Path, n_train: int = 64, n_val: int = 8, vocab: 
     _make_blocks(processed, "validation", n_val, vocab, seed=2)
 
 
+def test_resume_preserves_logging_interval_accumulator(tmp_path):
+    """A metric logged after the resume boundary averages the same steps as an uninterrupted run."""
+    _prepare_data_dir(tmp_path)
+    cfg = tiny_run_cfg(tmp_path, max_tokens=64 * 6)
+    cfg["training"]["logging"]["interval_steps"] = 3
+
+    run_full = tmp_path / "full"
+    Trainer(cfg, run_full).train()
+
+    run_split = tmp_path / "split"
+    result = Trainer(cfg, run_split).train(stop_after_steps=4)
+    assert result["status"] == "interrupted" and result["step"] == 4
+    ckpt = run_split / "checkpoints" / "step_0000004.pt"
+    assert ckpt.exists()
+    summary = Trainer(cfg, run_split, resume_path=ckpt).train()
+    assert summary["status"] == "completed" and summary["step"] == 6
+
+    metrics_full = [json.loads(l) for l in (run_full / "metrics.jsonl").read_text(encoding="utf-8").splitlines()]
+    metrics_split = [json.loads(l) for l in (run_split / "metrics.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert [m["step"] for m in metrics_full] == [m["step"] for m in metrics_split] == [3, 6]
+    for a, b in zip(metrics_full, metrics_split):
+        assert a["train_loss"] == pytest.approx(b["train_loss"], abs=1e-12)
+
+
 def test_trainer_runs_logs_and_saves_expected_outputs(tmp_path):
     _prepare_data_dir(tmp_path)
     tokens_per_step = 4 * 2 * CONTEXT  # 64

@@ -561,6 +561,12 @@ class Trainer:
         self.prior_wall_s = float(ts.get("wall_time_seconds", 0.0))
         self.prior_eval_s = float(ts.get("eval_time_seconds", 0.0))
         self.best_val_loss = ts.get("best_val_loss")
+        # Restore the logging-interval accumulators so a log record spanning
+        # the resume boundary has the same windowed mean as an uninterrupted run.
+        self._int_steps = int(ts.get("int_steps", 0))
+        self._int_loss_sum = float(ts.get("int_loss_sum", 0.0))
+        self._int_time = float(ts.get("int_time", 0.0))
+        self._int_tokens = int(ts.get("int_tokens", 0))
         self.next_eval_tokens = max(self.eval_interval, ((self.tokens_seen // self.eval_interval) + 1) * self.eval_interval)
         self.next_ckpt_tokens = max(self.ckpt_interval, ((self.tokens_seen // self.ckpt_interval) + 1) * self.ckpt_interval)
         self.log.info("resumed from %s at step=%d tokens_seen=%d", path, self.step, self.tokens_seen)
@@ -664,6 +670,10 @@ class Trainer:
                 "best_val_loss": self.best_val_loss,
                 "total_steps": self.total_steps,
                 "max_tokens": self.max_tokens,
+                "int_steps": self._int_steps,
+                "int_loss_sum": self._int_loss_sum,
+                "int_time": self._int_time,
+                "int_tokens": self._int_tokens,
             },
         }
         ckpt_dir = self.run_dir / "checkpoints"
@@ -852,7 +862,8 @@ class Trainer:
         self.log.info("training start (resume step=%d)", self.step)
         self._t_run_start = time.perf_counter()
         self._eval_time_s = self.prior_eval_s
-        self._reset_interval_stats()
+        if self.step == 0:
+            self._reset_interval_stats()
         if self.device.type == "cuda":
             torch.cuda.reset_peak_memory_stats()
         self.model.train()
