@@ -17,5 +17,19 @@ artifacts/checkpoints/*
 results/*
 !results/.gitkeep
 
+# Publishable main-experiment analysis outputs (raw run dirs, checkpoints,
+# per-run JSONL files and pilot artifacts remain ignored and local-only).
+!results/matrix_main.json
+!results/analysis_main.json
+!results/independent_validation.log
+!results/analysis_main/
+results/analysis_main/*
+!results/analysis_main/*.csv
+!results/analysis_main/*.md
+!results/figures/
+results/figures/*
+!results/figures/*.png
+!results/figures/manifest.json
+
 # Hugging Face cache
 .cache/

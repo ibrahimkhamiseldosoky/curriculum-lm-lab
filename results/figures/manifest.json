@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "protocol": "docs/experiment_protocol.md v1.0 (+ docs/experiment_protocol_addendum.md)",
+  "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+  "dataset_runs": 12,
+  "n_figures": 12,
+  "note": "All figures are generated programmatically from the independently validated main-matrix dataset (results/analysis_main.json); no figure is hand-edited. See each entry for caption and source fields.",
+  "figures": [
+    {
+      "number": 1,
+      "id": "fig01_validation_curves_by_seed",
+      "filename": "fig01_validation_curves_by_seed.png",
+      "path": "results/figures/fig01_validation_curves_by_seed.png",
+      "title": "Periodic validation loss on the fixed 1,024-block subset, by arm and seed",
+      "caption": "Periodic validation cross-entropy (nats per target token) on the fixed 1,024-block validation subset (524,288 scored targets) at 24 evaluations spaced every 1,000,000 training tokens. Each panel is one sampler arm; lines are individual runs at seeds 101, 202 and 303. Losses are computed on the same fixed block order; lower is better.",
+      "source": [
+        "evals.jsonl: records with split='validation' and step < 1525",
+        "summary.json: run identity (arm, seed)"
+      ],
+      "bytes": 200479
+    },
+    {
+      "number": 2,
+      "id": "fig02_validation_curves_by_arm",
+      "filename": "fig02_validation_curves_by_arm.png",
+      "path": "results/figures/fig02_validation_curves_by_arm.png",
+      "title": "Periodic validation loss by arm: mean \u00b1 1 SD across 3 seeds",
+      "caption": "Seed-averaged periodic validation loss by arm with shaded \u00b11 SD band across the three seeds (sample SD). Each legend entry also gives the arm's mean periodic validation loss at the 24th (last) periodic evaluation, step 1465 (24.0M tokens); this is not the final full-validation loss at step 1525, which uses all 10,558 validation blocks.",
+      "source": [
+        "evals.jsonl: periodic validation records",
+        "derived: analysis_main.json learning_curves.by_arm_curve"
+      ],
+      "bytes": 109485
+    },
+    {
+      "number": 3,
+      "id": "fig03_validation_vs_wallclock",
+      "filename": "fig03_validation_vs_wallclock.png",
+      "path": "results/figures/fig03_validation_vs_wallclock.png",
+      "title": "Periodic validation loss vs cumulative wall-clock time",
+      "caption": "Periodic validation loss plotted against cumulative wall-clock seconds recorded at each evaluation (converted to minutes). Faint lines are individual seeds; bold lines join arm means at each evaluation index. Wall-clock times include all training, evaluation and I/O work up to that evaluation and are descriptive only; runs were executed sequentially on one host/GPU.",
+      "source": [
+        "evals.jsonl: periodic validation records (step, loss, elapsed_s)",
+        "derived: analysis_main.json learning_curves.by_arm_curve.wall_s_mean"
+      ],
+      "bytes": 176336
+    },
+    {
+      "number": 4,
+      "id": "fig04_final_losses_paired",
+      "filename": "fig04_final_losses_paired.png",
+      "path": "results/figures/fig04_final_losses_paired.png",
+      "title": "Final validation and test loss by arm, paired by seed",
+      "caption": "Left: primary endpoint, final full-validation cross-entropy on all 10,558 validation blocks at step 1525 (24,985,600 tokens). Right: secondary endpoint, final full-test cross-entropy on all 10,477 test blocks. Lines connect the three runs sharing a seed (identical initial weights); black diamonds show mean \u00b1 SD. Note the y-axis starts at the data range (differences are small fractions of a nat).",
+      "source": [
+        "summary.json: final_validation_loss, final_test_loss",
+        "evals.jsonl: final validation/test records at step 1525",
+        "run_metadata.json: seed"
+      ],
+      "bytes": 153279
+    },
+    {
+      "number": 5,
+      "id": "fig05_paired_improvements_forest",
+      "filename": "fig05_paired_improvements_forest.png",
+      "path": "results/figures/fig05_paired_improvements_forest.png",
+      "title": "Paired improvements vs arm A with 95% confidence intervals",
+      "caption": "Paired improvement I_X(s) = L_A(s) \u2212 L_X(s) for arms B/C/D vs A at matched seeds (n=3), positive when X has lower loss. Points are means; error bars are two-sided 95% Student-t CIs with df=2 (t=4.303); annotation gives mean [CI], two-sided paired t-test p, number of seeds improving (k/3) and the protocol v1.0 decision for the confirmatory primary (H1\u2013H3) and H4 endpoints. The shaded band and dashed lines mark \u00b10.02 nats/target (practical threshold). Right panel is secondary full-test loss and is reported descriptively; with n=3 all p-values are low-powered.",
+      "source": [
+        "summary.json: final_validation_loss, final_test_loss",
+        "evals.jsonl: 24 periodic validation records for H4 time-averaged loss",
+        "derived: analysis_main.json comparisons.*.contrasts"
+      ],
+      "bytes": 136802
+    },
+    {
+      "number": 6,
+      "id": "fig06_training_loss",
+      "filename": "fig06_training_loss.png",
+      "path": "results/figures/fig06_training_loss.png",
+      "title": "Training loss curves and fixed-token checkpoints",
+      "caption": "Left: training loss, the interval average logged every 10 optimizer steps (153 records per run; steps 10\u20131520 plus step 1525), shown as faint individual seed curves and bold centered 5-point moving averages of the seed mean. Right: mean \u00b1 SD training loss at the log record nearest to 5M, 10M, 15M, 20M and 24.9856M tokens. Training loss is computed on each arm's own sampled training batches under different current difficulty distributions (e.g. C ends on easy batches and B on hard batches), so its level is not comparable across arms or to validation/test cross-entropy and is not a generalization endpoint; only the shared validation/test losses (figures 1-5) rank arms.",
+      "source": [
+        "metrics.jsonl: 153 records per run (step, tokens_seen, train_loss)",
+        "derived: analysis_main.json training_curves, train_loss_checkpoints"
+      ],
+      "bytes": 200838
+    },
+    {
+      "number": 7,
+      "id": "fig07_bucket_distributions",
+      "filename": "fig07_bucket_distributions.png",
+      "path": "results/figures/fig07_bucket_distributions.png",
+      "title": "Final cumulative bucket distributions: actual vs intended",
+      "caption": "Each gradient draw selects one of 10 frozen difficulty buckets (0 = easiest, 9 = hardest; 103,377 eligible train blocks per bucket) and then a block uniformly within the bucket. Bars: mean actual fraction of the 48,800 draws across seeds; hollow markers: individual seeds; dashed black line: intended cumulative distribution implied by the sampler schedule (dotted: uniform 0.1). B and C have mirror-image temporal schedules but nearly identical non-uniform aggregate intended frequencies (tiny finite-horizon asymmetry; both overweight extreme buckets and underweight middle buckets); D remains close to uniform. L1 = sum over buckets of |intended \u2212 actual|.",
+      "source": [
+        "summary.json: sampler_final_stats.exposure (draws_per_bucket, actual_bucket_distribution, intended_bucket_distribution)",
+        "sampled_ids.jsonl independently recomputed by validate_run"
+      ],
+      "bytes": 215127
+    },
+    {
+      "number": 8,
+      "id": "fig08_exposure_trajectory",
+      "filename": "fig08_exposure_trajectory.png",
+      "path": "results/figures/fig08_exposure_trajectory.png",
+      "title": "Cumulative eligible-pool coverage and exposure entropy over training",
+      "caption": "Left: fraction of the 1,033,770 eligible train blocks drawn at least once, cumulative over the 48,800 draws. Right: entropy (nats) of the empirical block draw-frequency distribution over eligible blocks. Faint lines are seeds; bold lines are seed means, sampled at each of the 25 evaluation snapshots (24 periodic evaluations plus final step 1525). All arms draw under the same total budget and their coverage/entropy trajectories are nearly identical.",
+      "source": [
+        "sampler_stats.jsonl: sampler.exposure at each evaluation",
+        "summary.json: sampler_final_stats.exposure"
+      ],
+      "bytes": 132381
+    },
+    {
+      "number": 9,
+      "id": "fig09_adaptive_probabilities",
+      "filename": "fig09_adaptive_probabilities.png",
+      "path": "results/figures/fig09_adaptive_probabilities.png",
+      "title": "Arm D adaptive bucket probabilities across evaluations",
+      "caption": "Top: bucket sampling probabilities returned by arm D's adaptive sampler at each evaluation (step 62 baseline uniform, then updates at steps 123\u20261465 and 1525; drawn stepwise; faint = individual seeds, bold = seed mean). The distribution returned at an evaluation governs subsequent draws, so the final update at step 1525 affects no further draws. Bottom: final intended distribution (bars, seed mean) with individual seeds (white markers) and uniform 0.1 reference. Updates use smoothed probe-loss progress (beta=0.5), 20% uniform mixing (alpha=0.2) and a [0.02, 0.25] floor/cap projection.",
+      "source": [
+        "sampler_stats.jsonl: sampler.last_update (kind, step, distribution, progress fields) and sampler.current_distribution",
+        "run_audit.validate_run: adaptive formula/probability replay"
+      ],
+      "bytes": 192421
+    },
+    {
+      "number": 10,
+      "id": "fig10_probe_loss_heatmaps",
+      "filename": "fig10_probe_loss_heatmaps.png",
+      "path": "results/figures/fig10_probe_loss_heatmaps.png",
+      "title": "Fixed train-only probe losses by difficulty bucket across evaluations",
+      "caption": "Seed-mean next-token NLL (nats per target token) on the frozen train-only probe set of 128 blocks per difficulty bucket (65,536 scored targets per bucket) at the 24 periodic evaluations plus final evaluation (25 columns). Probes never enter any gradient batch and are excluded from the eligible sampling pool; all arms evaluate the same probe blocks, and arm D additionally uses these losses for its updates. Colors share one scale across panels (lower = better); bucket 9 is hardest throughout.",
+      "source": [
+        "sampler_stats.jsonl: probe_losses per evaluation",
+        "run_metadata.json: probe fingerprints (seed 9001, 128 blocks/bucket)"
+      ],
+      "bytes": 113280
+    },
+    {
+      "number": 11,
+      "id": "fig11_improvement_vs_schedule",
+      "filename": "fig11_improvement_vs_schedule.png",
+      "path": "results/figures/fig11_improvement_vs_schedule.png",
+      "title": "Exploratory relationship between schedule deviation and paired improvement",
+      "caption": "Each point is one of the 12 runs; x is the mean over evaluations of the L1 distance between that run's intended bucket distribution and uniform (0.1 per bucket), a measure of temporal schedule deviation (A=0, B/C large ~0.29, D small). Left y: paired improvement in final full-validation loss vs the A run of the same seed; right y: paired improvement in time-averaged periodic validation loss. Dashed lines mark \u00b10.02 nats/target; shaded band is |improvement| < 0.02. Pearson r and Spearman rho are descriptive and confounded with arm identity (n=12, and n=9 for B/C/D); they are not causal evidence. B/C also have non-uniform aggregate bucket frequencies, while D remains near uniform.",
+      "source": [
+        "sampler_stats.jsonl: sampler.current_distribution at each evaluation",
+        "summary.json: final_validation_loss",
+        "evals.jsonl: periodic validation losses",
+        "derived: analysis_main.json comparisons, schedule_concentration"
+      ],
+      "bytes": 137684
+    },
+    {
+      "number": 12,
+      "id": "fig12_compute",
+      "filename": "fig12_compute.png",
+      "path": "results/figures/fig12_compute.png",
+      "title": "Compute time, throughput and memory",
+      "caption": "Top-left: wall-clock breakdown (mean stacked bars) into non-evaluation training time (including sampling/data, periodic checkpoints and logging), evaluation time, and post-training finalization (final checkpoint write/summary); black dots are individual run totals. Top-right: overall throughput (tokens/s over total wall time; mean \u00b1 SD, dots = seeds). Bottom-left: mean peak allocated and maximum reserved GPU memory against the 8,191.6 MiB device total; dots are seed peaks. Bottom-right: peak host RSS mean \u00b1 SD. Runs were sequential on one RTX 2070 Super; times are descriptive and affected by host/IO variation. Sampler-only compute overhead was not instrumented separately.",
+      "source": [
+        "summary.json: wall_time_seconds, train_time_seconds, eval_time_seconds, tokens_per_sec_overall, peak_vram_mb",
+        "metrics.jsonl: vram_peak_mb, vram_reserved_mb, ram_rss_mb, step_time_s",
+        "derived: analysis_main.json compute"
+      ],
+      "bytes": 170170
+    }
+  ]
+}

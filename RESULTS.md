@@ -1,8 +1,15 @@
 # curriculum-lm-lab: results so far
 
-This file is a complete record of everything built and measured in
-`curriculum-lm-lab` up to Stage 3 of the roadmap. It does not point to other
-files for the numbers; every figure below is written here in full.
+This file records everything built and measured in `curriculum-lm-lab`. The
+top sections summarize the completed main experiment (protocol v1.0, 12 runs,
+25M tokens each) and point to the full report; the original Stage 1–3 details
+and pilot results are kept below as the historical baseline record.
+
+- Full main-experiment report: [`docs/main_experiment_report.md`](docs/main_experiment_report.md)
+- Machine-readable validated analysis: [`results/analysis_main.json`](results/analysis_main.json)
+- Computed summary tables: [`results/analysis_main/summary_tables.md`](results/analysis_main/summary_tables.md)
+- 12 figures + captions/sources: [`results/figures/manifest.json`](results/figures/manifest.json)
+- Frozen protocol: [`docs/experiment_protocol.md`](docs/experiment_protocol.md) and pre-main engineering addendum [`docs/experiment_protocol_addendum.md`](docs/experiment_protocol_addendum.md)
 
 ## 1. What the project tests
 
@@ -23,11 +30,104 @@ Rule: the training loop is shared by all arms. It asks a sampler for example
 IDs. Only the sampler differs between arms. All arms in one seed group start
 from the same initial weights.
 
-Current status: Arm A (shuffled) is implemented and has run. The frozen
-reference model and the difficulty scores exist (Stage 4, section 5.2). Arms
-B, C and D, diagnostics and the main experiment are not built yet. So the
-results below are a verified baseline, its pilot run and the frozen
-difficulty data, not yet a test of the research question.
+Current status: **Stages 1–9 (roadmap Parts I–V) are complete.** All four arms
+(A uniform random, B linear easy-to-hard, C linear hard-to-easy, D adaptive
+learning progress) are implemented on a shared sampler interface. The frozen
+12-run main matrix (`main_{A,B,C,D}_seed{101,202,303}_25M`, commit `5ce272b`,
+dirty false) completed and validated 12/12. Main results are summarized in
+section 1.1 below and in full in
+[`docs/main_experiment_report.md`](docs/main_experiment_report.md); the
+Stage 1–3 historical record follows from section 2 onward. Follow-up
+mechanism/control studies (Parts VI–XI) are not started and require predeclared
+protocols.
+
+### 1.1 Main experiment result (frozen protocol v1.0, 12 runs)
+
+Every run: 10,104,960-parameter model, TinyStories, 8k BPE tokenizer, 1,525
+steps, 24,985,600 planned tokens (25M requested) = 48,800 block draws = 4.7%
+of one train epoch; same initial weights across A–D per seed; seeds 101, 202,
+303. Periodic validation every 1M tokens on a fixed 1,024-block subset (24
+evaluations), final full validation on 10,558 blocks and full test on 10,477
+blocks at step 1525. Primary endpoint = final full-validation cross-entropy
+(nats/target, lower is better).
+
+Primary final full-validation loss (all 12 validated runs; commit
+`5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe`, `dirty: false`):
+
+| Arm | Seed 101 | Seed 202 | Seed 303 | Mean | SD (n−1) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A uniform random | 2.383527 | 2.401650 | 2.367779 | **2.384318** | 0.016949 |
+| B easy-to-hard | 2.372639 | 2.395971 | 2.353717 | **2.374109** | 0.021166 |
+| C hard-to-easy | 2.387303 | 2.409126 | 2.375890 | **2.390773** | 0.016888 |
+| D adaptive | 2.380668 | 2.402064 | 2.366364 | **2.383032** | 0.017967 |
+
+Pre-registered paired contrasts vs A (`I_X(s) = L_A(s) − L_X(s)`, positive
+favors X; two-sided paired t-test df = 2, tcrit = 4.3027; practical threshold
+0.02 nats):
+
+| Hypothesis | Contrast | Per-seed improvements (101 / 202 / 303) | Mean | 95% t CI | t | p | k improved | Sign p | Decision |
+| --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | --- |
+| H1 | B − A, primary | +0.010887 / +0.005679 / +0.014062 | **+0.010209** | [−0.000305, +0.020724] | +4.178 | 0.0528 | 3/3 | 0.250 | **Suggestive** |
+| H2 | C − A, primary | −0.003776 / −0.007476 / −0.008111 | **−0.006454** | [−0.012270, −0.000639] | −4.775 | 0.0412 | 0/3 | 0.250 | Not supported |
+| H3 | D − A, primary | +0.002859 / −0.000414 / +0.001414 | **+0.001286** | [−0.002788, +0.005360] | +1.358 | 0.3072 | 2/3 | 1.000 | Not supported |
+| H4_B | B − A, mean of 24 periodic val losses | +0.009179 / +0.009248 / +0.016061 | **+0.011496** | [+0.001675, +0.021317] | +5.036 | 0.0372 | 3/3 | 0.250 | **Suggestive** |
+| H4_C | C − A, mean of 24 periodic val losses | −0.009556 / −0.014041 / −0.008457 | **−0.010685** | [−0.018034, −0.003335] | −6.255 | 0.0246 | 0/3 | 0.250 | Not supported |
+| H4_D | D − A, mean of 24 periodic val losses | +0.001352 / −0.001437 / +0.000753 | **+0.000222** | [−0.003425, +0.003870] | +0.262 | 0.8176 | 2/3 | 1.000 | Not supported |
+
+Decision counts across H1–H4: **0 Supported, 2 Suggestive, 4 Not supported,
+0 Contrary**. No hypothesis met the pre-registered Supported criterion (mean
+≥ 0.02 nats, all 3 seeds improve, p < 0.05). H1 and H4_B show a small
+consistent B advantage (all 3 seeds, ≈0.01 nats, below the 0.02 practical
+threshold; H1 p = 0.0528), so they are Suggestive only. C is consistently
+slightly worse on primary and periodic metrics but never reaches the −0.02
+“Contrary” magnitude; D is essentially indistinguishable from A.
+
+Secondary full-test loss (descriptive; never used to confirm H1–H3): means
+A 2.387105, B 2.376727, C 2.393719, D 2.385737. Paired improvements vs A:
+B +0.010377 (p = 0.0591, 3/3, label Suggestive), C −0.006615 (p = 0.0397,
+0/3, Not supported), D +0.001368 (p = 0.2732, 2/3, Not supported). These mirror
+the validation contrasts.
+
+Exploratory B vs C (not confirmatory; B lower is better): primary B − C
+= −0.016664 nats (p = 0.0269, B lower 3/3), periodic B − C = −0.022181
+(p = 0.0062, 3/3), test B − C = −0.016992 (p = 0.0281, 3/3).
+
+Mechanism/exposure/adaptive audits (details and figures in the full report):
+
+- Intended aggregate bucket frequencies for B and C are nearly identical but
+  not exactly equal (max per-bucket diff 0.000127, L1 0.000662, due to finite
+  odd 1,525-step horizon), and both are strongly non-uniform (extremes ~0.127,
+  middle ~0.083). Thus B/C vs A changes both order and aggregate frequency;
+  B vs C is the cleaner temporal-direction contrast but still exploratory.
+- Exposure: all arms draw 48,800 of 1,033,770 eligible blocks (~4.6% unique,
+  ~95.4% never seen, repeat rate ~2.3%, block exposure entropy ~10.76 nats vs
+  ln(1,033,770) ≈ 13.85 nats). Max exposure 3–4 draws per block; observed
+  bucket frequencies track intended schedules (L1 ~0.012–0.013).
+- Adaptive arm D: 25 trace events per run (1 uniform baseline + 24 updates,
+  0 fallbacks), probabilities stay nearly uniform (~0.091–0.108; mean absolute
+  deviation from 0.1 ~0.0018; floor/cap never active). A and D have exactly
+  identical probe losses at first evaluation (step 62).
+- Probes (128 train-only blocks/bucket, 65,536 targets/bucket/eval): all arms
+  improve 2.32–2.59 nats first-to-final with bucket 9 hardest throughout;
+  final probe losses are close across arms.
+- Compute: 412–471 s wall per run (~164–178 s evaluation), 54.4–58.9k
+  tokens/s overall, peak allocated VRAM 4,457.4 MiB (4,910 MiB reserved on
+  8,192 MiB device), RSS ~1.58 GB. Sampler-only overhead was not instrumented
+  separately; wall-time differences are descriptive.
+- Integrity: 12/12 `completed_validated`, all run metadata record clean commit
+  `5ce272b`, identical frozen model/data/probe fingerprints, reconstructed
+  initial weights identical across arms within seed (SHA-256 hashes in
+  `results/analysis_main.json`), and independent `scripts/validate_run.py`
+  passed 12/12. `python -m analysis.report` regenerates dataset, 17 CSV tables,
+  12 figures and `summary_tables.md` with all analysis integrity checks true.
+
+Interpretation: with n = 3 seeds and one model/data/short-budget setting, the
+evidence for a practical curriculum gain is at best tentative/suggestive. Easy-
+to-hard is a small consistent positive direction, hard-to-easy a small
+consistent negative direction, and this adaptive rule a near-uniform null.
+Limitations (low power, multiplicity, B/C aggregate-frequency confound,
+single scale/budget, proxy difficulty, no OOD/representation instrumentation)
+are detailed in §9 of the report; follow-up Parts VI–XI have not started.
 
 ## 2. Hardware and software
 
@@ -275,7 +375,12 @@ hex SHA-1 checks, probe config checks, dropout-free probe evaluation, the
 budget contract, exact resume equivalence, story-window coverage,
 reference-model story scoring against a manual forward pass, score
 independence from batch order, difficulty bucket assignment, and an overfit
-sanity check. At the last run all **36 tests passed**.
+sanity check. For the main analysis package, synthetic-fixture tests cover
+statistics, decision-rule boundaries, paired contrasts, correlations,
+end-to-end analysis, table/manifest generation and all 12 figures. At the
+current frozen-main state **83 tests pass** (74 pre-analysis tests were run at
+clean commit `5ce272b` before the analysis package was added; 9 analysis tests
+were added afterward).
 
 ## 7. Micro-batch benchmark (30 optimizer steps each)
 
@@ -387,7 +492,9 @@ interval (0.231 s/step) includes GPU warm-up; normal steps were about 0.146 s.
 - The shuffled sampler uses a new random permutation each epoch. Its
   distribution entropy over blocks is 13.85 nats (about ln(1,035,050)).
 - One pass over all training blocks is 1.035M blocks = 530.7M tokens, so the
-  1.5M-token pilot is 0.3% of one epoch. A 25M-token run is about 1.5 epochs.
+  1.5M-token pilot is 0.3% of one epoch. A 25M-token run is 48,800 blocks,
+  about **4.7% of one epoch** (0.047 epoch; an earlier pilot note saying
+  “about 1.5 epochs” was an arithmetic error and is corrected here).
 - Estimated time for a 25M-token run: about 3.7 minutes of training (25M /
   112.1k tok/s = 223 s, plus about a second of warm-up), plus evaluation
   time. The pilot spent 23.4 s on 6 validation checks of 1,024 blocks, one
@@ -440,17 +547,29 @@ Verified:
 - Stage 4: the reference model trained on train-only calibration blocks and is
   frozen; all train stories are scored; 10 buckets cover all train blocks;
   both fingerprints match the saved files (`scripts/verify_stage4.py`).
-- 36 automated tests pass.
+- Stages 5–9 / roadmap Parts I–V: B, C and D samplers, the shared four-arm
+  protocol, 1.5M pilot + resume proof (`docs/pilot_report.md`), and the
+  12-run 25M main matrix (12/12 validated at clean commit `5ce272b`) are
+  complete; `analysis/` independently re-validates every run and regenerates
+  12 figures, 17 CSV tables and the report. All 83 tests pass; `verify_stage4.py`,
+  `verify_phase0.py` and `validate_run.py` (12/12) passed before analysis
+  integration.
 
-Not done yet (next stages):
+Not done yet (follow-up roadmap Parts VI–XI; requires predeclared protocols):
 
-- Stage 5: easy-to-hard and hard-to-easy samplers (Arms B and C).
-- Stage 6: adaptive sampler (Arm D) with train-only probe sets and learning
-  progress.
-- Stage 7: pilot of all four arms, seed-variability estimate, diagnostic task
-  families, final budget and seed count.
-- Stages 8-9: main experiment and analysis.
+- Part VI: static-distribution and exposure-matched randomized controls to
+  separate order from aggregate frequency/exposure.
+- Part VII: adaptive sampler ablations and feedback diagnostics.
+- Part VIII: longer budgets and representation/gradient instrumentation.
+- Part IX: larger models, other datasets/tokenizers and OOD generalization.
+- Parts X–XI: systematic literature review and public release.
 
-Therefore no claim can yet be made about whether example order helps. The
-current result is a trustworthy, reproducible shuffled baseline, frozen
-difficulty data and a measured sense of their cost and speed on this machine.
+Therefore the central question now has a bounded answer: in the frozen 12-run
+main matrix, easy-to-hard sampling gave a small consistent improvement that is
+**Suggestive** but below the 0.02-nat practical threshold and not statistically
+secure (H1 p = 0.0528); hard-to-easy was consistently slightly worse; the
+tested adaptive rule stayed nearly uniform and was null; no hypothesis was
+**Supported**. The evidence does not yet establish a practical curriculum
+learning-efficiency gain. The full report, limitations, mechanism audits and
+figures are in [`docs/main_experiment_report.md`](docs/main_experiment_report.md)
+and `results/`.

@@ -1,0 +1,1656 @@
+### main_A_seed101_25M exit=0
+{
+  "valid": true,
+  "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_A_seed101_25M",
+  "run_name": "main_A_seed101_25M",
+  "arm": "A",
+  "seed": 101,
+  "sampler_type": "random",
+  "status": "completed",
+  "step": 1525,
+  "tokens_seen": 24985600,
+  "budget_requested_tokens": 25000000,
+  "final_validation_loss": 2.383526605691709,
+  "final_validation_perplexity": 10.843074764929403,
+  "final_test_loss": 2.3865562490667336,
+  "best_validation_loss": 2.383526605691709,
+  "wall_time_seconds": 469.6183687,
+  "train_time_seconds": 273.0415710999999,
+  "eval_time_seconds": 161.74801100000008,
+  "tokens_per_sec_overall": 53204.051134589514,
+  "peak_vram_mb": 4457.37841796875,
+  "sampler_type_logged": "random",
+  "exposure": {
+    "scope": "eligible_blocks",
+    "num_examples_total": 1035050,
+    "eligible_blocks": 1033770,
+    "total_block_draws": 48800,
+    "total_draws": 48800,
+    "draws_per_bucket": {
+      "bucket_00": 4978,
+      "bucket_01": 4857,
+      "bucket_02": 4858,
+      "bucket_03": 4764,
+      "bucket_04": 4880,
+      "bucket_05": 4930,
+      "bucket_06": 4812,
+      "bucket_07": 4815,
+      "bucket_08": 4928,
+      "bucket_09": 4978
+    },
+    "actual_bucket_distribution": {
+      "bucket_00": 0.10200819672131148,
+      "bucket_01": 0.09952868852459017,
+      "bucket_02": 0.09954918032786886,
+      "bucket_03": 0.09762295081967214,
+      "bucket_04": 0.1,
+      "bucket_05": 0.10102459016393443,
+      "bucket_06": 0.09860655737704918,
+      "bucket_07": 0.09866803278688524,
+      "bucket_08": 0.10098360655737705,
+      "bucket_09": 0.10200819672131148
+    },
+    "intended_bucket_distribution": {
+      "bucket_00": 0.1,
+      "bucket_01": 0.1,
+      "bucket_02": 0.1,
+      "bucket_03": 0.1,
+      "bucket_04": 0.1,
+      "bucket_05": 0.1,
+      "bucket_06": 0.1,
+      "bucket_07": 0.1,
+      "bucket_08": 0.1,
+      "bucket_09": 0.1
+    },
+    "l1_bucket_distribution_error": 0.012049180327868864,
+    "max_bucket_distribution_error": 0.00237704918032787,
+    "unique_blocks_sampled": 47702,
+    "fraction_examples_seen": 0.046143726360795924,
+    "repeat_draws": 1098,
+    "repeat_rate": 0.0225,
+    "never_seen_fraction": 0.9538562736392041,
+    "examples_seen_once": 46626,
+    "examples_never_seen": 986068,
+    "exposure_entropy_nats": 10.764051115084145,
+    "max_exposure": 4,
+    "min_exposure": 0,
+    "mean_exposure": 0.047205858169612196,
+    "max_over_mean_exposure": 84.73524590163935,
+    "bucket_exposure_entropy_nats": 2.302485706352499
+  },
+  "probe": {
+    "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+    "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+    "probe_seed": 9001,
+    "probe_blocks_per_bucket": 128
+  },
+  "git": {
+    "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+    "dirty": false
+  },
+  "fingerprints": {
+    "dataset": {
+      "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+      "packing": {
+        "splits": {
+          "train": {
+            "num_blocks": 1035050,
+            "blocks_sha256": "844f6aaf766c0ee1e2727b77469e3ce9869d7254bdb172070097e9c95abdcfc8"
+          },
+          "validation": {
+            "num_blocks": 10558,
+            "blocks_sha256": "9ce905d7a772801e695f9aa980f07a1172543467f61daf72d124788329cb9239"
+          },
+          "test": {
+            "num_blocks": 10477,
+            "blocks_sha256": "49f06c4722f7912749e8bec55028fe7bd45c1276d7f27a33d28b6f8e180583b4"
+          }
+        }
+      },
+      "tokenizer_manifest": {
+        "name": "tokenizer_8k",
+        "vocab_size": 8000,
+        "tokenizer_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+        "trained_on_split": "train"
+      }
+    },
+    "tokenizer": {
+      "name": "tokenizer_8k",
+      "tokenizer_json_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+      "tokenizer_config_sha256": "fd9e9ed6acf3882b2df9d8c86c24aafaaf447bc0555a3836d47bbecdc36d891e"
+    },
+    "difficulty": {
+      "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+      "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+      "probe_seed": 9001,
+      "probe_blocks_per_bucket": 128,
+      "min_probe_blocks_per_bucket": 128,
+      "num_blocks": 1035050,
+      "meta_file_sha256": "0ba2ba34791b0ef8f0e0f6af6c9451fc4c12f501bf7dd67d719c47833e3b923e",
+      "buckets_file_sha256": "8094ee2ed8d4dc377b6c3ba26751832a7255a92d14f4132042c51da5ec75f8f8",
+      "probes_file_sha256": "b2d939082c714a1272ae636c9c30b9b2f6eaa86f784ca1c479e1673f293ecbac"
+    }
+  },
+  "paths": {
+    "summary": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_A_seed101_25M\\summary.json",
+    "final_checkpoint": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_A_seed101_25M\\checkpoints\\final.pt"
+  }
+}
+### main_A_seed202_25M exit=0
+{
+  "valid": true,
+  "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_A_seed202_25M",
+  "run_name": "main_A_seed202_25M",
+  "arm": "A",
+  "seed": 202,
+  "sampler_type": "random",
+  "status": "completed",
+  "step": 1525,
+  "tokens_seen": 24985600,
+  "budget_requested_tokens": 25000000,
+  "final_validation_loss": 2.4016497178971035,
+  "final_validation_perplexity": 11.04137652042009,
+  "final_test_loss": 2.40413657033035,
+  "best_validation_loss": 2.4016497178971035,
+  "wall_time_seconds": 471.07406249999997,
+  "train_time_seconds": 290.35142760000014,
+  "eval_time_seconds": 177.74247629999985,
+  "tokens_per_sec_overall": 53039.64227773974,
+  "peak_vram_mb": 4457.37841796875,
+  "sampler_type_logged": "random",
+  "exposure": {
+    "scope": "eligible_blocks",
+    "num_examples_total": 1035050,
+    "eligible_blocks": 1033770,
+    "total_block_draws": 48800,
+    "total_draws": 48800,
+    "draws_per_bucket": {
+      "bucket_00": 4942,
+      "bucket_01": 4902,
+      "bucket_02": 4889,
+      "bucket_03": 4869,
+      "bucket_04": 4887,
+      "bucket_05": 4915,
+      "bucket_06": 4900,
+      "bucket_07": 4867,
+      "bucket_08": 4865,
+      "bucket_09": 4764
+    },
+    "actual_bucket_distribution": {
+      "bucket_00": 0.10127049180327868,
+      "bucket_01": 0.10045081967213115,
+      "bucket_02": 0.1001844262295082,
+      "bucket_03": 0.09977459016393443,
+      "bucket_04": 0.10014344262295082,
+      "bucket_05": 0.1007172131147541,
+      "bucket_06": 0.10040983606557377,
+      "bucket_07": 0.09973360655737705,
+      "bucket_08": 0.09969262295081967,
+      "bucket_09": 0.09762295081967214
+    },
+    "intended_bucket_distribution": {
+      "bucket_00": 0.1,
+      "bucket_01": 0.1,
+      "bucket_02": 0.1,
+      "bucket_03": 0.1,
+      "bucket_04": 0.1,
+      "bucket_05": 0.1,
+      "bucket_06": 0.1,
+      "bucket_07": 0.1,
+      "bucket_08": 0.1,
+      "bucket_09": 0.1
+    },
+    "l1_bucket_distribution_error": 0.006352459016393419,
+    "max_bucket_distribution_error": 0.00237704918032787,
+    "unique_blocks_sampled": 47643,
+    "fraction_examples_seen": 0.04608665370440233,
+    "repeat_draws": 1157,
+    "repeat_rate": 0.02370901639344262,
+    "never_seen_fraction": 0.9539133462955977,
+    "examples_seen_once": 46501,
+    "examples_never_seen": 986127,
+    "exposure_entropy_nats": 10.76245708163689,
+    "max_exposure": 3,
+    "min_exposure": 0,
+    "mean_exposure": 0.047205858169612196,
+    "max_over_mean_exposure": 63.551434426229505,
+    "bucket_exposure_entropy_nats": 2.3025428035864612
+  },
+  "probe": {
+    "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+    "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+    "probe_seed": 9001,
+    "probe_blocks_per_bucket": 128
+  },
+  "git": {
+    "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+    "dirty": false
+  },
+  "fingerprints": {
+    "dataset": {
+      "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+      "packing": {
+        "splits": {
+          "train": {
+            "num_blocks": 1035050,
+            "blocks_sha256": "844f6aaf766c0ee1e2727b77469e3ce9869d7254bdb172070097e9c95abdcfc8"
+          },
+          "validation": {
+            "num_blocks": 10558,
+            "blocks_sha256": "9ce905d7a772801e695f9aa980f07a1172543467f61daf72d124788329cb9239"
+          },
+          "test": {
+            "num_blocks": 10477,
+            "blocks_sha256": "49f06c4722f7912749e8bec55028fe7bd45c1276d7f27a33d28b6f8e180583b4"
+          }
+        }
+      },
+      "tokenizer_manifest": {
+        "name": "tokenizer_8k",
+        "vocab_size": 8000,
+        "tokenizer_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+        "trained_on_split": "train"
+      }
+    },
+    "tokenizer": {
+      "name": "tokenizer_8k",
+      "tokenizer_json_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+      "tokenizer_config_sha256": "fd9e9ed6acf3882b2df9d8c86c24aafaaf447bc0555a3836d47bbecdc36d891e"
+    },
+    "difficulty": {
+      "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+      "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+      "probe_seed": 9001,
+      "probe_blocks_per_bucket": 128,
+      "min_probe_blocks_per_bucket": 128,
+      "num_blocks": 1035050,
+      "meta_file_sha256": "0ba2ba34791b0ef8f0e0f6af6c9451fc4c12f501bf7dd67d719c47833e3b923e",
+      "buckets_file_sha256": "8094ee2ed8d4dc377b6c3ba26751832a7255a92d14f4132042c51da5ec75f8f8",
+      "probes_file_sha256": "b2d939082c714a1272ae636c9c30b9b2f6eaa86f784ca1c479e1673f293ecbac"
+    }
+  },
+  "paths": {
+    "summary": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_A_seed202_25M\\summary.json",
+    "final_checkpoint": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_A_seed202_25M\\checkpoints\\final.pt"
+  }
+}
+### main_A_seed303_25M exit=0
+{
+  "valid": true,
+  "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_A_seed303_25M",
+  "run_name": "main_A_seed303_25M",
+  "arm": "A",
+  "seed": 303,
+  "sampler_type": "random",
+  "status": "completed",
+  "step": 1525,
+  "tokens_seen": 24985600,
+  "budget_requested_tokens": 25000000,
+  "final_validation_loss": 2.3677787542297977,
+  "final_validation_perplexity": 10.673657117326163,
+  "final_test_loss": 2.370620978769483,
+  "best_validation_loss": 2.3677787542297977,
+  "wall_time_seconds": 438.6864747,
+  "train_time_seconds": 266.69552819999996,
+  "eval_time_seconds": 166.30520880000006,
+  "tokens_per_sec_overall": 56955.48221908069,
+  "peak_vram_mb": 4457.37841796875,
+  "sampler_type_logged": "random",
+  "exposure": {
+    "scope": "eligible_blocks",
+    "num_examples_total": 1035050,
+    "eligible_blocks": 1033770,
+    "total_block_draws": 48800,
+    "total_draws": 48800,
+    "draws_per_bucket": {
+      "bucket_00": 4661,
+      "bucket_01": 4931,
+      "bucket_02": 4813,
+      "bucket_03": 4935,
+      "bucket_04": 5099,
+      "bucket_05": 4771,
+      "bucket_06": 4823,
+      "bucket_07": 4883,
+      "bucket_08": 4980,
+      "bucket_09": 4904
+    },
+    "actual_bucket_distribution": {
+      "bucket_00": 0.09551229508196721,
+      "bucket_01": 0.10104508196721311,
+      "bucket_02": 0.09862704918032787,
+      "bucket_03": 0.10112704918032787,
+      "bucket_04": 0.10448770491803279,
+      "bucket_05": 0.09776639344262295,
+      "bucket_06": 0.09883196721311475,
+      "bucket_07": 0.10006147540983606,
+      "bucket_08": 0.10204918032786885,
+      "bucket_09": 0.10049180327868852
+    },
+    "intended_bucket_distribution": {
+      "bucket_00": 0.1,
+      "bucket_01": 0.1,
+      "bucket_02": 0.1,
+      "bucket_03": 0.1,
+      "bucket_04": 0.1,
+      "bucket_05": 0.1,
+      "bucket_06": 0.1,
+      "bucket_07": 0.1,
+      "bucket_08": 0.1,
+      "bucket_09": 0.1
+    },
+    "l1_bucket_distribution_error": 0.018524590163934415,
+    "max_bucket_distribution_error": 0.004487704918032798,
+    "unique_blocks_sampled": 47679,
+    "fraction_examples_seen": 0.04612147769813402,
+    "repeat_draws": 1121,
+    "repeat_rate": 0.022971311475409838,
+    "never_seen_fraction": 0.953878522301866,
+    "examples_seen_once": 46572,
+    "examples_never_seen": 986091,
+    "exposure_entropy_nats": 10.763483517027677,
+    "max_exposure": 4,
+    "min_exposure": 0,
+    "mean_exposure": 0.047205858169612196,
+    "max_over_mean_exposure": 84.73524590163935,
+    "bucket_exposure_entropy_nats": 2.3023083314131148
+  },
+  "probe": {
+    "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+    "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+    "probe_seed": 9001,
+    "probe_blocks_per_bucket": 128
+  },
+  "git": {
+    "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+    "dirty": false
+  },
+  "fingerprints": {
+    "dataset": {
+      "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+      "packing": {
+        "splits": {
+          "train": {
+            "num_blocks": 1035050,
+            "blocks_sha256": "844f6aaf766c0ee1e2727b77469e3ce9869d7254bdb172070097e9c95abdcfc8"
+          },
+          "validation": {
+            "num_blocks": 10558,
+            "blocks_sha256": "9ce905d7a772801e695f9aa980f07a1172543467f61daf72d124788329cb9239"
+          },
+          "test": {
+            "num_blocks": 10477,
+            "blocks_sha256": "49f06c4722f7912749e8bec55028fe7bd45c1276d7f27a33d28b6f8e180583b4"
+          }
+        }
+      },
+      "tokenizer_manifest": {
+        "name": "tokenizer_8k",
+        "vocab_size": 8000,
+        "tokenizer_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+        "trained_on_split": "train"
+      }
+    },
+    "tokenizer": {
+      "name": "tokenizer_8k",
+      "tokenizer_json_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+      "tokenizer_config_sha256": "fd9e9ed6acf3882b2df9d8c86c24aafaaf447bc0555a3836d47bbecdc36d891e"
+    },
+    "difficulty": {
+      "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+      "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+      "probe_seed": 9001,
+      "probe_blocks_per_bucket": 128,
+      "min_probe_blocks_per_bucket": 128,
+      "num_blocks": 1035050,
+      "meta_file_sha256": "0ba2ba34791b0ef8f0e0f6af6c9451fc4c12f501bf7dd67d719c47833e3b923e",
+      "buckets_file_sha256": "8094ee2ed8d4dc377b6c3ba26751832a7255a92d14f4132042c51da5ec75f8f8",
+      "probes_file_sha256": "b2d939082c714a1272ae636c9c30b9b2f6eaa86f784ca1c479e1673f293ecbac"
+    }
+  },
+  "paths": {
+    "summary": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_A_seed303_25M\\summary.json",
+    "final_checkpoint": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_A_seed303_25M\\checkpoints\\final.pt"
+  }
+}
+### main_B_seed101_25M exit=0
+{
+  "valid": true,
+  "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_B_seed101_25M",
+  "run_name": "main_B_seed101_25M",
+  "arm": "B",
+  "seed": 101,
+  "sampler_type": "easy_to_hard",
+  "status": "completed",
+  "step": 1525,
+  "tokens_seen": 24985600,
+  "budget_requested_tokens": 25000000,
+  "final_validation_loss": 2.3726391706486547,
+  "final_validation_perplexity": 10.725661815494535,
+  "final_test_loss": 2.375201833968378,
+  "best_validation_loss": 2.3726391706486547,
+  "wall_time_seconds": 444.5358711,
+  "train_time_seconds": 281.4450619000001,
+  "eval_time_seconds": 162.4198945999999,
+  "tokens_per_sec_overall": 56206.03721252588,
+  "peak_vram_mb": 4457.37841796875,
+  "sampler_type_logged": "easy_to_hard",
+  "exposure": {
+    "scope": "eligible_blocks",
+    "num_examples_total": 1035050,
+    "eligible_blocks": 1033770,
+    "total_block_draws": 48800,
+    "total_draws": 48800,
+    "draws_per_bucket": {
+      "bucket_00": 6211,
+      "bucket_01": 5185,
+      "bucket_02": 4665,
+      "bucket_03": 4130,
+      "bucket_04": 4060,
+      "bucket_05": 4137,
+      "bucket_06": 4177,
+      "bucket_07": 4596,
+      "bucket_08": 5334,
+      "bucket_09": 6305
+    },
+    "actual_bucket_distribution": {
+      "bucket_00": 0.12727459016393441,
+      "bucket_01": 0.10625,
+      "bucket_02": 0.09559426229508197,
+      "bucket_03": 0.08463114754098361,
+      "bucket_04": 0.08319672131147542,
+      "bucket_05": 0.08477459016393443,
+      "bucket_06": 0.08559426229508196,
+      "bucket_07": 0.09418032786885246,
+      "bucket_08": 0.10930327868852459,
+      "bucket_09": 0.12920081967213115
+    },
+    "intended_bucket_distribution": {
+      "bucket_00": 0.12692615537673513,
+      "bucket_01": 0.10840660456672861,
+      "bucket_02": 0.09526253312852831,
+      "bucket_03": 0.08684217556168347,
+      "bucket_04": 0.08272799772623333,
+      "bucket_05": 0.08271599288130856,
+      "bucket_06": 0.08680556575140418,
+      "bucket_07": 0.09519950300888734,
+      "bucket_08": 0.10831402870907436,
+      "bucket_09": 0.12679944328941675
+    },
+    "l1_bucket_distribution_error": 0.013196222367571106,
+    "max_bucket_distribution_error": 0.0024013763827143986,
+    "unique_blocks_sampled": 47658,
+    "fraction_examples_seen": 0.046101163701790536,
+    "repeat_draws": 1142,
+    "repeat_rate": 0.023401639344262294,
+    "never_seen_fraction": 0.9538988362982095,
+    "examples_seen_once": 46532,
+    "examples_never_seen": 986112,
+    "exposure_entropy_nats": 10.7628655113336,
+    "max_exposure": 4,
+    "min_exposure": 0,
+    "mean_exposure": 0.047205858169612196,
+    "max_over_mean_exposure": 84.73524590163935,
+    "bucket_exposure_entropy_nats": 2.2893222801174087
+  },
+  "probe": {
+    "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+    "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+    "probe_seed": 9001,
+    "probe_blocks_per_bucket": 128
+  },
+  "git": {
+    "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+    "dirty": false
+  },
+  "fingerprints": {
+    "dataset": {
+      "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+      "packing": {
+        "splits": {
+          "train": {
+            "num_blocks": 1035050,
+            "blocks_sha256": "844f6aaf766c0ee1e2727b77469e3ce9869d7254bdb172070097e9c95abdcfc8"
+          },
+          "validation": {
+            "num_blocks": 10558,
+            "blocks_sha256": "9ce905d7a772801e695f9aa980f07a1172543467f61daf72d124788329cb9239"
+          },
+          "test": {
+            "num_blocks": 10477,
+            "blocks_sha256": "49f06c4722f7912749e8bec55028fe7bd45c1276d7f27a33d28b6f8e180583b4"
+          }
+        }
+      },
+      "tokenizer_manifest": {
+        "name": "tokenizer_8k",
+        "vocab_size": 8000,
+        "tokenizer_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+        "trained_on_split": "train"
+      }
+    },
+    "tokenizer": {
+      "name": "tokenizer_8k",
+      "tokenizer_json_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+      "tokenizer_config_sha256": "fd9e9ed6acf3882b2df9d8c86c24aafaaf447bc0555a3836d47bbecdc36d891e"
+    },
+    "difficulty": {
+      "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+      "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+      "probe_seed": 9001,
+      "probe_blocks_per_bucket": 128,
+      "min_probe_blocks_per_bucket": 128,
+      "num_blocks": 1035050,
+      "meta_file_sha256": "0ba2ba34791b0ef8f0e0f6af6c9451fc4c12f501bf7dd67d719c47833e3b923e",
+      "buckets_file_sha256": "8094ee2ed8d4dc377b6c3ba26751832a7255a92d14f4132042c51da5ec75f8f8",
+      "probes_file_sha256": "b2d939082c714a1272ae636c9c30b9b2f6eaa86f784ca1c479e1673f293ecbac"
+    }
+  },
+  "paths": {
+    "summary": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_B_seed101_25M\\summary.json",
+    "final_checkpoint": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_B_seed101_25M\\checkpoints\\final.pt"
+  }
+}
+### main_B_seed202_25M exit=0
+{
+  "valid": true,
+  "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_B_seed202_25M",
+  "run_name": "main_B_seed202_25M",
+  "arm": "B",
+  "seed": 202,
+  "sampler_type": "easy_to_hard",
+  "status": "completed",
+  "step": 1525,
+  "tokens_seen": 24985600,
+  "budget_requested_tokens": 25000000,
+  "final_validation_loss": 2.39597118512815,
+  "final_validation_perplexity": 10.978855384198166,
+  "final_test_loss": 2.39874388569239,
+  "best_validation_loss": 2.39597118512815,
+  "wall_time_seconds": 442.9158984,
+  "train_time_seconds": 272.0038156000001,
+  "eval_time_seconds": 163.80968489999987,
+  "tokens_per_sec_overall": 56411.61194686046,
+  "peak_vram_mb": 4457.37841796875,
+  "sampler_type_logged": "easy_to_hard",
+  "exposure": {
+    "scope": "eligible_blocks",
+    "num_examples_total": 1035050,
+    "eligible_blocks": 1033770,
+    "total_block_draws": 48800,
+    "total_draws": 48800,
+    "draws_per_bucket": {
+      "bucket_00": 6276,
+      "bucket_01": 5312,
+      "bucket_02": 4669,
+      "bucket_03": 4177,
+      "bucket_04": 4025,
+      "bucket_05": 4094,
+      "bucket_06": 4281,
+      "bucket_07": 4611,
+      "bucket_08": 5249,
+      "bucket_09": 6106
+    },
+    "actual_bucket_distribution": {
+      "bucket_00": 0.12860655737704918,
+      "bucket_01": 0.10885245901639344,
+      "bucket_02": 0.09567622950819672,
+      "bucket_03": 0.08559426229508196,
+      "bucket_04": 0.08247950819672131,
+      "bucket_05": 0.08389344262295081,
+      "bucket_06": 0.08772540983606557,
+      "bucket_07": 0.09448770491803278,
+      "bucket_08": 0.10756147540983607,
+      "bucket_09": 0.12512295081967212
+    },
+    "intended_bucket_distribution": {
+      "bucket_00": 0.12692615537673513,
+      "bucket_01": 0.10840660456672861,
+      "bucket_02": 0.09526253312852831,
+      "bucket_03": 0.08684217556168347,
+      "bucket_04": 0.08272799772623333,
+      "bucket_05": 0.08271599288130856,
+      "bucket_06": 0.08680556575140418,
+      "bucket_07": 0.09519950300888734,
+      "bucket_08": 0.10831402870907436,
+      "bucket_09": 0.12679944328941675
+    },
+    "l1_bucket_distribution_error": 0.009274493311901957,
+    "max_bucket_distribution_error": 0.0016804020003140518,
+    "unique_blocks_sampled": 47628,
+    "fraction_examples_seen": 0.04607214370701413,
+    "repeat_draws": 1172,
+    "repeat_rate": 0.02401639344262295,
+    "never_seen_fraction": 0.9539278562929858,
+    "examples_seen_once": 46469,
+    "examples_never_seen": 986142,
+    "exposure_entropy_nats": 10.76205241116293,
+    "max_exposure": 3,
+    "min_exposure": 0,
+    "mean_exposure": 0.047205858169612196,
+    "max_over_mean_exposure": 63.551434426229505,
+    "bucket_exposure_entropy_nats": 2.290122250635974
+  },
+  "probe": {
+    "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+    "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+    "probe_seed": 9001,
+    "probe_blocks_per_bucket": 128
+  },
+  "git": {
+    "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+    "dirty": false
+  },
+  "fingerprints": {
+    "dataset": {
+      "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+      "packing": {
+        "splits": {
+          "train": {
+            "num_blocks": 1035050,
+            "blocks_sha256": "844f6aaf766c0ee1e2727b77469e3ce9869d7254bdb172070097e9c95abdcfc8"
+          },
+          "validation": {
+            "num_blocks": 10558,
+            "blocks_sha256": "9ce905d7a772801e695f9aa980f07a1172543467f61daf72d124788329cb9239"
+          },
+          "test": {
+            "num_blocks": 10477,
+            "blocks_sha256": "49f06c4722f7912749e8bec55028fe7bd45c1276d7f27a33d28b6f8e180583b4"
+          }
+        }
+      },
+      "tokenizer_manifest": {
+        "name": "tokenizer_8k",
+        "vocab_size": 8000,
+        "tokenizer_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+        "trained_on_split": "train"
+      }
+    },
+    "tokenizer": {
+      "name": "tokenizer_8k",
+      "tokenizer_json_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+      "tokenizer_config_sha256": "fd9e9ed6acf3882b2df9d8c86c24aafaaf447bc0555a3836d47bbecdc36d891e"
+    },
+    "difficulty": {
+      "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+      "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+      "probe_seed": 9001,
+      "probe_blocks_per_bucket": 128,
+      "min_probe_blocks_per_bucket": 128,
+      "num_blocks": 1035050,
+      "meta_file_sha256": "0ba2ba34791b0ef8f0e0f6af6c9451fc4c12f501bf7dd67d719c47833e3b923e",
+      "buckets_file_sha256": "8094ee2ed8d4dc377b6c3ba26751832a7255a92d14f4132042c51da5ec75f8f8",
+      "probes_file_sha256": "b2d939082c714a1272ae636c9c30b9b2f6eaa86f784ca1c479e1673f293ecbac"
+    }
+  },
+  "paths": {
+    "summary": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_B_seed202_25M\\summary.json",
+    "final_checkpoint": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_B_seed202_25M\\checkpoints\\final.pt"
+  }
+}
+### main_B_seed303_25M exit=0
+{
+  "valid": true,
+  "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_B_seed303_25M",
+  "run_name": "main_B_seed303_25M",
+  "arm": "B",
+  "seed": 303,
+  "sampler_type": "easy_to_hard",
+  "status": "completed",
+  "step": 1525,
+  "tokens_seen": 24985600,
+  "budget_requested_tokens": 25000000,
+  "final_validation_loss": 2.3537165545495897,
+  "final_validation_perplexity": 10.52461242381284,
+  "final_test_loss": 2.356235781050006,
+  "best_validation_loss": 2.3537165545495897,
+  "wall_time_seconds": 420.8334581,
+  "train_time_seconds": 250.9602784,
+  "eval_time_seconds": 165.6841498,
+  "tokens_per_sec_overall": 59371.70447873818,
+  "peak_vram_mb": 4457.37841796875,
+  "sampler_type_logged": "easy_to_hard",
+  "exposure": {
+    "scope": "eligible_blocks",
+    "num_examples_total": 1035050,
+    "eligible_blocks": 1033770,
+    "total_block_draws": 48800,
+    "total_draws": 48800,
+    "draws_per_bucket": {
+      "bucket_00": 5980,
+      "bucket_01": 5309,
+      "bucket_02": 4560,
+      "bucket_03": 4330,
+      "bucket_04": 4235,
+      "bucket_05": 3978,
+      "bucket_06": 4164,
+      "bucket_07": 4665,
+      "bucket_08": 5385,
+      "bucket_09": 6194
+    },
+    "actual_bucket_distribution": {
+      "bucket_00": 0.12254098360655738,
+      "bucket_01": 0.10879098360655738,
+      "bucket_02": 0.09344262295081968,
+      "bucket_03": 0.08872950819672132,
+      "bucket_04": 0.0867827868852459,
+      "bucket_05": 0.08151639344262294,
+      "bucket_06": 0.08532786885245902,
+      "bucket_07": 0.09559426229508197,
+      "bucket_08": 0.1103483606557377,
+      "bucket_09": 0.1269262295081967
+    },
+    "intended_bucket_distribution": {
+      "bucket_00": 0.12692615537673513,
+      "bucket_01": 0.10840660456672861,
+      "bucket_02": 0.09526253312852831,
+      "bucket_03": 0.08684217556168347,
+      "bucket_04": 0.08272799772623333,
+      "bucket_05": 0.08271599288130856,
+      "bucket_06": 0.08680556575140418,
+      "bucket_07": 0.09519950300888734,
+      "bucket_08": 0.10831402870907436,
+      "bucket_09": 0.12679944328941675
+    },
+    "l1_bucket_distribution_error": 0.017764756571034268,
+    "max_bucket_distribution_error": 0.004385171770177748,
+    "unique_blocks_sampled": 47620,
+    "fraction_examples_seen": 0.046064405041740426,
+    "repeat_draws": 1180,
+    "repeat_rate": 0.02418032786885246,
+    "never_seen_fraction": 0.9539355949582595,
+    "examples_seen_once": 46463,
+    "examples_never_seen": 986150,
+    "exposure_entropy_nats": 10.761717926811974,
+    "max_exposure": 3,
+    "min_exposure": 0,
+    "mean_exposure": 0.047205858169612196,
+    "max_over_mean_exposure": 63.551434426229505,
+    "bucket_exposure_entropy_nats": 2.291134378147617
+  },
+  "probe": {
+    "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+    "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+    "probe_seed": 9001,
+    "probe_blocks_per_bucket": 128
+  },
+  "git": {
+    "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+    "dirty": false
+  },
+  "fingerprints": {
+    "dataset": {
+      "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+      "packing": {
+        "splits": {
+          "train": {
+            "num_blocks": 1035050,
+            "blocks_sha256": "844f6aaf766c0ee1e2727b77469e3ce9869d7254bdb172070097e9c95abdcfc8"
+          },
+          "validation": {
+            "num_blocks": 10558,
+            "blocks_sha256": "9ce905d7a772801e695f9aa980f07a1172543467f61daf72d124788329cb9239"
+          },
+          "test": {
+            "num_blocks": 10477,
+            "blocks_sha256": "49f06c4722f7912749e8bec55028fe7bd45c1276d7f27a33d28b6f8e180583b4"
+          }
+        }
+      },
+      "tokenizer_manifest": {
+        "name": "tokenizer_8k",
+        "vocab_size": 8000,
+        "tokenizer_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+        "trained_on_split": "train"
+      }
+    },
+    "tokenizer": {
+      "name": "tokenizer_8k",
+      "tokenizer_json_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+      "tokenizer_config_sha256": "fd9e9ed6acf3882b2df9d8c86c24aafaaf447bc0555a3836d47bbecdc36d891e"
+    },
+    "difficulty": {
+      "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+      "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+      "probe_seed": 9001,
+      "probe_blocks_per_bucket": 128,
+      "min_probe_blocks_per_bucket": 128,
+      "num_blocks": 1035050,
+      "meta_file_sha256": "0ba2ba34791b0ef8f0e0f6af6c9451fc4c12f501bf7dd67d719c47833e3b923e",
+      "buckets_file_sha256": "8094ee2ed8d4dc377b6c3ba26751832a7255a92d14f4132042c51da5ec75f8f8",
+      "probes_file_sha256": "b2d939082c714a1272ae636c9c30b9b2f6eaa86f784ca1c479e1673f293ecbac"
+    }
+  },
+  "paths": {
+    "summary": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_B_seed303_25M\\summary.json",
+    "final_checkpoint": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_B_seed303_25M\\checkpoints\\final.pt"
+  }
+}
+### main_C_seed101_25M exit=0
+{
+  "valid": true,
+  "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_C_seed101_25M",
+  "run_name": "main_C_seed101_25M",
+  "arm": "C",
+  "seed": 101,
+  "sampler_type": "hard_to_easy",
+  "status": "completed",
+  "step": 1525,
+  "tokens_seen": 24985600,
+  "budget_requested_tokens": 25000000,
+  "final_validation_loss": 2.3873026075180697,
+  "final_validation_perplexity": 10.884095633742655,
+  "final_test_loss": 2.3904776799379555,
+  "best_validation_loss": 2.3873026075180697,
+  "wall_time_seconds": 451.8175493,
+  "train_time_seconds": 282.40805910000006,
+  "eval_time_seconds": 163.9982695,
+  "tokens_per_sec_overall": 55300.19737019709,
+  "peak_vram_mb": 4457.37841796875,
+  "sampler_type_logged": "hard_to_easy",
+  "exposure": {
+    "scope": "eligible_blocks",
+    "num_examples_total": 1035050,
+    "eligible_blocks": 1033770,
+    "total_block_draws": 48800,
+    "total_draws": 48800,
+    "draws_per_bucket": {
+      "bucket_00": 6308,
+      "bucket_01": 5229,
+      "bucket_02": 4589,
+      "bucket_03": 4127,
+      "bucket_04": 4061,
+      "bucket_05": 4115,
+      "bucket_06": 4143,
+      "bucket_07": 4603,
+      "bucket_08": 5334,
+      "bucket_09": 6291
+    },
+    "actual_bucket_distribution": {
+      "bucket_00": 0.1292622950819672,
+      "bucket_01": 0.10715163934426229,
+      "bucket_02": 0.09403688524590163,
+      "bucket_03": 0.08456967213114754,
+      "bucket_04": 0.0832172131147541,
+      "bucket_05": 0.08432377049180328,
+      "bucket_06": 0.08489754098360655,
+      "bucket_07": 0.09432377049180328,
+      "bucket_08": 0.10930327868852459,
+      "bucket_09": 0.1289139344262295
+    },
+    "intended_bucket_distribution": {
+      "bucket_00": 0.12679944328941675,
+      "bucket_01": 0.10831402870907436,
+      "bucket_02": 0.09519950300888735,
+      "bucket_03": 0.08680556575140416,
+      "bucket_04": 0.08271599288130856,
+      "bucket_05": 0.08272799772623335,
+      "bucket_06": 0.08684217556168347,
+      "bucket_07": 0.09526253312852831,
+      "bucket_08": 0.10840660456672861,
+      "bucket_09": 0.12692615537673513
+    },
+    "l1_bucket_distribution_error": 0.01488859592571265,
+    "max_bucket_distribution_error": 0.002462851792550458,
+    "unique_blocks_sampled": 47620,
+    "fraction_examples_seen": 0.046064405041740426,
+    "repeat_draws": 1180,
+    "repeat_rate": 0.02418032786885246,
+    "never_seen_fraction": 0.9539355949582595,
+    "examples_seen_once": 46466,
+    "examples_never_seen": 986150,
+    "exposure_entropy_nats": 10.761678796842611,
+    "max_exposure": 4,
+    "min_exposure": 0,
+    "mean_exposure": 0.047205858169612196,
+    "max_over_mean_exposure": 84.73524590163935,
+    "bucket_exposure_entropy_nats": 2.2885743218404953
+  },
+  "probe": {
+    "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+    "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+    "probe_seed": 9001,
+    "probe_blocks_per_bucket": 128
+  },
+  "git": {
+    "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+    "dirty": false
+  },
+  "fingerprints": {
+    "dataset": {
+      "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+      "packing": {
+        "splits": {
+          "train": {
+            "num_blocks": 1035050,
+            "blocks_sha256": "844f6aaf766c0ee1e2727b77469e3ce9869d7254bdb172070097e9c95abdcfc8"
+          },
+          "validation": {
+            "num_blocks": 10558,
+            "blocks_sha256": "9ce905d7a772801e695f9aa980f07a1172543467f61daf72d124788329cb9239"
+          },
+          "test": {
+            "num_blocks": 10477,
+            "blocks_sha256": "49f06c4722f7912749e8bec55028fe7bd45c1276d7f27a33d28b6f8e180583b4"
+          }
+        }
+      },
+      "tokenizer_manifest": {
+        "name": "tokenizer_8k",
+        "vocab_size": 8000,
+        "tokenizer_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+        "trained_on_split": "train"
+      }
+    },
+    "tokenizer": {
+      "name": "tokenizer_8k",
+      "tokenizer_json_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+      "tokenizer_config_sha256": "fd9e9ed6acf3882b2df9d8c86c24aafaaf447bc0555a3836d47bbecdc36d891e"
+    },
+    "difficulty": {
+      "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+      "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+      "probe_seed": 9001,
+      "probe_blocks_per_bucket": 128,
+      "min_probe_blocks_per_bucket": 128,
+      "num_blocks": 1035050,
+      "meta_file_sha256": "0ba2ba34791b0ef8f0e0f6af6c9451fc4c12f501bf7dd67d719c47833e3b923e",
+      "buckets_file_sha256": "8094ee2ed8d4dc377b6c3ba26751832a7255a92d14f4132042c51da5ec75f8f8",
+      "probes_file_sha256": "b2d939082c714a1272ae636c9c30b9b2f6eaa86f784ca1c479e1673f293ecbac"
+    }
+  },
+  "paths": {
+    "summary": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_C_seed101_25M\\summary.json",
+    "final_checkpoint": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_C_seed101_25M\\checkpoints\\final.pt"
+  }
+}
+### main_C_seed202_25M exit=0
+{
+  "valid": true,
+  "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_C_seed202_25M",
+  "run_name": "main_C_seed202_25M",
+  "arm": "C",
+  "seed": 202,
+  "sampler_type": "hard_to_easy",
+  "status": "completed",
+  "step": 1525,
+  "tokens_seen": 24985600,
+  "budget_requested_tokens": 25000000,
+  "final_validation_loss": 2.4091258467226053,
+  "final_validation_perplexity": 11.124232609175227,
+  "final_test_loss": 2.4117744018344967,
+  "best_validation_loss": 2.4091258467226053,
+  "wall_time_seconds": 435.6432484,
+  "train_time_seconds": 268.85281570000006,
+  "eval_time_seconds": 166.1233283,
+  "tokens_per_sec_overall": 57353.35014743514,
+  "peak_vram_mb": 4457.37841796875,
+  "sampler_type_logged": "hard_to_easy",
+  "exposure": {
+    "scope": "eligible_blocks",
+    "num_examples_total": 1035050,
+    "eligible_blocks": 1033770,
+    "total_block_draws": 48800,
+    "total_draws": 48800,
+    "draws_per_bucket": {
+      "bucket_00": 6256,
+      "bucket_01": 5299,
+      "bucket_02": 4635,
+      "bucket_03": 4201,
+      "bucket_04": 4089,
+      "bucket_05": 4072,
+      "bucket_06": 4264,
+      "bucket_07": 4659,
+      "bucket_08": 5274,
+      "bucket_09": 6051
+    },
+    "actual_bucket_distribution": {
+      "bucket_00": 0.12819672131147541,
+      "bucket_01": 0.10858606557377048,
+      "bucket_02": 0.09497950819672131,
+      "bucket_03": 0.08608606557377049,
+      "bucket_04": 0.08379098360655737,
+      "bucket_05": 0.08344262295081967,
+      "bucket_06": 0.08737704918032786,
+      "bucket_07": 0.09547131147540984,
+      "bucket_08": 0.10807377049180328,
+      "bucket_09": 0.12399590163934426
+    },
+    "intended_bucket_distribution": {
+      "bucket_00": 0.12679944328941675,
+      "bucket_01": 0.10831402870907436,
+      "bucket_02": 0.09519950300888735,
+      "bucket_03": 0.08680556575140416,
+      "bucket_04": 0.08271599288130856,
+      "bucket_05": 0.08272799772623335,
+      "bucket_06": 0.08684217556168347,
+      "bucket_07": 0.09526253312852831,
+      "bucket_08": 0.10840660456672861,
+      "bucket_09": 0.12692615537673513
+    },
+    "l1_bucket_distribution_error": 0.008405165604231754,
+    "max_bucket_distribution_error": 0.0029302537373908644,
+    "unique_blocks_sampled": 47671,
+    "fraction_examples_seen": 0.046113739032860306,
+    "repeat_draws": 1129,
+    "repeat_rate": 0.023135245901639345,
+    "never_seen_fraction": 0.9538862609671397,
+    "examples_seen_once": 46554,
+    "examples_never_seen": 986099,
+    "exposure_entropy_nats": 10.763284663328337,
+    "max_exposure": 3,
+    "min_exposure": 0,
+    "mean_exposure": 0.047205858169612196,
+    "max_over_mean_exposure": 63.551434426229505,
+    "bucket_exposure_entropy_nats": 2.290663892195346
+  },
+  "probe": {
+    "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+    "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+    "probe_seed": 9001,
+    "probe_blocks_per_bucket": 128
+  },
+  "git": {
+    "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+    "dirty": false
+  },
+  "fingerprints": {
+    "dataset": {
+      "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+      "packing": {
+        "splits": {
+          "train": {
+            "num_blocks": 1035050,
+            "blocks_sha256": "844f6aaf766c0ee1e2727b77469e3ce9869d7254bdb172070097e9c95abdcfc8"
+          },
+          "validation": {
+            "num_blocks": 10558,
+            "blocks_sha256": "9ce905d7a772801e695f9aa980f07a1172543467f61daf72d124788329cb9239"
+          },
+          "test": {
+            "num_blocks": 10477,
+            "blocks_sha256": "49f06c4722f7912749e8bec55028fe7bd45c1276d7f27a33d28b6f8e180583b4"
+          }
+        }
+      },
+      "tokenizer_manifest": {
+        "name": "tokenizer_8k",
+        "vocab_size": 8000,
+        "tokenizer_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+        "trained_on_split": "train"
+      }
+    },
+    "tokenizer": {
+      "name": "tokenizer_8k",
+      "tokenizer_json_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+      "tokenizer_config_sha256": "fd9e9ed6acf3882b2df9d8c86c24aafaaf447bc0555a3836d47bbecdc36d891e"
+    },
+    "difficulty": {
+      "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+      "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+      "probe_seed": 9001,
+      "probe_blocks_per_bucket": 128,
+      "min_probe_blocks_per_bucket": 128,
+      "num_blocks": 1035050,
+      "meta_file_sha256": "0ba2ba34791b0ef8f0e0f6af6c9451fc4c12f501bf7dd67d719c47833e3b923e",
+      "buckets_file_sha256": "8094ee2ed8d4dc377b6c3ba26751832a7255a92d14f4132042c51da5ec75f8f8",
+      "probes_file_sha256": "b2d939082c714a1272ae636c9c30b9b2f6eaa86f784ca1c479e1673f293ecbac"
+    }
+  },
+  "paths": {
+    "summary": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_C_seed202_25M\\summary.json",
+    "final_checkpoint": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_C_seed202_25M\\checkpoints\\final.pt"
+  }
+}
+### main_C_seed303_25M exit=0
+{
+  "valid": true,
+  "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_C_seed303_25M",
+  "run_name": "main_C_seed303_25M",
+  "arm": "C",
+  "seed": 303,
+  "sampler_type": "hard_to_easy",
+  "status": "completed",
+  "step": 1525,
+  "tokens_seen": 24985600,
+  "budget_requested_tokens": 25000000,
+  "final_validation_loss": 2.3758896720931033,
+  "final_validation_perplexity": 10.760582318544472,
+  "final_test_loss": 2.3789054671805743,
+  "best_validation_loss": 2.3758896720931033,
+  "wall_time_seconds": 435.3566429,
+  "train_time_seconds": 263.49662279999995,
+  "eval_time_seconds": 167.72992830000004,
+  "tokens_per_sec_overall": 57391.107072287086,
+  "peak_vram_mb": 4457.37841796875,
+  "sampler_type_logged": "hard_to_easy",
+  "exposure": {
+    "scope": "eligible_blocks",
+    "num_examples_total": 1035050,
+    "eligible_blocks": 1033770,
+    "total_block_draws": 48800,
+    "total_draws": 48800,
+    "draws_per_bucket": {
+      "bucket_00": 5983,
+      "bucket_01": 5314,
+      "bucket_02": 4595,
+      "bucket_03": 4267,
+      "bucket_04": 4242,
+      "bucket_05": 3946,
+      "bucket_06": 4190,
+      "bucket_07": 4671,
+      "bucket_08": 5333,
+      "bucket_09": 6259
+    },
+    "actual_bucket_distribution": {
+      "bucket_00": 0.12260245901639344,
+      "bucket_01": 0.10889344262295082,
+      "bucket_02": 0.09415983606557377,
+      "bucket_03": 0.08743852459016394,
+      "bucket_04": 0.08692622950819671,
+      "bucket_05": 0.08086065573770491,
+      "bucket_06": 0.08586065573770492,
+      "bucket_07": 0.0957172131147541,
+      "bucket_08": 0.1092827868852459,
+      "bucket_09": 0.12825819672131147
+    },
+    "intended_bucket_distribution": {
+      "bucket_00": 0.12679944328941675,
+      "bucket_01": 0.10831402870907436,
+      "bucket_02": 0.09519950300888735,
+      "bucket_03": 0.08680556575140416,
+      "bucket_04": 0.08271599288130856,
+      "bucket_05": 0.08272799772623335,
+      "bucket_06": 0.08684217556168347,
+      "bucket_07": 0.09526253312852831,
+      "bucket_08": 0.10840660456672861,
+      "bucket_09": 0.12692615537673513
+    },
+    "l1_bucket_distribution_error": 0.016171026057687707,
+    "max_bucket_distribution_error": 0.004210236626888159,
+    "unique_blocks_sampled": 47662,
+    "fraction_examples_seen": 0.04610503303442739,
+    "repeat_draws": 1138,
+    "repeat_rate": 0.02331967213114754,
+    "never_seen_fraction": 0.9538949669655726,
+    "examples_seen_once": 46540,
+    "examples_never_seen": 986108,
+    "exposure_entropy_nats": 10.762986105094214,
+    "max_exposure": 3,
+    "min_exposure": 0,
+    "mean_exposure": 0.047205858169612196,
+    "max_over_mean_exposure": 63.551434426229505,
+    "bucket_exposure_entropy_nats": 2.290742385827092
+  },
+  "probe": {
+    "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+    "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+    "probe_seed": 9001,
+    "probe_blocks_per_bucket": 128
+  },
+  "git": {
+    "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+    "dirty": false
+  },
+  "fingerprints": {
+    "dataset": {
+      "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+      "packing": {
+        "splits": {
+          "train": {
+            "num_blocks": 1035050,
+            "blocks_sha256": "844f6aaf766c0ee1e2727b77469e3ce9869d7254bdb172070097e9c95abdcfc8"
+          },
+          "validation": {
+            "num_blocks": 10558,
+            "blocks_sha256": "9ce905d7a772801e695f9aa980f07a1172543467f61daf72d124788329cb9239"
+          },
+          "test": {
+            "num_blocks": 10477,
+            "blocks_sha256": "49f06c4722f7912749e8bec55028fe7bd45c1276d7f27a33d28b6f8e180583b4"
+          }
+        }
+      },
+      "tokenizer_manifest": {
+        "name": "tokenizer_8k",
+        "vocab_size": 8000,
+        "tokenizer_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+        "trained_on_split": "train"
+      }
+    },
+    "tokenizer": {
+      "name": "tokenizer_8k",
+      "tokenizer_json_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+      "tokenizer_config_sha256": "fd9e9ed6acf3882b2df9d8c86c24aafaaf447bc0555a3836d47bbecdc36d891e"
+    },
+    "difficulty": {
+      "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+      "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+      "probe_seed": 9001,
+      "probe_blocks_per_bucket": 128,
+      "min_probe_blocks_per_bucket": 128,
+      "num_blocks": 1035050,
+      "meta_file_sha256": "0ba2ba34791b0ef8f0e0f6af6c9451fc4c12f501bf7dd67d719c47833e3b923e",
+      "buckets_file_sha256": "8094ee2ed8d4dc377b6c3ba26751832a7255a92d14f4132042c51da5ec75f8f8",
+      "probes_file_sha256": "b2d939082c714a1272ae636c9c30b9b2f6eaa86f784ca1c479e1673f293ecbac"
+    }
+  },
+  "paths": {
+    "summary": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_C_seed303_25M\\summary.json",
+    "final_checkpoint": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_C_seed303_25M\\checkpoints\\final.pt"
+  }
+}
+### main_D_seed101_25M exit=0
+{
+  "valid": true,
+  "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_D_seed101_25M",
+  "run_name": "main_D_seed101_25M",
+  "arm": "D",
+  "seed": 101,
+  "sampler_type": "adaptive",
+  "status": "completed",
+  "step": 1525,
+  "tokens_seen": 24985600,
+  "budget_requested_tokens": 25000000,
+  "final_validation_loss": 2.3806680736046757,
+  "final_validation_perplexity": 10.812123746107558,
+  "final_test_loss": 2.3836919258964575,
+  "best_validation_loss": 2.3806680736046757,
+  "wall_time_seconds": 412.0665904,
+  "train_time_seconds": 245.41868460000012,
+  "eval_time_seconds": 162.02771259999986,
+  "tokens_per_sec_overall": 60634.859525750355,
+  "peak_vram_mb": 4457.37841796875,
+  "sampler_type_logged": "adaptive",
+  "exposure": {
+    "scope": "eligible_blocks",
+    "num_examples_total": 1035050,
+    "eligible_blocks": 1033770,
+    "total_block_draws": 48800,
+    "total_draws": 48800,
+    "draws_per_bucket": {
+      "bucket_00": 4960,
+      "bucket_01": 4882,
+      "bucket_02": 4863,
+      "bucket_03": 4796,
+      "bucket_04": 4880,
+      "bucket_05": 4983,
+      "bucket_06": 4838,
+      "bucket_07": 4823,
+      "bucket_08": 5033,
+      "bucket_09": 4742
+    },
+    "actual_bucket_distribution": {
+      "bucket_00": 0.10163934426229508,
+      "bucket_01": 0.10004098360655737,
+      "bucket_02": 0.0996516393442623,
+      "bucket_03": 0.09827868852459017,
+      "bucket_04": 0.1,
+      "bucket_05": 0.10211065573770492,
+      "bucket_06": 0.09913934426229508,
+      "bucket_07": 0.09883196721311475,
+      "bucket_08": 0.10313524590163935,
+      "bucket_09": 0.09717213114754099
+    },
+    "intended_bucket_distribution": {
+      "bucket_00": 0.09962314925684014,
+      "bucket_01": 0.10057493394732865,
+      "bucket_02": 0.10020949988747858,
+      "bucket_03": 0.10069860387910845,
+      "bucket_04": 0.10008340163184826,
+      "bucket_05": 0.1006501871735508,
+      "bucket_06": 0.10060985450856556,
+      "bucket_07": 0.10006050815653579,
+      "bucket_08": 0.09948178996529838,
+      "bucket_09": 0.09800807159344546
+    },
+    "l1_bucket_distribution_error": 0.014260239011900114,
+    "max_bucket_distribution_error": 0.003653455936340963,
+    "unique_blocks_sampled": 47740,
+    "fraction_examples_seen": 0.04618048502084603,
+    "repeat_draws": 1060,
+    "repeat_rate": 0.021721311475409837,
+    "never_seen_fraction": 0.953819514979154,
+    "examples_seen_once": 46699,
+    "examples_never_seen": 986030,
+    "exposure_entropy_nats": 10.765162773488937,
+    "max_exposure": 4,
+    "min_exposure": 0,
+    "mean_exposure": 0.047205858169612196,
+    "max_over_mean_exposure": 84.73524590163935,
+    "bucket_exposure_entropy_nats": 2.302434520976052
+  },
+  "probe": {
+    "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+    "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+    "probe_seed": 9001,
+    "probe_blocks_per_bucket": 128
+  },
+  "git": {
+    "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+    "dirty": false
+  },
+  "fingerprints": {
+    "dataset": {
+      "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+      "packing": {
+        "splits": {
+          "train": {
+            "num_blocks": 1035050,
+            "blocks_sha256": "844f6aaf766c0ee1e2727b77469e3ce9869d7254bdb172070097e9c95abdcfc8"
+          },
+          "validation": {
+            "num_blocks": 10558,
+            "blocks_sha256": "9ce905d7a772801e695f9aa980f07a1172543467f61daf72d124788329cb9239"
+          },
+          "test": {
+            "num_blocks": 10477,
+            "blocks_sha256": "49f06c4722f7912749e8bec55028fe7bd45c1276d7f27a33d28b6f8e180583b4"
+          }
+        }
+      },
+      "tokenizer_manifest": {
+        "name": "tokenizer_8k",
+        "vocab_size": 8000,
+        "tokenizer_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+        "trained_on_split": "train"
+      }
+    },
+    "tokenizer": {
+      "name": "tokenizer_8k",
+      "tokenizer_json_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+      "tokenizer_config_sha256": "fd9e9ed6acf3882b2df9d8c86c24aafaaf447bc0555a3836d47bbecdc36d891e"
+    },
+    "difficulty": {
+      "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+      "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+      "probe_seed": 9001,
+      "probe_blocks_per_bucket": 128,
+      "min_probe_blocks_per_bucket": 128,
+      "num_blocks": 1035050,
+      "meta_file_sha256": "0ba2ba34791b0ef8f0e0f6af6c9451fc4c12f501bf7dd67d719c47833e3b923e",
+      "buckets_file_sha256": "8094ee2ed8d4dc377b6c3ba26751832a7255a92d14f4132042c51da5ec75f8f8",
+      "probes_file_sha256": "b2d939082c714a1272ae636c9c30b9b2f6eaa86f784ca1c479e1673f293ecbac"
+    }
+  },
+  "paths": {
+    "summary": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_D_seed101_25M\\summary.json",
+    "final_checkpoint": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_D_seed101_25M\\checkpoints\\final.pt"
+  }
+}
+### main_D_seed202_25M exit=0
+{
+  "valid": true,
+  "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_D_seed202_25M",
+  "run_name": "main_D_seed202_25M",
+  "arm": "D",
+  "seed": 202,
+  "sampler_type": "adaptive",
+  "status": "completed",
+  "step": 1525,
+  "tokens_seen": 24985600,
+  "budget_requested_tokens": 25000000,
+  "final_validation_loss": 2.4020637661066218,
+  "final_validation_perplexity": 11.045949129173897,
+  "final_test_loss": 2.4044263493278573,
+  "best_validation_loss": 2.4020637661066218,
+  "wall_time_seconds": 433.5242427,
+  "train_time_seconds": 265.80624820000014,
+  "eval_time_seconds": 167.03456329999992,
+  "tokens_per_sec_overall": 57633.68527695462,
+  "peak_vram_mb": 4457.37841796875,
+  "sampler_type_logged": "adaptive",
+  "exposure": {
+    "scope": "eligible_blocks",
+    "num_examples_total": 1035050,
+    "eligible_blocks": 1033770,
+    "total_block_draws": 48800,
+    "total_draws": 48800,
+    "draws_per_bucket": {
+      "bucket_00": 4907,
+      "bucket_01": 4918,
+      "bucket_02": 4907,
+      "bucket_03": 4915,
+      "bucket_04": 4893,
+      "bucket_05": 4962,
+      "bucket_06": 4921,
+      "bucket_07": 4866,
+      "bucket_08": 4799,
+      "bucket_09": 4712
+    },
+    "actual_bucket_distribution": {
+      "bucket_00": 0.1005532786885246,
+      "bucket_01": 0.10077868852459017,
+      "bucket_02": 0.1005532786885246,
+      "bucket_03": 0.1007172131147541,
+      "bucket_04": 0.10026639344262295,
+      "bucket_05": 0.10168032786885246,
+      "bucket_06": 0.10084016393442623,
+      "bucket_07": 0.09971311475409836,
+      "bucket_08": 0.09834016393442623,
+      "bucket_09": 0.09655737704918033
+    },
+    "intended_bucket_distribution": {
+      "bucket_00": 0.0995846553298003,
+      "bucket_01": 0.10056343192005461,
+      "bucket_02": 0.10015499567057173,
+      "bucket_03": 0.10067401839091723,
+      "bucket_04": 0.1000792873045117,
+      "bucket_05": 0.10084831779672396,
+      "bucket_06": 0.10063331009518389,
+      "bucket_07": 0.10024521750052709,
+      "bucket_08": 0.09914507094806058,
+      "bucket_09": 0.09807169504364893
+    },
+    "l1_bucket_distribution_error": 0.005702655509063348,
+    "max_bucket_distribution_error": 0.0015143179944686058,
+    "unique_blocks_sampled": 47651,
+    "fraction_examples_seen": 0.04609439236967604,
+    "repeat_draws": 1149,
+    "repeat_rate": 0.023545081967213114,
+    "never_seen_fraction": 0.953905607630324,
+    "examples_seen_once": 46522,
+    "examples_never_seen": 986119,
+    "exposure_entropy_nats": 10.762630731517424,
+    "max_exposure": 3,
+    "min_exposure": 0,
+    "mean_exposure": 0.047205858169612196,
+    "max_over_mean_exposure": 63.551434426229505,
+    "bucket_exposure_entropy_nats": 2.3024843202518674
+  },
+  "probe": {
+    "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+    "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+    "probe_seed": 9001,
+    "probe_blocks_per_bucket": 128
+  },
+  "git": {
+    "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+    "dirty": false
+  },
+  "fingerprints": {
+    "dataset": {
+      "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+      "packing": {
+        "splits": {
+          "train": {
+            "num_blocks": 1035050,
+            "blocks_sha256": "844f6aaf766c0ee1e2727b77469e3ce9869d7254bdb172070097e9c95abdcfc8"
+          },
+          "validation": {
+            "num_blocks": 10558,
+            "blocks_sha256": "9ce905d7a772801e695f9aa980f07a1172543467f61daf72d124788329cb9239"
+          },
+          "test": {
+            "num_blocks": 10477,
+            "blocks_sha256": "49f06c4722f7912749e8bec55028fe7bd45c1276d7f27a33d28b6f8e180583b4"
+          }
+        }
+      },
+      "tokenizer_manifest": {
+        "name": "tokenizer_8k",
+        "vocab_size": 8000,
+        "tokenizer_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+        "trained_on_split": "train"
+      }
+    },
+    "tokenizer": {
+      "name": "tokenizer_8k",
+      "tokenizer_json_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+      "tokenizer_config_sha256": "fd9e9ed6acf3882b2df9d8c86c24aafaaf447bc0555a3836d47bbecdc36d891e"
+    },
+    "difficulty": {
+      "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+      "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+      "probe_seed": 9001,
+      "probe_blocks_per_bucket": 128,
+      "min_probe_blocks_per_bucket": 128,
+      "num_blocks": 1035050,
+      "meta_file_sha256": "0ba2ba34791b0ef8f0e0f6af6c9451fc4c12f501bf7dd67d719c47833e3b923e",
+      "buckets_file_sha256": "8094ee2ed8d4dc377b6c3ba26751832a7255a92d14f4132042c51da5ec75f8f8",
+      "probes_file_sha256": "b2d939082c714a1272ae636c9c30b9b2f6eaa86f784ca1c479e1673f293ecbac"
+    }
+  },
+  "paths": {
+    "summary": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_D_seed202_25M\\summary.json",
+    "final_checkpoint": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_D_seed202_25M\\checkpoints\\final.pt"
+  }
+}
+### main_D_seed303_25M exit=0
+{
+  "valid": true,
+  "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_D_seed303_25M",
+  "run_name": "main_D_seed303_25M",
+  "arm": "D",
+  "seed": 303,
+  "sampler_type": "adaptive",
+  "status": "completed",
+  "step": 1525,
+  "tokens_seen": 24985600,
+  "budget_requested_tokens": 25000000,
+  "final_validation_loss": 2.3663642942555407,
+  "final_validation_perplexity": 10.65857032889929,
+  "final_test_loss": 2.369092151546815,
+  "best_validation_loss": 2.3663642942555407,
+  "wall_time_seconds": 428.1987329,
+  "train_time_seconds": 256.39081169999986,
+  "eval_time_seconds": 168.75520100000014,
+  "tokens_per_sec_overall": 58350.47555456587,
+  "peak_vram_mb": 4457.37841796875,
+  "sampler_type_logged": "adaptive",
+  "exposure": {
+    "scope": "eligible_blocks",
+    "num_examples_total": 1035050,
+    "eligible_blocks": 1033770,
+    "total_block_draws": 48800,
+    "total_draws": 48800,
+    "draws_per_bucket": {
+      "bucket_00": 4652,
+      "bucket_01": 4960,
+      "bucket_02": 4816,
+      "bucket_03": 4945,
+      "bucket_04": 5102,
+      "bucket_05": 4813,
+      "bucket_06": 4839,
+      "bucket_07": 4909,
+      "bucket_08": 4913,
+      "bucket_09": 4851
+    },
+    "actual_bucket_distribution": {
+      "bucket_00": 0.09532786885245902,
+      "bucket_01": 0.10163934426229508,
+      "bucket_02": 0.09868852459016393,
+      "bucket_03": 0.10133196721311476,
+      "bucket_04": 0.10454918032786885,
+      "bucket_05": 0.09862704918032787,
+      "bucket_06": 0.09915983606557377,
+      "bucket_07": 0.10059426229508196,
+      "bucket_08": 0.10067622950819673,
+      "bucket_09": 0.09940573770491803
+    },
+    "intended_bucket_distribution": {
+      "bucket_00": 0.09962646185450358,
+      "bucket_01": 0.10061189688976406,
+      "bucket_02": 0.10011406625523352,
+      "bucket_03": 0.10057905566305066,
+      "bucket_04": 0.09996156271730616,
+      "bucket_05": 0.10081897281451352,
+      "bucket_06": 0.10047137667657718,
+      "bucket_07": 0.10028480763974186,
+      "bucket_08": 0.09927992639981235,
+      "bucket_09": 0.098251873089497
+    },
+    "l1_bucket_distribution_error": 0.01845519782460653,
+    "max_bucket_distribution_error": 0.004587617610562686,
+    "unique_blocks_sampled": 47685,
+    "fraction_examples_seen": 0.046127281697089295,
+    "repeat_draws": 1115,
+    "repeat_rate": 0.022848360655737705,
+    "never_seen_fraction": 0.9538727183029108,
+    "examples_seen_once": 46585,
+    "examples_never_seen": 986085,
+    "exposure_entropy_nats": 10.763650203832935,
+    "max_exposure": 3,
+    "min_exposure": 0,
+    "mean_exposure": 0.047205858169612196,
+    "max_over_mean_exposure": 63.551434426229505,
+    "bucket_exposure_entropy_nats": 2.3023226132885917
+  },
+  "probe": {
+    "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+    "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+    "probe_seed": 9001,
+    "probe_blocks_per_bucket": 128
+  },
+  "git": {
+    "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+    "dirty": false
+  },
+  "fingerprints": {
+    "dataset": {
+      "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+      "packing": {
+        "splits": {
+          "train": {
+            "num_blocks": 1035050,
+            "blocks_sha256": "844f6aaf766c0ee1e2727b77469e3ce9869d7254bdb172070097e9c95abdcfc8"
+          },
+          "validation": {
+            "num_blocks": 10558,
+            "blocks_sha256": "9ce905d7a772801e695f9aa980f07a1172543467f61daf72d124788329cb9239"
+          },
+          "test": {
+            "num_blocks": 10477,
+            "blocks_sha256": "49f06c4722f7912749e8bec55028fe7bd45c1276d7f27a33d28b6f8e180583b4"
+          }
+        }
+      },
+      "tokenizer_manifest": {
+        "name": "tokenizer_8k",
+        "vocab_size": 8000,
+        "tokenizer_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+        "trained_on_split": "train"
+      }
+    },
+    "tokenizer": {
+      "name": "tokenizer_8k",
+      "tokenizer_json_sha256": "19cd7037df5af1bc487dc976394485d02e5fd0cc52be484481ca9b698c780d53",
+      "tokenizer_config_sha256": "fd9e9ed6acf3882b2df9d8c86c24aafaaf447bc0555a3836d47bbecdc36d891e"
+    },
+    "difficulty": {
+      "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+      "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+      "probe_seed": 9001,
+      "probe_blocks_per_bucket": 128,
+      "min_probe_blocks_per_bucket": 128,
+      "num_blocks": 1035050,
+      "meta_file_sha256": "0ba2ba34791b0ef8f0e0f6af6c9451fc4c12f501bf7dd67d719c47833e3b923e",
+      "buckets_file_sha256": "8094ee2ed8d4dc377b6c3ba26751832a7255a92d14f4132042c51da5ec75f8f8",
+      "probes_file_sha256": "b2d939082c714a1272ae636c9c30b9b2f6eaa86f784ca1c479e1673f293ecbac"
+    }
+  },
+  "paths": {
+    "summary": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_D_seed303_25M\\summary.json",
+    "final_checkpoint": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_D_seed303_25M\\checkpoints\\final.pt"
+  }
+}

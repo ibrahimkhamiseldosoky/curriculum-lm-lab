@@ -1,0 +1,1189 @@
+{
+  "schema_version": 1,
+  "phase": "main",
+  "created_at_utc": "2026-12-26T22:59:09.284734+00:00",
+  "updated_at_utc": "2026-12-27T00:30:23.742538+00:00",
+  "args": {
+    "phase": "main",
+    "prefix": "main",
+    "arms": "A,B,C,D",
+    "seeds": "101,202,303",
+    "configs_dir": "configs",
+    "results_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results",
+    "report": null,
+    "run_name_template": null,
+    "max_tokens": 25000000,
+    "micro_batch_size": null,
+    "grad_accum": null,
+    "eval_interval_tokens": 1000000,
+    "max_val_blocks": null,
+    "max_test_blocks": null,
+    "final_max_val_blocks": null,
+    "checkpoint_interval_tokens": 5000000,
+    "lr": null,
+    "precision": null,
+    "device": null,
+    "no_resume_incomplete": false,
+    "allow_dirty": false,
+    "only": null,
+    "dry_run": false
+  },
+  "git": {
+    "porcelain": []
+  },
+  "jobs": [
+    {
+      "run_name": "main_A_seed101_25M",
+      "arm": "A",
+      "seed": 101,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_a_random.yaml",
+      "expected_config_sha256": "adf7ac74314ddca6a230956d0322afcb332a7d73f52c49c4f6c7f27b5e75d326"
+    },
+    {
+      "run_name": "main_B_seed101_25M",
+      "arm": "B",
+      "seed": 101,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_b_easy_to_hard.yaml",
+      "expected_config_sha256": "aedf491230e08f5483624287313cc0969cde94ccc932f9d7d251a5202bb601f5"
+    },
+    {
+      "run_name": "main_C_seed101_25M",
+      "arm": "C",
+      "seed": 101,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_c_hard_to_easy.yaml",
+      "expected_config_sha256": "723f488301dff06cf1cf8a3dcdfc633b3854c81d1db8d9bfc3f8cc818dd6d7ab"
+    },
+    {
+      "run_name": "main_D_seed101_25M",
+      "arm": "D",
+      "seed": 101,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_d_adaptive.yaml",
+      "expected_config_sha256": "7716e11a0b5a5edd143e79792f0c425c2fc99e2beea65f8a90e72e3047711abf"
+    },
+    {
+      "run_name": "main_A_seed202_25M",
+      "arm": "A",
+      "seed": 202,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_a_random.yaml",
+      "expected_config_sha256": "69f269b53c4c11bdabc359fe0f134f4f4950be8f8c77d4f9fa09cc0a3fda41f9"
+    },
+    {
+      "run_name": "main_B_seed202_25M",
+      "arm": "B",
+      "seed": 202,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_b_easy_to_hard.yaml",
+      "expected_config_sha256": "1322d0b4760c5601713f0e132cc824ebb82c5df18770391294f5f22f84a4fff4"
+    },
+    {
+      "run_name": "main_C_seed202_25M",
+      "arm": "C",
+      "seed": 202,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_c_hard_to_easy.yaml",
+      "expected_config_sha256": "f7a40dac5ee2c5491df28e812cf87e00936946b3d8c298efe416ba8f52edb71f"
+    },
+    {
+      "run_name": "main_D_seed202_25M",
+      "arm": "D",
+      "seed": 202,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_d_adaptive.yaml",
+      "expected_config_sha256": "ed70ad7a040c6e5fdb68b68c0d34c006675eb3120546310db7359bc830584c97"
+    },
+    {
+      "run_name": "main_A_seed303_25M",
+      "arm": "A",
+      "seed": 303,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_a_random.yaml",
+      "expected_config_sha256": "036e10aac460f8dacc81ccd21c30ba27aa049d05fce8dcba19bdc2f389280a10"
+    },
+    {
+      "run_name": "main_B_seed303_25M",
+      "arm": "B",
+      "seed": 303,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_b_easy_to_hard.yaml",
+      "expected_config_sha256": "1f16915aa9d5dcaea8e99b84ddabcff19c509fecf6dd6da0793a6ce82fd2aaa9"
+    },
+    {
+      "run_name": "main_C_seed303_25M",
+      "arm": "C",
+      "seed": 303,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_c_hard_to_easy.yaml",
+      "expected_config_sha256": "4c53c45ef69bad3f4ff39f3e4e577e42a25ba67ec9d1a170364395289ecf1a47"
+    },
+    {
+      "run_name": "main_D_seed303_25M",
+      "arm": "D",
+      "seed": 303,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_d_adaptive.yaml",
+      "expected_config_sha256": "9439b91c84e8197097f6eb260d70290887e9563bb8e1257588d00fde3dea973e"
+    }
+  ],
+  "results": [
+    {
+      "run_name": "main_A_seed101_25M",
+      "arm": "A",
+      "seed": 101,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_a_random.yaml",
+      "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_A_seed101_25M",
+      "status": "completed_validated",
+      "process": {
+        "returncode": 0,
+        "stdout_tail": "tok/s=114164\n2026-12-27 01:04:58,813 INFO step 1270/1525 tokens=20807680 loss=2.4486 lr=4.95e-05 gnorm=1.41 tok/s=114338\n2026-12-27 01:05:00,257 INFO step 1280/1525 tokens=20971520 loss=2.4542 lr=4.80e-05 gnorm=1.54 tok/s=114388\n2026-12-27 01:05:02,109 INFO eval step=1282 tokens=21004288 val_loss=2.4297 val_ppl=11.36 (1.6s)\n2026-12-27 01:05:05,902 INFO eval step=1282 tokens=21004288 probe_losses={'bucket_00': 1.9951, 'bucket_01': 2.1323, 'bucket_02': 2.2285, 'bucket_03': 2.3027, 'bucket_04': 2.3619, 'bucket_05': 2.4296, 'bucket_06': 2.5201, 'bucket_07': 2.6045, 'bucket_08': 2.7288, 'bucket_09': 2.9926}\n2026-12-27 01:05:07,095 INFO step 1290/1525 tokens=21135360 loss=2.4214 lr=4.66e-05 gnorm=1.49 tok/s=113460\n2026-12-27 01:05:08,536 INFO step 1300/1525 tokens=21299200 loss=2.4504 lr=4.53e-05 gnorm=1.40 tok/s=114537\n2026-12-27 01:05:09,978 INFO step 1310/1525 tokens=21463040 loss=2.4350 lr=4.40e-05 gnorm=1.37 tok/s=114643\n2026-12-27 01:05:11,424 INFO step 1320/1525 tokens=21626880 loss=2.4192 lr=4.27e-05 gnorm=1.55 tok/s=114265\n2026-12-27 01:05:12,871 INFO step 1330/1525 tokens=21790720 loss=2.4243 lr=4.15e-05 gnorm=1.39 tok/s=114176\n2026-12-27 01:05:14,317 INFO step 1340/1525 tokens=21954560 loss=2.4290 lr=4.04e-05 gnorm=1.43 tok/s=114292\n2026-12-27 01:05:16,317 INFO eval step=1343 tokens=22003712 val_loss=2.4168 val_ppl=11.21 (1.6s)\n2026-12-27 01:05:19,310 INFO eval step=1343 tokens=22003712 probe_losses={'bucket_00': 1.9818, 'bucket_01': 2.1205, 'bucket_02': 2.2174, 'bucket_03': 2.2875, 'bucket_04': 2.3485, 'bucket_05': 2.4178, 'bucket_06': 2.5069, 'bucket_07': 2.5921, 'bucket_08': 2.7139, 'bucket_09': 2.9805}\n2026-12-27 01:05:20,347 INFO step 1350/1525 tokens=22118400 loss=2.4230 lr=3.93e-05 gnorm=1.35 tok/s=114280\n2026-12-27 01:05:21,798 INFO step 1360/1525 tokens=22282240 loss=2.4071 lr=3.83e-05 gnorm=1.48 tok/s=113928\n2026-12-27 01:05:23,244 INFO step 1370/1525 tokens=22446080 loss=2.4098 lr=3.73e-05 gnorm=1.37 tok/s=114209\n2026-12-27 01:05:24,686 INFO step 1380/1525 tokens=22609920 loss=2.4348 lr=3.64e-05 gnorm=1.40 tok/s=114684\n2026-12-27 01:05:26,132 INFO step 1390/1525 tokens=22773760 loss=2.4061 lr=3.56e-05 gnorm=1.41 tok/s=114236\n2026-12-27 01:05:27,575 INFO step 1400/1525 tokens=22937600 loss=2.4023 lr=3.48e-05 gnorm=1.41 tok/s=114527\n2026-12-27 01:05:29,718 INFO eval step=1404 tokens=23003136 val_loss=2.4029 val_ppl=11.06 (1.6s)\n2026-12-27 01:05:33,575 INFO eval step=1404 tokens=23003136 probe_losses={'bucket_00': 1.9698, 'bucket_01': 2.1072, 'bucket_02': 2.2036, 'bucket_03': 2.2758, 'bucket_04': 2.3355, 'bucket_05': 2.4058, 'bucket_06': 2.4931, 'bucket_07': 2.578, 'bucket_08': 2.7004, 'bucket_09': 2.9662}\n2026-12-27 01:05:34,476 INFO step 1410/1525 tokens=23101440 loss=2.4023 lr=3.41e-05 gnorm=1.37 tok/s=113828\n2026-12-27 01:05:35,918 INFO step 1420/1525 tokens=23265280 loss=2.4252 lr=3.34e-05 gnorm=1.35 tok/s=114505\n2026-12-27 01:05:37,362 INFO step 1430/1525 tokens=23429120 loss=2.3937 lr=3.28e-05 gnorm=1.38 tok/s=114513\n2026-12-27 01:05:38,812 INFO step 1440/1525 tokens=23592960 loss=2.4115 lr=3.22e-05 gnorm=1.36 tok/s=113993\n2026-12-27 01:05:40,261 INFO step 1450/1525 tokens=23756800 loss=2.3860 lr=3.18e-05 gnorm=1.36 tok/s=113987\n2026-12-27 01:05:41,706 INFO step 1460/1525 tokens=23920640 loss=2.3963 lr=3.13e-05 gnorm=1.34 tok/s=114272\n2026-12-27 01:05:43,989 INFO eval step=1465 tokens=24002560 val_loss=2.3938 val_ppl=10.96 (1.6s)\n2026-12-27 01:05:47,867 INFO eval step=1465 tokens=24002560 probe_losses={'bucket_00': 1.9621, 'bucket_01': 2.0975, 'bucket_02': 2.1958, 'bucket_03': 2.2665, 'bucket_04': 2.3276, 'bucket_05': 2.3964, 'bucket_06': 2.4836, 'bucket_07': 2.5693, 'bucket_08': 2.6917, 'bucket_09': 2.9575}\n2026-12-27 01:05:48,611 INFO step 1470/1525 tokens=24084480 loss=2.4060 lr=3.10e-05 gnorm=1.51 tok/s=115003\n2026-12-27 01:05:50,053 INFO step 1480/1525 tokens=24248320 loss=2.3980 lr=3.06e-05 gnorm=1.45 tok/s=114526\n2026-12-27 01:05:52,425 INFO step 1490/1525 tokens=24412160 loss=2.3967 lr=3.04e-05 gnorm=1.55 tok/s=69458\n2026-12-27 01:05:54,355 INFO step 1500/1525 tokens=24576000 loss=2.4081 lr=3.02e-05 gnorm=1.46 tok/s=85371\n2026-12-27 01:05:55,797 INFO step 1510/1525 tokens=24739840 loss=2.3733 lr=3.01e-05 gnorm=1.42 tok/s=114652\n2026-12-27 01:05:57,246 INFO step 1520/1525 tokens=24903680 loss=2.3878 lr=3.00e-05 gnorm=1.37 tok/s=114037\n2026-12-27 01:05:57,972 INFO step 1525/1525 tokens=24985600 loss=2.3588 lr=3.00e-05 gnorm=1.44 tok/s=114080\n2026-12-27 01:06:14,077 INFO eval step=1525 tokens=24985600 val_loss=2.3835 val_ppl=10.84 (16.1s)\n2026-12-27 01:06:30,074 INFO eval step=1525 tokens=24985600 test_loss=2.3866\n2026-12-27 01:06:33,866 INFO eval step=1525 tokens=24985600 probe_losses={'bucket_00': 1.9537, 'bucket_01': 2.0875, 'bucket_02': 2.1858, 'bucket_03': 2.258, 'bucket_04': 2.3182, 'bucket_05': 2.3865, 'bucket_06': 2.474, 'bucket_07': 2.5599, 'bucket_08': 2.6822, 'bucket_09': 2.9474}\n2026-12-27 01:06:34,402 INFO training done: step=1525 tokens=24985600 wall=434.8s train=273.0s eval=161.7s overall_tok/s=57466\n2026-12-27 01:07:09,229 INFO checkpoint saved: final.pt (131.5 MB)\n2026-12-27 01:07:09,698 INFO summary -> C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_A_seed101_25M\\summary.json\n{\n  \"status\": \"completed_validated\",\n  \"run_dir\": \"C:\\\\Users\\\\THE HM\\\\Desktop\\\\research\\\\curriculum-lm-lab\\\\results\\\\main_A_seed101_25M\",\n  \"run_name\": \"main_A_seed101_25M\",\n  \"arm\": \"A\",\n  \"seed\": 101,\n  \"sampler_type\": \"random\",\n  \"step\": 1525,\n  \"tokens_seen\": 24985600,\n  \"final_validation_loss\": 2.383526605691709,\n  \"final_test_loss\": 2.3865562490667336,\n  \"wall_time_seconds\": 469.6183687,\n  \"tokens_per_sec_overall\": 53204.051134589514,\n  \"peak_vram_mb\": 4457.37841796875,\n  \"exposure\": {\n    \"unique_blocks_sampled\": 47702,\n    \"never_seen_fraction\": 0.9538562736392041,\n    \"repeat_rate\": 0.0225,\n    \"exposure_entropy_nats\": 10.764051115084145,\n    \"max_over_mean_exposure\": 84.73524590163935,\n    \"l1_bucket_distribution_error\": 0.012049180327868864\n  }\n}\n",
+        "stderr_tail": "",
+        "elapsed_s": 483.08546820000004
+      },
+      "validation": {
+        "valid": true,
+        "run_name": "main_A_seed101_25M",
+        "arm": "A",
+        "seed": 101,
+        "sampler_type": "random",
+        "step": 1525,
+        "tokens_seen": 24985600,
+        "budget_requested_tokens": 25000000,
+        "final_validation_loss": 2.383526605691709,
+        "final_validation_perplexity": 10.843074764929403,
+        "final_test_loss": 2.3865562490667336,
+        "best_validation_loss": 2.383526605691709,
+        "wall_time_seconds": 469.6183687,
+        "train_time_seconds": 273.0415710999999,
+        "eval_time_seconds": 161.74801100000008,
+        "tokens_per_sec_overall": 53204.051134589514,
+        "peak_vram_mb": 4457.37841796875,
+        "probe": {
+          "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+          "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+          "probe_seed": 9001,
+          "probe_blocks_per_bucket": 128
+        },
+        "git": {
+          "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+          "dirty": false
+        },
+        "exposure": {
+          "total_block_draws": 48800,
+          "unique_blocks_sampled": 47702,
+          "never_seen_fraction": 0.9538562736392041,
+          "repeat_rate": 0.0225,
+          "exposure_entropy_nats": 10.764051115084145,
+          "max_over_mean_exposure": 84.73524590163935,
+          "l1_bucket_distribution_error": 0.012049180327868864,
+          "draws_per_bucket": {
+            "bucket_00": 4978,
+            "bucket_01": 4857,
+            "bucket_02": 4858,
+            "bucket_03": 4764,
+            "bucket_04": 4880,
+            "bucket_05": 4930,
+            "bucket_06": 4812,
+            "bucket_07": 4815,
+            "bucket_08": 4928,
+            "bucket_09": 4978
+          },
+          "actual_bucket_distribution": {
+            "bucket_00": 0.10200819672131148,
+            "bucket_01": 0.09952868852459017,
+            "bucket_02": 0.09954918032786886,
+            "bucket_03": 0.09762295081967214,
+            "bucket_04": 0.1,
+            "bucket_05": 0.10102459016393443,
+            "bucket_06": 0.09860655737704918,
+            "bucket_07": 0.09866803278688524,
+            "bucket_08": 0.10098360655737705,
+            "bucket_09": 0.10200819672131148
+          },
+          "intended_bucket_distribution": {
+            "bucket_00": 0.1,
+            "bucket_01": 0.1,
+            "bucket_02": 0.1,
+            "bucket_03": 0.1,
+            "bucket_04": 0.1,
+            "bucket_05": 0.1,
+            "bucket_06": 0.1,
+            "bucket_07": 0.1,
+            "bucket_08": 0.1,
+            "bucket_09": 0.1
+          }
+        }
+      }
+    },
+    {
+      "run_name": "main_B_seed101_25M",
+      "arm": "B",
+      "seed": 101,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_b_easy_to_hard.yaml",
+      "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_B_seed101_25M",
+      "status": "completed_validated",
+      "process": {
+        "returncode": 0,
+        "stdout_tail": "=110339\n2026-12-27 01:13:10,450 INFO step 1270/1525 tokens=20807680 loss=2.5384 lr=4.95e-05 gnorm=1.40 tok/s=111734\n2026-12-27 01:13:11,934 INFO step 1280/1525 tokens=20971520 loss=2.5617 lr=4.80e-05 gnorm=1.38 tok/s=111360\n2026-12-27 01:13:13,825 INFO eval step=1282 tokens=21004288 val_loss=2.4180 val_ppl=11.22 (1.6s)\n2026-12-27 01:13:17,811 INFO eval step=1282 tokens=21004288 probe_losses={'bucket_00': 1.9874, 'bucket_01': 2.1253, 'bucket_02': 2.2217, 'bucket_03': 2.29, 'bucket_04': 2.3527, 'bucket_05': 2.4201, 'bucket_06': 2.5086, 'bucket_07': 2.589, 'bucket_08': 2.714, 'bucket_09': 2.9759}\n2026-12-27 01:13:19,031 INFO step 1290/1525 tokens=21135360 loss=2.5486 lr=4.66e-05 gnorm=1.37 tok/s=111471\n2026-12-27 01:13:20,488 INFO step 1300/1525 tokens=21299200 loss=2.5540 lr=4.53e-05 gnorm=1.52 tok/s=113460\n2026-12-27 01:13:21,934 INFO step 1310/1525 tokens=21463040 loss=2.5459 lr=4.40e-05 gnorm=1.47 tok/s=114332\n2026-12-27 01:13:23,375 INFO step 1320/1525 tokens=21626880 loss=2.5252 lr=4.27e-05 gnorm=1.56 tok/s=114693\n2026-12-27 01:13:24,818 INFO step 1330/1525 tokens=21790720 loss=2.5437 lr=4.15e-05 gnorm=1.47 tok/s=114565\n2026-12-27 01:13:26,263 INFO step 1340/1525 tokens=21954560 loss=2.5401 lr=4.04e-05 gnorm=1.40 tok/s=114505\n2026-12-27 01:13:28,268 INFO eval step=1343 tokens=22003712 val_loss=2.4043 val_ppl=11.07 (1.6s)\n2026-12-27 01:13:31,334 INFO eval step=1343 tokens=22003712 probe_losses={'bucket_00': 1.9768, 'bucket_01': 2.1138, 'bucket_02': 2.2104, 'bucket_03': 2.2763, 'bucket_04': 2.3385, 'bucket_05': 2.4072, 'bucket_06': 2.4929, 'bucket_07': 2.5749, 'bucket_08': 2.6962, 'bucket_09': 2.9593}\n2026-12-27 01:13:32,390 INFO step 1350/1525 tokens=22118400 loss=2.5429 lr=3.93e-05 gnorm=1.46 tok/s=113057\n2026-12-27 01:13:33,860 INFO step 1360/1525 tokens=22282240 loss=2.5158 lr=3.83e-05 gnorm=1.41 tok/s=112409\n2026-12-27 01:13:35,325 INFO step 1370/1525 tokens=22446080 loss=2.5487 lr=3.73e-05 gnorm=1.42 tok/s=112874\n2026-12-27 01:13:36,817 INFO step 1380/1525 tokens=22609920 loss=2.5807 lr=3.64e-05 gnorm=1.30 tok/s=110803\n2026-12-27 01:13:38,288 INFO step 1390/1525 tokens=22773760 loss=2.5291 lr=3.56e-05 gnorm=1.38 tok/s=112430\n2026-12-27 01:13:39,927 INFO step 1400/1525 tokens=22937600 loss=2.5220 lr=3.48e-05 gnorm=1.51 tok/s=100740\n2026-12-27 01:13:42,252 INFO eval step=1404 tokens=23003136 val_loss=2.3913 val_ppl=10.93 (1.6s)\n2026-12-27 01:13:46,048 INFO eval step=1404 tokens=23003136 probe_losses={'bucket_00': 1.9662, 'bucket_01': 2.1003, 'bucket_02': 2.1968, 'bucket_03': 2.2638, 'bucket_04': 2.3266, 'bucket_05': 2.3926, 'bucket_06': 2.48, 'bucket_07': 2.56, 'bucket_08': 2.6845, 'bucket_09': 2.9452}\n2026-12-27 01:13:47,447 INFO step 1410/1525 tokens=23101440 loss=2.5554 lr=3.41e-05 gnorm=1.39 tok/s=102490\n2026-12-27 01:13:48,914 INFO step 1420/1525 tokens=23265280 loss=2.5549 lr=3.34e-05 gnorm=1.40 tok/s=112665\n2026-12-27 01:13:50,813 INFO step 1430/1525 tokens=23429120 loss=2.5483 lr=3.28e-05 gnorm=1.44 tok/s=86856\n2026-12-27 01:13:54,199 INFO step 1440/1525 tokens=23592960 loss=2.5453 lr=3.22e-05 gnorm=1.48 tok/s=48573\n2026-12-27 01:13:55,828 INFO step 1450/1525 tokens=23756800 loss=2.5244 lr=3.18e-05 gnorm=1.49 tok/s=101361\n2026-12-27 01:13:57,820 INFO step 1460/1525 tokens=23920640 loss=2.5583 lr=3.13e-05 gnorm=1.40 tok/s=82784\n2026-12-27 01:14:01,118 INFO eval step=1465 tokens=24002560 val_loss=2.3833 val_ppl=10.84 (1.6s)\n2026-12-27 01:14:04,490 INFO eval step=1465 tokens=24002560 probe_losses={'bucket_00': 1.9611, 'bucket_01': 2.0948, 'bucket_02': 2.19, 'bucket_03': 2.2565, 'bucket_04': 2.319, 'bucket_05': 2.3869, 'bucket_06': 2.4714, 'bucket_07': 2.5516, 'bucket_08': 2.6756, 'bucket_09': 2.9353}\n2026-12-27 01:14:05,254 INFO step 1470/1525 tokens=24084480 loss=2.5588 lr=3.10e-05 gnorm=1.38 tok/s=66968\n2026-12-27 01:14:06,727 INFO step 1480/1525 tokens=24248320 loss=2.5225 lr=3.06e-05 gnorm=1.44 tok/s=112181\n2026-12-27 01:14:08,189 INFO step 1490/1525 tokens=24412160 loss=2.5466 lr=3.04e-05 gnorm=1.55 tok/s=113051\n2026-12-27 01:14:09,648 INFO step 1500/1525 tokens=24576000 loss=2.5499 lr=3.02e-05 gnorm=1.43 tok/s=113326\n2026-12-27 01:14:11,108 INFO step 1510/1525 tokens=24739840 loss=2.5204 lr=3.01e-05 gnorm=1.39 tok/s=113206\n2026-12-27 01:14:12,573 INFO step 1520/1525 tokens=24903680 loss=2.5436 lr=3.00e-05 gnorm=1.48 tok/s=112921\n2026-12-27 01:14:13,309 INFO step 1525/1525 tokens=24985600 loss=2.5270 lr=3.00e-05 gnorm=1.40 tok/s=112474\n2026-12-27 01:14:29,745 INFO eval step=1525 tokens=24985600 val_loss=2.3726 val_ppl=10.73 (16.4s)\n2026-12-27 01:14:45,940 INFO eval step=1525 tokens=24985600 test_loss=2.3752\n2026-12-27 01:14:48,898 INFO eval step=1525 tokens=24985600 probe_losses={'bucket_00': 1.9516, 'bucket_01': 2.085, 'bucket_02': 2.1794, 'bucket_03': 2.247, 'bucket_04': 2.3075, 'bucket_05': 2.3749, 'bucket_06': 2.4604, 'bucket_07': 2.5421, 'bucket_08': 2.6648, 'bucket_09': 2.9242}\n2026-12-27 01:14:48,924 INFO training done: step=1525 tokens=24985600 wall=443.9s train=281.4s eval=162.4s overall_tok/s=56291\n2026-12-27 01:14:49,594 INFO checkpoint saved: final.pt (131.5 MB)\n2026-12-27 01:14:50,035 INFO summary -> C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_B_seed101_25M\\summary.json\n{\n  \"status\": \"completed_validated\",\n  \"run_dir\": \"C:\\\\Users\\\\THE HM\\\\Desktop\\\\research\\\\curriculum-lm-lab\\\\results\\\\main_B_seed101_25M\",\n  \"run_name\": \"main_B_seed101_25M\",\n  \"arm\": \"B\",\n  \"seed\": 101,\n  \"sampler_type\": \"easy_to_hard\",\n  \"step\": 1525,\n  \"tokens_seen\": 24985600,\n  \"final_validation_loss\": 2.3726391706486547,\n  \"final_test_loss\": 2.375201833968378,\n  \"wall_time_seconds\": 444.5358711,\n  \"tokens_per_sec_overall\": 56206.03721252588,\n  \"peak_vram_mb\": 4457.37841796875,\n  \"exposure\": {\n    \"unique_blocks_sampled\": 47658,\n    \"never_seen_fraction\": 0.9538988362982095,\n    \"repeat_rate\": 0.023401639344262294,\n    \"exposure_entropy_nats\": 10.7628655113336,\n    \"max_over_mean_exposure\": 84.73524590163935,\n    \"l1_bucket_distribution_error\": 0.013196222367571106\n  }\n}\n",
+        "stderr_tail": "",
+        "elapsed_s": 458.3555774
+      },
+      "validation": {
+        "valid": true,
+        "run_name": "main_B_seed101_25M",
+        "arm": "B",
+        "seed": 101,
+        "sampler_type": "easy_to_hard",
+        "step": 1525,
+        "tokens_seen": 24985600,
+        "budget_requested_tokens": 25000000,
+        "final_validation_loss": 2.3726391706486547,
+        "final_validation_perplexity": 10.725661815494535,
+        "final_test_loss": 2.375201833968378,
+        "best_validation_loss": 2.3726391706486547,
+        "wall_time_seconds": 444.5358711,
+        "train_time_seconds": 281.4450619000001,
+        "eval_time_seconds": 162.4198945999999,
+        "tokens_per_sec_overall": 56206.03721252588,
+        "peak_vram_mb": 4457.37841796875,
+        "probe": {
+          "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+          "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+          "probe_seed": 9001,
+          "probe_blocks_per_bucket": 128
+        },
+        "git": {
+          "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+          "dirty": false
+        },
+        "exposure": {
+          "total_block_draws": 48800,
+          "unique_blocks_sampled": 47658,
+          "never_seen_fraction": 0.9538988362982095,
+          "repeat_rate": 0.023401639344262294,
+          "exposure_entropy_nats": 10.7628655113336,
+          "max_over_mean_exposure": 84.73524590163935,
+          "l1_bucket_distribution_error": 0.013196222367571106,
+          "draws_per_bucket": {
+            "bucket_00": 6211,
+            "bucket_01": 5185,
+            "bucket_02": 4665,
+            "bucket_03": 4130,
+            "bucket_04": 4060,
+            "bucket_05": 4137,
+            "bucket_06": 4177,
+            "bucket_07": 4596,
+            "bucket_08": 5334,
+            "bucket_09": 6305
+          },
+          "actual_bucket_distribution": {
+            "bucket_00": 0.12727459016393441,
+            "bucket_01": 0.10625,
+            "bucket_02": 0.09559426229508197,
+            "bucket_03": 0.08463114754098361,
+            "bucket_04": 0.08319672131147542,
+            "bucket_05": 0.08477459016393443,
+            "bucket_06": 0.08559426229508196,
+            "bucket_07": 0.09418032786885246,
+            "bucket_08": 0.10930327868852459,
+            "bucket_09": 0.12920081967213115
+          },
+          "intended_bucket_distribution": {
+            "bucket_00": 0.12692615537673513,
+            "bucket_01": 0.10840660456672861,
+            "bucket_02": 0.09526253312852831,
+            "bucket_03": 0.08684217556168347,
+            "bucket_04": 0.08272799772623333,
+            "bucket_05": 0.08271599288130856,
+            "bucket_06": 0.08680556575140418,
+            "bucket_07": 0.09519950300888734,
+            "bucket_08": 0.10831402870907436,
+            "bucket_09": 0.12679944328941675
+          }
+        }
+      }
+    },
+    {
+      "run_name": "main_C_seed101_25M",
+      "arm": "C",
+      "seed": 101,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_c_hard_to_easy.yaml",
+      "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_C_seed101_25M",
+      "status": "completed_validated",
+      "process": {
+        "returncode": 0,
+        "stdout_tail": "26-12-27 01:20:56,505 INFO step 1270/1525 tokens=20807680 loss=2.3577 lr=4.95e-05 gnorm=1.36 tok/s=115511\n2026-12-27 01:20:57,940 INFO step 1280/1525 tokens=20971520 loss=2.3491 lr=4.80e-05 gnorm=1.33 tok/s=115222\n2026-12-27 01:20:59,789 INFO eval step=1282 tokens=21004288 val_loss=2.4315 val_ppl=11.38 (1.6s)\n2026-12-27 01:21:03,571 INFO eval step=1282 tokens=21004288 probe_losses={'bucket_00': 1.9906, 'bucket_01': 2.1317, 'bucket_02': 2.2303, 'bucket_03': 2.3032, 'bucket_04': 2.3654, 'bucket_05': 2.4326, 'bucket_06': 2.5238, 'bucket_07': 2.6078, 'bucket_08': 2.7345, 'bucket_09': 2.9978}\n2026-12-27 01:21:04,744 INFO step 1290/1525 tokens=21135360 loss=2.3227 lr=4.66e-05 gnorm=1.46 tok/s=115287\n2026-12-27 01:21:06,283 INFO step 1300/1525 tokens=21299200 loss=2.3327 lr=4.53e-05 gnorm=1.45 tok/s=107306\n2026-12-27 01:21:08,240 INFO step 1310/1525 tokens=21463040 loss=2.3160 lr=4.40e-05 gnorm=1.30 tok/s=84284\n2026-12-27 01:21:09,913 INFO step 1320/1525 tokens=21626880 loss=2.3196 lr=4.27e-05 gnorm=1.37 tok/s=108241\n2026-12-27 01:21:11,801 INFO step 1330/1525 tokens=21790720 loss=2.3212 lr=4.15e-05 gnorm=1.26 tok/s=87366\n2026-12-27 01:21:13,765 INFO step 1340/1525 tokens=21954560 loss=2.2909 lr=4.04e-05 gnorm=1.44 tok/s=114877\n2026-12-27 01:21:15,757 INFO eval step=1343 tokens=22003712 val_loss=2.4171 val_ppl=11.21 (1.6s)\n2026-12-27 01:21:18,740 INFO eval step=1343 tokens=22003712 probe_losses={'bucket_00': 1.9764, 'bucket_01': 2.1158, 'bucket_02': 2.2166, 'bucket_03': 2.2849, 'bucket_04': 2.3519, 'bucket_05': 2.4188, 'bucket_06': 2.5111, 'bucket_07': 2.5946, 'bucket_08': 2.7198, 'bucket_09': 2.9867}\n2026-12-27 01:21:19,766 INFO step 1350/1525 tokens=22118400 loss=2.3040 lr=3.93e-05 gnorm=1.40 tok/s=115349\n2026-12-27 01:21:21,198 INFO step 1360/1525 tokens=22282240 loss=2.2774 lr=3.83e-05 gnorm=1.46 tok/s=115445\n2026-12-27 01:21:22,629 INFO step 1370/1525 tokens=22446080 loss=2.2920 lr=3.73e-05 gnorm=1.28 tok/s=115504\n2026-12-27 01:21:24,062 INFO step 1380/1525 tokens=22609920 loss=2.3142 lr=3.64e-05 gnorm=1.38 tok/s=115279\n2026-12-27 01:21:25,494 INFO step 1390/1525 tokens=22773760 loss=2.2737 lr=3.56e-05 gnorm=1.38 tok/s=115338\n2026-12-27 01:21:26,927 INFO step 1400/1525 tokens=22937600 loss=2.2579 lr=3.48e-05 gnorm=1.49 tok/s=115350\n2026-12-27 01:21:29,069 INFO eval step=1404 tokens=23003136 val_loss=2.4053 val_ppl=11.08 (1.6s)\n2026-12-27 01:21:32,718 INFO eval step=1404 tokens=23003136 probe_losses={'bucket_00': 1.9637, 'bucket_01': 2.1032, 'bucket_02': 2.2041, 'bucket_03': 2.2731, 'bucket_04': 2.339, 'bucket_05': 2.407, 'bucket_06': 2.4978, 'bucket_07': 2.5806, 'bucket_08': 2.7086, 'bucket_09': 2.9757}\n2026-12-27 01:21:33,606 INFO step 1410/1525 tokens=23101440 loss=2.2627 lr=3.41e-05 gnorm=1.42 tok/s=115210\n2026-12-27 01:21:35,040 INFO step 1420/1525 tokens=23265280 loss=2.3005 lr=3.34e-05 gnorm=1.38 tok/s=115316\n2026-12-27 01:21:36,474 INFO step 1430/1525 tokens=23429120 loss=2.2454 lr=3.28e-05 gnorm=1.49 tok/s=115192\n2026-12-27 01:21:37,907 INFO step 1440/1525 tokens=23592960 loss=2.2606 lr=3.22e-05 gnorm=1.35 tok/s=115329\n2026-12-27 01:21:39,341 INFO step 1450/1525 tokens=23756800 loss=2.2475 lr=3.18e-05 gnorm=1.42 tok/s=115274\n2026-12-27 01:21:40,774 INFO step 1460/1525 tokens=23920640 loss=2.2581 lr=3.13e-05 gnorm=1.37 tok/s=115305\n2026-12-27 01:21:43,051 INFO eval step=1465 tokens=24002560 val_loss=2.3967 val_ppl=10.99 (1.6s)\n2026-12-27 01:21:46,914 INFO eval step=1465 tokens=24002560 probe_losses={'bucket_00': 1.955, 'bucket_01': 2.095, 'bucket_02': 2.1962, 'bucket_03': 2.2653, 'bucket_04': 2.331, 'bucket_05': 2.3972, 'bucket_06': 2.489, 'bucket_07': 2.5734, 'bucket_08': 2.7007, 'bucket_09': 2.9689}\n2026-12-27 01:21:47,656 INFO step 1470/1525 tokens=24084480 loss=2.2566 lr=3.10e-05 gnorm=1.42 tok/s=115433\n2026-12-27 01:21:49,091 INFO step 1480/1525 tokens=24248320 loss=2.2331 lr=3.06e-05 gnorm=1.26 tok/s=115179\n2026-12-27 01:21:50,525 INFO step 1490/1525 tokens=24412160 loss=2.2425 lr=3.04e-05 gnorm=1.37 tok/s=115166\n2026-12-27 01:21:51,961 INFO step 1500/1525 tokens=24576000 loss=2.2436 lr=3.02e-05 gnorm=1.46 tok/s=115095\n2026-12-27 01:21:53,394 INFO step 1510/1525 tokens=24739840 loss=2.2215 lr=3.01e-05 gnorm=1.45 tok/s=115362\n2026-12-27 01:21:54,829 INFO step 1520/1525 tokens=24903680 loss=2.2308 lr=3.00e-05 gnorm=1.45 tok/s=115126\n2026-12-27 01:21:55,546 INFO step 1525/1525 tokens=24985600 loss=2.1922 lr=3.00e-05 gnorm=1.40 tok/s=115445\n2026-12-27 01:22:11,652 INFO eval step=1525 tokens=24985600 val_loss=2.3873 val_ppl=10.88 (16.1s)\n2026-12-27 01:22:27,638 INFO eval step=1525 tokens=24985600 test_loss=2.3905\n2026-12-27 01:22:31,496 INFO eval step=1525 tokens=24985600 probe_losses={'bucket_00': 1.9454, 'bucket_01': 2.0851, 'bucket_02': 2.1853, 'bucket_03': 2.2565, 'bucket_04': 2.3214, 'bucket_05': 2.3872, 'bucket_06': 2.4802, 'bucket_07': 2.5659, 'bucket_08': 2.6937, 'bucket_09': 2.9629}\n2026-12-27 01:22:31,524 INFO training done: step=1525 tokens=24985600 wall=446.4s train=282.4s eval=164.0s overall_tok/s=55971\n2026-12-27 01:22:36,933 INFO checkpoint saved: final.pt (131.5 MB)\n2026-12-27 01:22:38,113 INFO summary -> C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_C_seed101_25M\\summary.json\n{\n  \"status\": \"completed_validated\",\n  \"run_dir\": \"C:\\\\Users\\\\THE HM\\\\Desktop\\\\research\\\\curriculum-lm-lab\\\\results\\\\main_C_seed101_25M\",\n  \"run_name\": \"main_C_seed101_25M\",\n  \"arm\": \"C\",\n  \"seed\": 101,\n  \"sampler_type\": \"hard_to_easy\",\n  \"step\": 1525,\n  \"tokens_seen\": 24985600,\n  \"final_validation_loss\": 2.3873026075180697,\n  \"final_test_loss\": 2.3904776799379555,\n  \"wall_time_seconds\": 451.8175493,\n  \"tokens_per_sec_overall\": 55300.19737019709,\n  \"peak_vram_mb\": 4457.37841796875,\n  \"exposure\": {\n    \"unique_blocks_sampled\": 47620,\n    \"never_seen_fraction\": 0.9539355949582595,\n    \"repeat_rate\": 0.02418032786885246,\n    \"exposure_entropy_nats\": 10.761678796842611,\n    \"max_over_mean_exposure\": 84.73524590163935,\n    \"l1_bucket_distribution_error\": 0.01488859592571265\n  }\n}\n",
+        "stderr_tail": "",
+        "elapsed_s": 466.2338222000001
+      },
+      "validation": {
+        "valid": true,
+        "run_name": "main_C_seed101_25M",
+        "arm": "C",
+        "seed": 101,
+        "sampler_type": "hard_to_easy",
+        "step": 1525,
+        "tokens_seen": 24985600,
+        "budget_requested_tokens": 25000000,
+        "final_validation_loss": 2.3873026075180697,
+        "final_validation_perplexity": 10.884095633742655,
+        "final_test_loss": 2.3904776799379555,
+        "best_validation_loss": 2.3873026075180697,
+        "wall_time_seconds": 451.8175493,
+        "train_time_seconds": 282.40805910000006,
+        "eval_time_seconds": 163.9982695,
+        "tokens_per_sec_overall": 55300.19737019709,
+        "peak_vram_mb": 4457.37841796875,
+        "probe": {
+          "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+          "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+          "probe_seed": 9001,
+          "probe_blocks_per_bucket": 128
+        },
+        "git": {
+          "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+          "dirty": false
+        },
+        "exposure": {
+          "total_block_draws": 48800,
+          "unique_blocks_sampled": 47620,
+          "never_seen_fraction": 0.9539355949582595,
+          "repeat_rate": 0.02418032786885246,
+          "exposure_entropy_nats": 10.761678796842611,
+          "max_over_mean_exposure": 84.73524590163935,
+          "l1_bucket_distribution_error": 0.01488859592571265,
+          "draws_per_bucket": {
+            "bucket_00": 6308,
+            "bucket_01": 5229,
+            "bucket_02": 4589,
+            "bucket_03": 4127,
+            "bucket_04": 4061,
+            "bucket_05": 4115,
+            "bucket_06": 4143,
+            "bucket_07": 4603,
+            "bucket_08": 5334,
+            "bucket_09": 6291
+          },
+          "actual_bucket_distribution": {
+            "bucket_00": 0.1292622950819672,
+            "bucket_01": 0.10715163934426229,
+            "bucket_02": 0.09403688524590163,
+            "bucket_03": 0.08456967213114754,
+            "bucket_04": 0.0832172131147541,
+            "bucket_05": 0.08432377049180328,
+            "bucket_06": 0.08489754098360655,
+            "bucket_07": 0.09432377049180328,
+            "bucket_08": 0.10930327868852459,
+            "bucket_09": 0.1289139344262295
+          },
+          "intended_bucket_distribution": {
+            "bucket_00": 0.12679944328941675,
+            "bucket_01": 0.10831402870907436,
+            "bucket_02": 0.09519950300888735,
+            "bucket_03": 0.08680556575140416,
+            "bucket_04": 0.08271599288130856,
+            "bucket_05": 0.08272799772623335,
+            "bucket_06": 0.08684217556168347,
+            "bucket_07": 0.09526253312852831,
+            "bucket_08": 0.10840660456672861,
+            "bucket_09": 0.12692615537673513
+          }
+        }
+      }
+    },
+    {
+      "run_name": "main_D_seed101_25M",
+      "arm": "D",
+      "seed": 101,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_d_adaptive.yaml",
+      "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_D_seed101_25M",
+      "status": "completed_validated",
+      "process": {
+        "returncode": 0,
+        "stdout_tail": "2026-12-27 01:28:07,446 INFO step 1270/1525 tokens=20807680 loss=2.4491 lr=4.95e-05 gnorm=1.41 tok/s=115420\n2026-12-27 01:28:08,882 INFO step 1280/1525 tokens=20971520 loss=2.4623 lr=4.80e-05 gnorm=1.41 tok/s=115138\n2026-12-27 01:28:10,731 INFO eval step=1282 tokens=21004288 val_loss=2.4289 val_ppl=11.35 (1.6s)\n2026-12-27 01:28:14,561 INFO eval step=1282 tokens=21004288 probe_losses={'bucket_00': 1.9936, 'bucket_01': 2.1326, 'bucket_02': 2.2282, 'bucket_03': 2.3001, 'bucket_04': 2.361, 'bucket_05': 2.43, 'bucket_06': 2.5175, 'bucket_07': 2.6059, 'bucket_08': 2.7293, 'bucket_09': 2.9941}\n2026-12-27 01:28:15,732 INFO step 1290/1525 tokens=21135360 loss=2.4121 lr=4.66e-05 gnorm=1.54 tok/s=115444\n2026-12-27 01:28:17,167 INFO step 1300/1525 tokens=21299200 loss=2.4392 lr=4.53e-05 gnorm=1.33 tok/s=115163\n2026-12-27 01:28:18,601 INFO step 1310/1525 tokens=21463040 loss=2.4424 lr=4.40e-05 gnorm=1.36 tok/s=115362\n2026-12-27 01:28:20,033 INFO step 1320/1525 tokens=21626880 loss=2.4243 lr=4.27e-05 gnorm=1.54 tok/s=115342\n2026-12-27 01:28:21,466 INFO step 1330/1525 tokens=21790720 loss=2.4271 lr=4.15e-05 gnorm=1.41 tok/s=115340\n2026-12-27 01:28:22,896 INFO step 1340/1525 tokens=21954560 loss=2.4119 lr=4.04e-05 gnorm=1.40 tok/s=115463\n2026-12-27 01:28:24,890 INFO eval step=1343 tokens=22003712 val_loss=2.4133 val_ppl=11.17 (1.6s)\n2026-12-27 01:28:27,879 INFO eval step=1343 tokens=22003712 probe_losses={'bucket_00': 1.9786, 'bucket_01': 2.1178, 'bucket_02': 2.2135, 'bucket_03': 2.2834, 'bucket_04': 2.3454, 'bucket_05': 2.4143, 'bucket_06': 2.501, 'bucket_07': 2.5903, 'bucket_08': 2.7115, 'bucket_09': 2.979}\n2026-12-27 01:28:28,906 INFO step 1350/1525 tokens=22118400 loss=2.4224 lr=3.93e-05 gnorm=1.41 tok/s=115506\n2026-12-27 01:28:30,338 INFO step 1360/1525 tokens=22282240 loss=2.4050 lr=3.83e-05 gnorm=1.41 tok/s=115338\n2026-12-27 01:28:31,770 INFO step 1370/1525 tokens=22446080 loss=2.4091 lr=3.73e-05 gnorm=1.41 tok/s=115424\n2026-12-27 01:28:33,203 INFO step 1380/1525 tokens=22609920 loss=2.4398 lr=3.64e-05 gnorm=1.37 tok/s=115346\n2026-12-27 01:28:34,634 INFO step 1390/1525 tokens=22773760 loss=2.4035 lr=3.56e-05 gnorm=1.35 tok/s=115424\n2026-12-27 01:28:36,066 INFO step 1400/1525 tokens=22937600 loss=2.4021 lr=3.48e-05 gnorm=1.51 tok/s=115422\n2026-12-27 01:28:38,203 INFO eval step=1404 tokens=23003136 val_loss=2.4013 val_ppl=11.04 (1.6s)\n2026-12-27 01:28:41,752 INFO eval step=1404 tokens=23003136 probe_losses={'bucket_00': 1.9694, 'bucket_01': 2.1062, 'bucket_02': 2.2018, 'bucket_03': 2.2739, 'bucket_04': 2.3341, 'bucket_05': 2.4037, 'bucket_06': 2.4897, 'bucket_07': 2.5769, 'bucket_08': 2.6992, 'bucket_09': 2.9654}\n2026-12-27 01:28:42,637 INFO step 1410/1525 tokens=23101440 loss=2.4025 lr=3.41e-05 gnorm=1.36 tok/s=115382\n2026-12-27 01:28:44,070 INFO step 1420/1525 tokens=23265280 loss=2.4450 lr=3.34e-05 gnorm=1.29 tok/s=115331\n2026-12-27 01:28:45,503 INFO step 1430/1525 tokens=23429120 loss=2.3870 lr=3.28e-05 gnorm=1.41 tok/s=115362\n2026-12-27 01:28:46,937 INFO step 1440/1525 tokens=23592960 loss=2.4044 lr=3.22e-05 gnorm=1.35 tok/s=115278\n2026-12-27 01:28:48,369 INFO step 1450/1525 tokens=23756800 loss=2.4002 lr=3.18e-05 gnorm=1.33 tok/s=115381\n2026-12-27 01:28:49,800 INFO step 1460/1525 tokens=23920640 loss=2.4077 lr=3.13e-05 gnorm=1.42 tok/s=115413\n2026-12-27 01:28:52,083 INFO eval step=1465 tokens=24002560 val_loss=2.3917 val_ppl=10.93 (1.6s)\n2026-12-27 01:28:55,951 INFO eval step=1465 tokens=24002560 probe_losses={'bucket_00': 1.9612, 'bucket_01': 2.097, 'bucket_02': 2.1924, 'bucket_03': 2.2626, 'bucket_04': 2.326, 'bucket_05': 2.3949, 'bucket_06': 2.4792, 'bucket_07': 2.5672, 'bucket_08': 2.6887, 'bucket_09': 2.9562}\n2026-12-27 01:28:56,697 INFO step 1470/1525 tokens=24084480 loss=2.4127 lr=3.10e-05 gnorm=1.44 tok/s=115129\n2026-12-27 01:28:58,132 INFO step 1480/1525 tokens=24248320 loss=2.4034 lr=3.06e-05 gnorm=1.44 tok/s=115125\n2026-12-27 01:28:59,563 INFO step 1490/1525 tokens=24412160 loss=2.4106 lr=3.04e-05 gnorm=1.45 tok/s=115454\n2026-12-27 01:29:00,998 INFO step 1500/1525 tokens=24576000 loss=2.4082 lr=3.02e-05 gnorm=1.47 tok/s=115139\n2026-12-27 01:29:02,433 INFO step 1510/1525 tokens=24739840 loss=2.3776 lr=3.01e-05 gnorm=1.44 tok/s=115200\n2026-12-27 01:29:03,866 INFO step 1520/1525 tokens=24903680 loss=2.4076 lr=3.00e-05 gnorm=1.34 tok/s=115249\n2026-12-27 01:29:04,586 INFO step 1525/1525 tokens=24985600 loss=2.3529 lr=3.00e-05 gnorm=1.43 tok/s=115135\n2026-12-27 01:29:20,713 INFO eval step=1525 tokens=24985600 val_loss=2.3807 val_ppl=10.81 (16.1s)\n2026-12-27 01:29:36,715 INFO eval step=1525 tokens=24985600 test_loss=2.3837\n2026-12-27 01:29:40,507 INFO eval step=1525 tokens=24985600 probe_losses={'bucket_00': 1.9502, 'bucket_01': 2.0854, 'bucket_02': 2.182, 'bucket_03': 2.2532, 'bucket_04': 2.3157, 'bucket_05': 2.3842, 'bucket_06': 2.4703, 'bucket_07': 2.5582, 'bucket_08': 2.6801, 'bucket_09': 2.9462}\n2026-12-27 01:29:40,533 INFO training done: step=1525 tokens=24985600 wall=407.4s train=245.4s eval=162.0s overall_tok/s=61322\n2026-12-27 01:29:45,152 INFO checkpoint saved: final.pt (131.5 MB)\n2026-12-27 01:29:45,594 INFO summary -> C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_D_seed101_25M\\summary.json\n{\n  \"status\": \"completed_validated\",\n  \"run_dir\": \"C:\\\\Users\\\\THE HM\\\\Desktop\\\\research\\\\curriculum-lm-lab\\\\results\\\\main_D_seed101_25M\",\n  \"run_name\": \"main_D_seed101_25M\",\n  \"arm\": \"D\",\n  \"seed\": 101,\n  \"sampler_type\": \"adaptive\",\n  \"step\": 1525,\n  \"tokens_seen\": 24985600,\n  \"final_validation_loss\": 2.3806680736046757,\n  \"final_test_loss\": 2.3836919258964575,\n  \"wall_time_seconds\": 412.0665904,\n  \"tokens_per_sec_overall\": 60634.859525750355,\n  \"peak_vram_mb\": 4457.37841796875,\n  \"exposure\": {\n    \"unique_blocks_sampled\": 47740,\n    \"never_seen_fraction\": 0.953819514979154,\n    \"repeat_rate\": 0.021721311475409837,\n    \"exposure_entropy_nats\": 10.765162773488937,\n    \"max_over_mean_exposure\": 84.73524590163935,\n    \"l1_bucket_distribution_error\": 0.014260239011900114\n  }\n}\n",
+        "stderr_tail": "",
+        "elapsed_s": 425.4821995
+      },
+      "validation": {
+        "valid": true,
+        "run_name": "main_D_seed101_25M",
+        "arm": "D",
+        "seed": 101,
+        "sampler_type": "adaptive",
+        "step": 1525,
+        "tokens_seen": 24985600,
+        "budget_requested_tokens": 25000000,
+        "final_validation_loss": 2.3806680736046757,
+        "final_validation_perplexity": 10.812123746107558,
+        "final_test_loss": 2.3836919258964575,
+        "best_validation_loss": 2.3806680736046757,
+        "wall_time_seconds": 412.0665904,
+        "train_time_seconds": 245.41868460000012,
+        "eval_time_seconds": 162.02771259999986,
+        "tokens_per_sec_overall": 60634.859525750355,
+        "peak_vram_mb": 4457.37841796875,
+        "probe": {
+          "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+          "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+          "probe_seed": 9001,
+          "probe_blocks_per_bucket": 128
+        },
+        "git": {
+          "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+          "dirty": false
+        },
+        "exposure": {
+          "total_block_draws": 48800,
+          "unique_blocks_sampled": 47740,
+          "never_seen_fraction": 0.953819514979154,
+          "repeat_rate": 0.021721311475409837,
+          "exposure_entropy_nats": 10.765162773488937,
+          "max_over_mean_exposure": 84.73524590163935,
+          "l1_bucket_distribution_error": 0.014260239011900114,
+          "draws_per_bucket": {
+            "bucket_00": 4960,
+            "bucket_01": 4882,
+            "bucket_02": 4863,
+            "bucket_03": 4796,
+            "bucket_04": 4880,
+            "bucket_05": 4983,
+            "bucket_06": 4838,
+            "bucket_07": 4823,
+            "bucket_08": 5033,
+            "bucket_09": 4742
+          },
+          "actual_bucket_distribution": {
+            "bucket_00": 0.10163934426229508,
+            "bucket_01": 0.10004098360655737,
+            "bucket_02": 0.0996516393442623,
+            "bucket_03": 0.09827868852459017,
+            "bucket_04": 0.1,
+            "bucket_05": 0.10211065573770492,
+            "bucket_06": 0.09913934426229508,
+            "bucket_07": 0.09883196721311475,
+            "bucket_08": 0.10313524590163935,
+            "bucket_09": 0.09717213114754099
+          },
+          "intended_bucket_distribution": {
+            "bucket_00": 0.09962314925684014,
+            "bucket_01": 0.10057493394732865,
+            "bucket_02": 0.10020949988747858,
+            "bucket_03": 0.10069860387910845,
+            "bucket_04": 0.10008340163184826,
+            "bucket_05": 0.1006501871735508,
+            "bucket_06": 0.10060985450856556,
+            "bucket_07": 0.10006050815653579,
+            "bucket_08": 0.09948178996529838,
+            "bucket_09": 0.09800807159344546
+          }
+        }
+      }
+    },
+    {
+      "run_name": "main_A_seed202_25M",
+      "arm": "A",
+      "seed": 202,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_a_random.yaml",
+      "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_A_seed202_25M",
+      "status": "completed_validated",
+      "process": {
+        "returncode": 0,
+        "stdout_tail": "1\n2026-12-27 01:36:09,154 INFO step 1270/1525 tokens=20807680 loss=2.4595 lr=4.95e-05 gnorm=1.31 tok/s=111496\n2026-12-27 01:36:10,632 INFO step 1280/1525 tokens=20971520 loss=2.4247 lr=4.80e-05 gnorm=1.40 tok/s=111782\n2026-12-27 01:36:12,547 INFO eval step=1282 tokens=21004288 val_loss=2.4457 val_ppl=11.54 (1.6s)\n2026-12-27 01:36:16,412 INFO eval step=1282 tokens=21004288 probe_losses={'bucket_00': 2.0165, 'bucket_01': 2.147, 'bucket_02': 2.2491, 'bucket_03': 2.3203, 'bucket_04': 2.3817, 'bucket_05': 2.4461, 'bucket_06': 2.5315, 'bucket_07': 2.6188, 'bucket_08': 2.7465, 'bucket_09': 3.0064}\n2026-12-27 01:36:17,621 INFO step 1290/1525 tokens=21135360 loss=2.4110 lr=4.66e-05 gnorm=1.42 tok/s=111528\n2026-12-27 01:36:19,511 INFO step 1300/1525 tokens=21299200 loss=2.4459 lr=4.53e-05 gnorm=1.52 tok/s=87251\n2026-12-27 01:36:20,996 INFO step 1310/1525 tokens=21463040 loss=2.4615 lr=4.40e-05 gnorm=1.48 tok/s=111322\n2026-12-27 01:36:23,704 INFO step 1320/1525 tokens=21626880 loss=2.4483 lr=4.27e-05 gnorm=1.29 tok/s=72676\n2026-12-27 01:36:25,185 INFO step 1330/1525 tokens=21790720 loss=2.4311 lr=4.15e-05 gnorm=1.39 tok/s=111492\n2026-12-27 01:36:26,666 INFO step 1340/1525 tokens=21954560 loss=2.4572 lr=4.04e-05 gnorm=1.41 tok/s=111565\n2026-12-27 01:36:28,724 INFO eval step=1343 tokens=22003712 val_loss=2.4309 val_ppl=11.37 (1.6s)\n2026-12-27 01:36:32,104 INFO eval step=1343 tokens=22003712 probe_losses={'bucket_00': 2.002, 'bucket_01': 2.1333, 'bucket_02': 2.2341, 'bucket_03': 2.3056, 'bucket_04': 2.3657, 'bucket_05': 2.4307, 'bucket_06': 2.5174, 'bucket_07': 2.6018, 'bucket_08': 2.7294, 'bucket_09': 2.992}\n2026-12-27 01:36:33,165 INFO step 1350/1525 tokens=22118400 loss=2.4401 lr=3.93e-05 gnorm=1.35 tok/s=111788\n2026-12-27 01:36:34,696 INFO step 1360/1525 tokens=22282240 loss=2.4342 lr=3.83e-05 gnorm=1.37 tok/s=107901\n2026-12-27 01:36:36,177 INFO step 1370/1525 tokens=22446080 loss=2.4120 lr=3.73e-05 gnorm=1.40 tok/s=111515\n2026-12-27 01:36:38,037 INFO step 1380/1525 tokens=22609920 loss=2.4617 lr=3.64e-05 gnorm=1.35 tok/s=105179\n2026-12-27 01:36:39,519 INFO step 1390/1525 tokens=22773760 loss=2.4186 lr=3.56e-05 gnorm=1.31 tok/s=111420\n2026-12-27 01:36:41,000 INFO step 1400/1525 tokens=22937600 loss=2.4375 lr=3.48e-05 gnorm=1.38 tok/s=111545\n2026-12-27 01:36:43,208 INFO eval step=1404 tokens=23003136 val_loss=2.4191 val_ppl=11.24 (1.6s)\n2026-12-27 01:36:47,055 INFO eval step=1404 tokens=23003136 probe_losses={'bucket_00': 1.9893, 'bucket_01': 2.1223, 'bucket_02': 2.2225, 'bucket_03': 2.2927, 'bucket_04': 2.3556, 'bucket_05': 2.416, 'bucket_06': 2.5047, 'bucket_07': 2.588, 'bucket_08': 2.7179, 'bucket_09': 2.9779}\n2026-12-27 01:36:47,969 INFO step 1410/1525 tokens=23101440 loss=2.4325 lr=3.41e-05 gnorm=1.39 tok/s=111798\n2026-12-27 01:36:49,832 INFO step 1420/1525 tokens=23265280 loss=2.4203 lr=3.34e-05 gnorm=1.54 tok/s=88514\n2026-12-27 01:36:51,322 INFO step 1430/1525 tokens=23429120 loss=2.4211 lr=3.28e-05 gnorm=1.38 tok/s=110931\n2026-12-27 01:36:52,800 INFO step 1440/1525 tokens=23592960 loss=2.4267 lr=3.22e-05 gnorm=1.42 tok/s=111713\n2026-12-27 01:36:54,284 INFO step 1450/1525 tokens=23756800 loss=2.4031 lr=3.18e-05 gnorm=1.42 tok/s=111367\n2026-12-27 01:36:55,765 INFO step 1460/1525 tokens=23920640 loss=2.4071 lr=3.13e-05 gnorm=1.43 tok/s=111585\n2026-12-27 01:36:58,122 INFO eval step=1465 tokens=24002560 val_loss=2.4092 val_ppl=11.12 (1.6s)\n2026-12-27 01:37:01,728 INFO eval step=1465 tokens=24002560 probe_losses={'bucket_00': 1.9808, 'bucket_01': 2.1133, 'bucket_02': 2.2131, 'bucket_03': 2.2838, 'bucket_04': 2.3452, 'bucket_05': 2.4073, 'bucket_06': 2.4946, 'bucket_07': 2.5794, 'bucket_08': 2.7083, 'bucket_09': 2.9699}\n2026-12-27 01:37:02,495 INFO step 1470/1525 tokens=24084480 loss=2.3882 lr=3.10e-05 gnorm=1.36 tok/s=111566\n2026-12-27 01:37:04,290 INFO step 1480/1525 tokens=24248320 loss=2.4187 lr=3.06e-05 gnorm=1.43 tok/s=91932\n2026-12-27 01:37:05,771 INFO step 1490/1525 tokens=24412160 loss=2.4263 lr=3.04e-05 gnorm=1.41 tok/s=111494\n2026-12-27 01:37:07,253 INFO step 1500/1525 tokens=24576000 loss=2.3924 lr=3.02e-05 gnorm=1.40 tok/s=111469\n2026-12-27 01:37:09,273 INFO step 1510/1525 tokens=24739840 loss=2.4246 lr=3.01e-05 gnorm=1.32 tok/s=81636\n2026-12-27 01:37:10,754 INFO step 1520/1525 tokens=24903680 loss=2.4178 lr=3.00e-05 gnorm=1.43 tok/s=111504\n2026-12-27 01:37:11,498 INFO step 1525/1525 tokens=24985600 loss=2.4638 lr=3.00e-05 gnorm=1.34 tok/s=111379\n2026-12-27 01:37:28,168 INFO eval step=1525 tokens=24985600 val_loss=2.4016 val_ppl=11.04 (16.7s)\n2026-12-27 01:37:44,703 INFO eval step=1525 tokens=24985600 test_loss=2.4041\n2026-12-27 01:37:48,601 INFO eval step=1525 tokens=24985600 probe_losses={'bucket_00': 1.9738, 'bucket_01': 2.106, 'bucket_02': 2.2066, 'bucket_03': 2.2769, 'bucket_04': 2.338, 'bucket_05': 2.4021, 'bucket_06': 2.4865, 'bucket_07': 2.5725, 'bucket_08': 2.7018, 'bucket_09': 2.9621}\n2026-12-27 01:37:48,627 INFO training done: step=1525 tokens=24985600 wall=468.1s train=290.4s eval=177.7s overall_tok/s=53377\n2026-12-27 01:37:51,605 INFO checkpoint saved: final.pt (131.5 MB)\n2026-12-27 01:37:52,226 INFO summary -> C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_A_seed202_25M\\summary.json\n{\n  \"status\": \"completed_validated\",\n  \"run_dir\": \"C:\\\\Users\\\\THE HM\\\\Desktop\\\\research\\\\curriculum-lm-lab\\\\results\\\\main_A_seed202_25M\",\n  \"run_name\": \"main_A_seed202_25M\",\n  \"arm\": \"A\",\n  \"seed\": 202,\n  \"sampler_type\": \"random\",\n  \"step\": 1525,\n  \"tokens_seen\": 24985600,\n  \"final_validation_loss\": 2.4016497178971035,\n  \"final_test_loss\": 2.40413657033035,\n  \"wall_time_seconds\": 471.07406249999997,\n  \"tokens_per_sec_overall\": 53039.64227773974,\n  \"peak_vram_mb\": 4457.37841796875,\n  \"exposure\": {\n    \"unique_blocks_sampled\": 47643,\n    \"never_seen_fraction\": 0.9539133462955977,\n    \"repeat_rate\": 0.02370901639344262,\n    \"exposure_entropy_nats\": 10.76245708163689,\n    \"max_over_mean_exposure\": 63.551434426229505,\n    \"l1_bucket_distribution_error\": 0.006352459016393419\n  }\n}\n",
+        "stderr_tail": "",
+        "elapsed_s": 484.69909929999994
+      },
+      "validation": {
+        "valid": true,
+        "run_name": "main_A_seed202_25M",
+        "arm": "A",
+        "seed": 202,
+        "sampler_type": "random",
+        "step": 1525,
+        "tokens_seen": 24985600,
+        "budget_requested_tokens": 25000000,
+        "final_validation_loss": 2.4016497178971035,
+        "final_validation_perplexity": 11.04137652042009,
+        "final_test_loss": 2.40413657033035,
+        "best_validation_loss": 2.4016497178971035,
+        "wall_time_seconds": 471.07406249999997,
+        "train_time_seconds": 290.35142760000014,
+        "eval_time_seconds": 177.74247629999985,
+        "tokens_per_sec_overall": 53039.64227773974,
+        "peak_vram_mb": 4457.37841796875,
+        "probe": {
+          "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+          "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+          "probe_seed": 9001,
+          "probe_blocks_per_bucket": 128
+        },
+        "git": {
+          "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+          "dirty": false
+        },
+        "exposure": {
+          "total_block_draws": 48800,
+          "unique_blocks_sampled": 47643,
+          "never_seen_fraction": 0.9539133462955977,
+          "repeat_rate": 0.02370901639344262,
+          "exposure_entropy_nats": 10.76245708163689,
+          "max_over_mean_exposure": 63.551434426229505,
+          "l1_bucket_distribution_error": 0.006352459016393419,
+          "draws_per_bucket": {
+            "bucket_00": 4942,
+            "bucket_01": 4902,
+            "bucket_02": 4889,
+            "bucket_03": 4869,
+            "bucket_04": 4887,
+            "bucket_05": 4915,
+            "bucket_06": 4900,
+            "bucket_07": 4867,
+            "bucket_08": 4865,
+            "bucket_09": 4764
+          },
+          "actual_bucket_distribution": {
+            "bucket_00": 0.10127049180327868,
+            "bucket_01": 0.10045081967213115,
+            "bucket_02": 0.1001844262295082,
+            "bucket_03": 0.09977459016393443,
+            "bucket_04": 0.10014344262295082,
+            "bucket_05": 0.1007172131147541,
+            "bucket_06": 0.10040983606557377,
+            "bucket_07": 0.09973360655737705,
+            "bucket_08": 0.09969262295081967,
+            "bucket_09": 0.09762295081967214
+          },
+          "intended_bucket_distribution": {
+            "bucket_00": 0.1,
+            "bucket_01": 0.1,
+            "bucket_02": 0.1,
+            "bucket_03": 0.1,
+            "bucket_04": 0.1,
+            "bucket_05": 0.1,
+            "bucket_06": 0.1,
+            "bucket_07": 0.1,
+            "bucket_08": 0.1,
+            "bucket_09": 0.1
+          }
+        }
+      }
+    },
+    {
+      "run_name": "main_B_seed202_25M",
+      "arm": "B",
+      "seed": 202,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_b_easy_to_hard.yaml",
+      "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_B_seed202_25M",
+      "status": "completed_validated",
+      "process": {
+        "returncode": 0,
+        "stdout_tail": "26-12-27 01:43:46,402 INFO step 1270/1525 tokens=20807680 loss=2.5683 lr=4.95e-05 gnorm=1.40 tok/s=106490\n2026-12-27 01:43:47,936 INFO step 1280/1525 tokens=20971520 loss=2.5341 lr=4.80e-05 gnorm=1.32 tok/s=107783\n2026-12-27 01:43:49,892 INFO eval step=1282 tokens=21004288 val_loss=2.4375 val_ppl=11.44 (1.7s)\n2026-12-27 01:43:53,885 INFO eval step=1282 tokens=21004288 probe_losses={'bucket_00': 2.012, 'bucket_01': 2.1414, 'bucket_02': 2.2431, 'bucket_03': 2.3114, 'bucket_04': 2.376, 'bucket_05': 2.4396, 'bucket_06': 2.5252, 'bucket_07': 2.6085, 'bucket_08': 2.7348, 'bucket_09': 2.9925}\n2026-12-27 01:43:55,118 INFO step 1290/1525 tokens=21135360 loss=2.5312 lr=4.66e-05 gnorm=1.47 tok/s=109442\n2026-12-27 01:43:56,623 INFO step 1300/1525 tokens=21299200 loss=2.5533 lr=4.53e-05 gnorm=1.40 tok/s=109732\n2026-12-27 01:43:58,130 INFO step 1310/1525 tokens=21463040 loss=2.5573 lr=4.40e-05 gnorm=1.44 tok/s=109732\n2026-12-27 01:43:59,652 INFO step 1320/1525 tokens=21626880 loss=2.5493 lr=4.27e-05 gnorm=1.37 tok/s=108558\n2026-12-27 01:44:01,159 INFO step 1330/1525 tokens=21790720 loss=2.5447 lr=4.15e-05 gnorm=1.30 tok/s=109737\n2026-12-27 01:44:02,684 INFO step 1340/1525 tokens=21954560 loss=2.5831 lr=4.04e-05 gnorm=1.33 tok/s=108335\n2026-12-27 01:44:04,850 INFO eval step=1343 tokens=22003712 val_loss=2.4219 val_ppl=11.27 (1.7s)\n2026-12-27 01:44:08,010 INFO eval step=1343 tokens=22003712 probe_losses={'bucket_00': 1.9995, 'bucket_01': 2.1264, 'bucket_02': 2.2269, 'bucket_03': 2.2953, 'bucket_04': 2.3616, 'bucket_05': 2.4237, 'bucket_06': 2.5096, 'bucket_07': 2.5917, 'bucket_08': 2.7176, 'bucket_09': 2.9771}\n2026-12-27 01:44:09,119 INFO step 1350/1525 tokens=22118400 loss=2.5639 lr=3.93e-05 gnorm=1.30 tok/s=106346\n2026-12-27 01:44:10,671 INFO step 1360/1525 tokens=22282240 loss=2.5496 lr=3.83e-05 gnorm=1.42 tok/s=106435\n2026-12-27 01:44:12,220 INFO step 1370/1525 tokens=22446080 loss=2.5459 lr=3.73e-05 gnorm=1.45 tok/s=106696\n2026-12-27 01:44:13,758 INFO step 1380/1525 tokens=22609920 loss=2.5917 lr=3.64e-05 gnorm=1.44 tok/s=107516\n2026-12-27 01:44:15,297 INFO step 1390/1525 tokens=22773760 loss=2.5446 lr=3.56e-05 gnorm=1.32 tok/s=107339\n2026-12-27 01:44:16,838 INFO step 1400/1525 tokens=22937600 loss=2.5648 lr=3.48e-05 gnorm=1.36 tok/s=107200\n2026-12-27 01:44:19,155 INFO eval step=1404 tokens=23003136 val_loss=2.4121 val_ppl=11.16 (1.7s)\n2026-12-27 01:44:23,072 INFO eval step=1404 tokens=23003136 probe_losses={'bucket_00': 1.9925, 'bucket_01': 2.1185, 'bucket_02': 2.219, 'bucket_03': 2.2875, 'bucket_04': 2.3512, 'bucket_05': 2.4137, 'bucket_06': 2.4991, 'bucket_07': 2.5805, 'bucket_08': 2.7034, 'bucket_09': 2.9628}\n2026-12-27 01:44:24,031 INFO step 1410/1525 tokens=23101440 loss=2.5669 lr=3.41e-05 gnorm=1.41 tok/s=106613\n2026-12-27 01:44:25,545 INFO step 1420/1525 tokens=23265280 loss=2.5465 lr=3.34e-05 gnorm=1.37 tok/s=109133\n2026-12-27 01:44:27,056 INFO step 1430/1525 tokens=23429120 loss=2.5631 lr=3.28e-05 gnorm=1.38 tok/s=109708\n2026-12-27 01:44:28,560 INFO step 1440/1525 tokens=23592960 loss=2.5590 lr=3.22e-05 gnorm=1.42 tok/s=109876\n2026-12-27 01:44:30,083 INFO step 1450/1525 tokens=23756800 loss=2.5520 lr=3.18e-05 gnorm=1.37 tok/s=108601\n2026-12-27 01:44:31,608 INFO step 1460/1525 tokens=23920640 loss=2.5367 lr=3.13e-05 gnorm=1.34 tok/s=108254\n2026-12-27 01:44:34,061 INFO eval step=1465 tokens=24002560 val_loss=2.4014 val_ppl=11.04 (1.7s)\n2026-12-27 01:44:37,783 INFO eval step=1465 tokens=24002560 probe_losses={'bucket_00': 1.983, 'bucket_01': 2.1097, 'bucket_02': 2.2093, 'bucket_03': 2.2764, 'bucket_04': 2.3396, 'bucket_05': 2.4019, 'bucket_06': 2.4876, 'bucket_07': 2.5691, 'bucket_08': 2.6928, 'bucket_09': 2.9512}\n2026-12-27 01:44:38,565 INFO step 1470/1525 tokens=24084480 loss=2.5247 lr=3.10e-05 gnorm=1.43 tok/s=108621\n2026-12-27 01:44:40,095 INFO step 1480/1525 tokens=24248320 loss=2.5646 lr=3.06e-05 gnorm=1.36 tok/s=107968\n2026-12-27 01:44:41,613 INFO step 1490/1525 tokens=24412160 loss=2.5648 lr=3.04e-05 gnorm=1.36 tok/s=108920\n2026-12-27 01:44:43,108 INFO step 1500/1525 tokens=24576000 loss=2.5547 lr=3.02e-05 gnorm=1.47 tok/s=110535\n2026-12-27 01:44:44,615 INFO step 1510/1525 tokens=24739840 loss=2.6011 lr=3.01e-05 gnorm=1.34 tok/s=109663\n2026-12-27 01:44:46,120 INFO step 1520/1525 tokens=24903680 loss=2.5745 lr=3.00e-05 gnorm=1.37 tok/s=109822\n2026-12-27 01:44:46,875 INFO step 1525/1525 tokens=24985600 loss=2.6148 lr=3.00e-05 gnorm=1.68 tok/s=109641\n2026-12-27 01:45:03,663 INFO eval step=1525 tokens=24985600 val_loss=2.3960 val_ppl=10.98 (16.8s)\n2026-12-27 01:45:20,331 INFO eval step=1525 tokens=24985600 test_loss=2.3987\n2026-12-27 01:45:23,430 INFO eval step=1525 tokens=24985600 probe_losses={'bucket_00': 1.9807, 'bucket_01': 2.1069, 'bucket_02': 2.2046, 'bucket_03': 2.2702, 'bucket_04': 2.3342, 'bucket_05': 2.3961, 'bucket_06': 2.4808, 'bucket_07': 2.5631, 'bucket_08': 2.6875, 'bucket_09': 2.943}\n2026-12-27 01:45:23,458 INFO training done: step=1525 tokens=24985600 wall=435.8s train=272.0s eval=163.8s overall_tok/s=57331\n2026-12-27 01:45:30,558 INFO checkpoint saved: final.pt (131.5 MB)\n2026-12-27 01:45:31,023 INFO summary -> C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_B_seed202_25M\\summary.json\n{\n  \"status\": \"completed_validated\",\n  \"run_dir\": \"C:\\\\Users\\\\THE HM\\\\Desktop\\\\research\\\\curriculum-lm-lab\\\\results\\\\main_B_seed202_25M\",\n  \"run_name\": \"main_B_seed202_25M\",\n  \"arm\": \"B\",\n  \"seed\": 202,\n  \"sampler_type\": \"easy_to_hard\",\n  \"step\": 1525,\n  \"tokens_seen\": 24985600,\n  \"final_validation_loss\": 2.39597118512815,\n  \"final_test_loss\": 2.39874388569239,\n  \"wall_time_seconds\": 442.9158984,\n  \"tokens_per_sec_overall\": 56411.61194686046,\n  \"peak_vram_mb\": 4457.37841796875,\n  \"exposure\": {\n    \"unique_blocks_sampled\": 47628,\n    \"never_seen_fraction\": 0.9539278562929858,\n    \"repeat_rate\": 0.02401639344262295,\n    \"exposure_entropy_nats\": 10.76205241116293,\n    \"max_over_mean_exposure\": 63.551434426229505,\n    \"l1_bucket_distribution_error\": 0.009274493311901957\n  }\n}\n",
+        "stderr_tail": "",
+        "elapsed_s": 456.96455639999976
+      },
+      "validation": {
+        "valid": true,
+        "run_name": "main_B_seed202_25M",
+        "arm": "B",
+        "seed": 202,
+        "sampler_type": "easy_to_hard",
+        "step": 1525,
+        "tokens_seen": 24985600,
+        "budget_requested_tokens": 25000000,
+        "final_validation_loss": 2.39597118512815,
+        "final_validation_perplexity": 10.978855384198166,
+        "final_test_loss": 2.39874388569239,
+        "best_validation_loss": 2.39597118512815,
+        "wall_time_seconds": 442.9158984,
+        "train_time_seconds": 272.0038156000001,
+        "eval_time_seconds": 163.80968489999987,
+        "tokens_per_sec_overall": 56411.61194686046,
+        "peak_vram_mb": 4457.37841796875,
+        "probe": {
+          "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+          "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+          "probe_seed": 9001,
+          "probe_blocks_per_bucket": 128
+        },
+        "git": {
+          "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+          "dirty": false
+        },
+        "exposure": {
+          "total_block_draws": 48800,
+          "unique_blocks_sampled": 47628,
+          "never_seen_fraction": 0.9539278562929858,
+          "repeat_rate": 0.02401639344262295,
+          "exposure_entropy_nats": 10.76205241116293,
+          "max_over_mean_exposure": 63.551434426229505,
+          "l1_bucket_distribution_error": 0.009274493311901957,
+          "draws_per_bucket": {
+            "bucket_00": 6276,
+            "bucket_01": 5312,
+            "bucket_02": 4669,
+            "bucket_03": 4177,
+            "bucket_04": 4025,
+            "bucket_05": 4094,
+            "bucket_06": 4281,
+            "bucket_07": 4611,
+            "bucket_08": 5249,
+            "bucket_09": 6106
+          },
+          "actual_bucket_distribution": {
+            "bucket_00": 0.12860655737704918,
+            "bucket_01": 0.10885245901639344,
+            "bucket_02": 0.09567622950819672,
+            "bucket_03": 0.08559426229508196,
+            "bucket_04": 0.08247950819672131,
+            "bucket_05": 0.08389344262295081,
+            "bucket_06": 0.08772540983606557,
+            "bucket_07": 0.09448770491803278,
+            "bucket_08": 0.10756147540983607,
+            "bucket_09": 0.12512295081967212
+          },
+          "intended_bucket_distribution": {
+            "bucket_00": 0.12692615537673513,
+            "bucket_01": 0.10840660456672861,
+            "bucket_02": 0.09526253312852831,
+            "bucket_03": 0.08684217556168347,
+            "bucket_04": 0.08272799772623333,
+            "bucket_05": 0.08271599288130856,
+            "bucket_06": 0.08680556575140418,
+            "bucket_07": 0.09519950300888734,
+            "bucket_08": 0.10831402870907436,
+            "bucket_09": 0.12679944328941675
+          }
+        }
+      }
+    },
+    {
+      "run_name": "main_C_seed202_25M",
+      "arm": "C",
+      "seed": 202,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_c_hard_to_easy.yaml",
+      "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_C_seed202_25M",
+      "status": "completed_validated",
+      "process": {
+        "returncode": 0,
+        "stdout_tail": "27 01:51:24,516 INFO step 1270/1525 tokens=20807680 loss=2.3751 lr=4.95e-05 gnorm=1.43 tok/s=111670\n2026-12-27 01:51:25,998 INFO step 1280/1525 tokens=20971520 loss=2.3305 lr=4.80e-05 gnorm=1.33 tok/s=111507\n2026-12-27 01:51:27,914 INFO eval step=1282 tokens=21004288 val_loss=2.4514 val_ppl=11.60 (1.6s)\n2026-12-27 01:51:31,858 INFO eval step=1282 tokens=21004288 probe_losses={'bucket_00': 2.0175, 'bucket_01': 2.1534, 'bucket_02': 2.2512, 'bucket_03': 2.3262, 'bucket_04': 2.3885, 'bucket_05': 2.4524, 'bucket_06': 2.5418, 'bucket_07': 2.6267, 'bucket_08': 2.7501, 'bucket_09': 3.0157}\n2026-12-27 01:51:33,066 INFO step 1290/1525 tokens=21135360 loss=2.3167 lr=4.66e-05 gnorm=1.31 tok/s=111639\n2026-12-27 01:51:34,546 INFO step 1300/1525 tokens=21299200 loss=2.3311 lr=4.53e-05 gnorm=1.32 tok/s=111696\n2026-12-27 01:51:36,026 INFO step 1310/1525 tokens=21463040 loss=2.3661 lr=4.40e-05 gnorm=1.32 tok/s=111680\n2026-12-27 01:51:37,507 INFO step 1320/1525 tokens=21626880 loss=2.3219 lr=4.27e-05 gnorm=1.35 tok/s=111572\n2026-12-27 01:51:38,991 INFO step 1330/1525 tokens=21790720 loss=2.3465 lr=4.15e-05 gnorm=1.34 tok/s=111385\n2026-12-27 01:51:40,471 INFO step 1340/1525 tokens=21954560 loss=2.3356 lr=4.04e-05 gnorm=1.28 tok/s=111574\n2026-12-27 01:51:42,535 INFO eval step=1343 tokens=22003712 val_loss=2.4380 val_ppl=11.45 (1.6s)\n2026-12-27 01:51:46,397 INFO eval step=1343 tokens=22003712 probe_losses={'bucket_00': 2.0021, 'bucket_01': 2.1386, 'bucket_02': 2.2397, 'bucket_03': 2.3098, 'bucket_04': 2.3745, 'bucket_05': 2.4395, 'bucket_06': 2.5268, 'bucket_07': 2.6148, 'bucket_08': 2.737, 'bucket_09': 3.0024}\n2026-12-27 01:51:47,460 INFO step 1350/1525 tokens=22118400 loss=2.3364 lr=3.93e-05 gnorm=1.34 tok/s=111677\n2026-12-27 01:51:48,941 INFO step 1360/1525 tokens=22282240 loss=2.3219 lr=3.83e-05 gnorm=1.41 tok/s=111538\n2026-12-27 01:51:50,423 INFO step 1370/1525 tokens=22446080 loss=2.3027 lr=3.73e-05 gnorm=1.37 tok/s=111577\n2026-12-27 01:51:51,906 INFO step 1380/1525 tokens=22609920 loss=2.3449 lr=3.64e-05 gnorm=1.36 tok/s=111407\n2026-12-27 01:51:53,389 INFO step 1390/1525 tokens=22773760 loss=2.2856 lr=3.56e-05 gnorm=1.30 tok/s=111422\n2026-12-27 01:51:54,870 INFO step 1400/1525 tokens=22937600 loss=2.3026 lr=3.48e-05 gnorm=1.32 tok/s=111675\n2026-12-27 01:51:57,082 INFO eval step=1404 tokens=23003136 val_loss=2.4268 val_ppl=11.32 (1.6s)\n2026-12-27 01:52:00,946 INFO eval step=1404 tokens=23003136 probe_losses={'bucket_00': 1.9905, 'bucket_01': 2.1253, 'bucket_02': 2.2293, 'bucket_03': 2.2981, 'bucket_04': 2.3638, 'bucket_05': 2.429, 'bucket_06': 2.5179, 'bucket_07': 2.6027, 'bucket_08': 2.7262, 'bucket_09': 2.9946}\n2026-12-27 01:52:01,862 INFO step 1410/1525 tokens=23101440 loss=2.3020 lr=3.41e-05 gnorm=1.42 tok/s=111471\n2026-12-27 01:52:03,346 INFO step 1420/1525 tokens=23265280 loss=2.2961 lr=3.34e-05 gnorm=1.34 tok/s=111392\n2026-12-27 01:52:04,828 INFO step 1430/1525 tokens=23429120 loss=2.3057 lr=3.28e-05 gnorm=1.36 tok/s=111575\n2026-12-27 01:52:06,308 INFO step 1440/1525 tokens=23592960 loss=2.2969 lr=3.22e-05 gnorm=1.43 tok/s=111596\n2026-12-27 01:52:07,789 INFO step 1450/1525 tokens=23756800 loss=2.2710 lr=3.18e-05 gnorm=1.39 tok/s=111528\n2026-12-27 01:52:09,274 INFO step 1460/1525 tokens=23920640 loss=2.2687 lr=3.13e-05 gnorm=1.31 tok/s=111298\n2026-12-27 01:52:11,639 INFO eval step=1465 tokens=24002560 val_loss=2.4168 val_ppl=11.21 (1.6s)\n2026-12-27 01:52:15,579 INFO eval step=1465 tokens=24002560 probe_losses={'bucket_00': 1.981, 'bucket_01': 2.1156, 'bucket_02': 2.2179, 'bucket_03': 2.2892, 'bucket_04': 2.3553, 'bucket_05': 2.4191, 'bucket_06': 2.5059, 'bucket_07': 2.5928, 'bucket_08': 2.7167, 'bucket_09': 2.9861}\n2026-12-27 01:52:16,346 INFO step 1470/1525 tokens=24084480 loss=2.2452 lr=3.10e-05 gnorm=1.45 tok/s=111575\n2026-12-27 01:52:17,828 INFO step 1480/1525 tokens=24248320 loss=2.2614 lr=3.06e-05 gnorm=1.32 tok/s=111509\n2026-12-27 01:52:19,310 INFO step 1490/1525 tokens=24412160 loss=2.2892 lr=3.04e-05 gnorm=1.43 tok/s=111511\n2026-12-27 01:52:20,791 INFO step 1500/1525 tokens=24576000 loss=2.2851 lr=3.02e-05 gnorm=1.34 tok/s=111545\n2026-12-27 01:52:22,276 INFO step 1510/1525 tokens=24739840 loss=2.2624 lr=3.01e-05 gnorm=1.39 tok/s=111292\n2026-12-27 01:52:23,761 INFO step 1520/1525 tokens=24903680 loss=2.2717 lr=3.00e-05 gnorm=1.40 tok/s=111281\n2026-12-27 01:52:24,503 INFO step 1525/1525 tokens=24985600 loss=2.2195 lr=3.00e-05 gnorm=1.39 tok/s=111479\n2026-12-27 01:52:41,202 INFO eval step=1525 tokens=24985600 val_loss=2.4091 val_ppl=11.12 (16.7s)\n2026-12-27 01:52:57,762 INFO eval step=1525 tokens=24985600 test_loss=2.4118\n2026-12-27 01:53:01,827 INFO eval step=1525 tokens=24985600 probe_losses={'bucket_00': 1.9712, 'bucket_01': 2.1055, 'bucket_02': 2.208, 'bucket_03': 2.2804, 'bucket_04': 2.347, 'bucket_05': 2.4111, 'bucket_06': 2.4974, 'bucket_07': 2.5862, 'bucket_08': 2.7091, 'bucket_09': 2.9807}\n2026-12-27 01:53:01,855 INFO training done: step=1525 tokens=24985600 wall=435.0s train=268.9s eval=166.1s overall_tok/s=57441\n2026-12-27 01:53:02,520 INFO checkpoint saved: final.pt (131.5 MB)\n2026-12-27 01:53:02,976 INFO summary -> C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_C_seed202_25M\\summary.json\n{\n  \"status\": \"completed_validated\",\n  \"run_dir\": \"C:\\\\Users\\\\THE HM\\\\Desktop\\\\research\\\\curriculum-lm-lab\\\\results\\\\main_C_seed202_25M\",\n  \"run_name\": \"main_C_seed202_25M\",\n  \"arm\": \"C\",\n  \"seed\": 202,\n  \"sampler_type\": \"hard_to_easy\",\n  \"step\": 1525,\n  \"tokens_seen\": 24985600,\n  \"final_validation_loss\": 2.4091258467226053,\n  \"final_test_loss\": 2.4117744018344967,\n  \"wall_time_seconds\": 435.6432484,\n  \"tokens_per_sec_overall\": 57353.35014743514,\n  \"peak_vram_mb\": 4457.37841796875,\n  \"exposure\": {\n    \"unique_blocks_sampled\": 47671,\n    \"never_seen_fraction\": 0.9538862609671397,\n    \"repeat_rate\": 0.023135245901639345,\n    \"exposure_entropy_nats\": 10.763284663328337,\n    \"max_over_mean_exposure\": 63.551434426229505,\n    \"l1_bucket_distribution_error\": 0.008405165604231754\n  }\n}\n",
+        "stderr_tail": "",
+        "elapsed_s": 449.6397259999999
+      },
+      "validation": {
+        "valid": true,
+        "run_name": "main_C_seed202_25M",
+        "arm": "C",
+        "seed": 202,
+        "sampler_type": "hard_to_easy",
+        "step": 1525,
+        "tokens_seen": 24985600,
+        "budget_requested_tokens": 25000000,
+        "final_validation_loss": 2.4091258467226053,
+        "final_validation_perplexity": 11.124232609175227,
+        "final_test_loss": 2.4117744018344967,
+        "best_validation_loss": 2.4091258467226053,
+        "wall_time_seconds": 435.6432484,
+        "train_time_seconds": 268.85281570000006,
+        "eval_time_seconds": 166.1233283,
+        "tokens_per_sec_overall": 57353.35014743514,
+        "peak_vram_mb": 4457.37841796875,
+        "probe": {
+          "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+          "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+          "probe_seed": 9001,
+          "probe_blocks_per_bucket": 128
+        },
+        "git": {
+          "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+          "dirty": false
+        },
+        "exposure": {
+          "total_block_draws": 48800,
+          "unique_blocks_sampled": 47671,
+          "never_seen_fraction": 0.9538862609671397,
+          "repeat_rate": 0.023135245901639345,
+          "exposure_entropy_nats": 10.763284663328337,
+          "max_over_mean_exposure": 63.551434426229505,
+          "l1_bucket_distribution_error": 0.008405165604231754,
+          "draws_per_bucket": {
+            "bucket_00": 6256,
+            "bucket_01": 5299,
+            "bucket_02": 4635,
+            "bucket_03": 4201,
+            "bucket_04": 4089,
+            "bucket_05": 4072,
+            "bucket_06": 4264,
+            "bucket_07": 4659,
+            "bucket_08": 5274,
+            "bucket_09": 6051
+          },
+          "actual_bucket_distribution": {
+            "bucket_00": 0.12819672131147541,
+            "bucket_01": 0.10858606557377048,
+            "bucket_02": 0.09497950819672131,
+            "bucket_03": 0.08608606557377049,
+            "bucket_04": 0.08379098360655737,
+            "bucket_05": 0.08344262295081967,
+            "bucket_06": 0.08737704918032786,
+            "bucket_07": 0.09547131147540984,
+            "bucket_08": 0.10807377049180328,
+            "bucket_09": 0.12399590163934426
+          },
+          "intended_bucket_distribution": {
+            "bucket_00": 0.12679944328941675,
+            "bucket_01": 0.10831402870907436,
+            "bucket_02": 0.09519950300888735,
+            "bucket_03": 0.08680556575140416,
+            "bucket_04": 0.08271599288130856,
+            "bucket_05": 0.08272799772623335,
+            "bucket_06": 0.08684217556168347,
+            "bucket_07": 0.09526253312852831,
+            "bucket_08": 0.10840660456672861,
+            "bucket_09": 0.12692615537673513
+          }
+        }
+      }
+    },
+    {
+      "run_name": "main_D_seed202_25M",
+      "arm": "D",
+      "seed": 202,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_d_adaptive.yaml",
+      "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_D_seed202_25M",
+      "status": "completed_validated",
+      "process": {
+        "returncode": 0,
+        "stdout_tail": "6-12-27 01:58:53,055 INFO step 1270/1525 tokens=20807680 loss=2.4642 lr=4.95e-05 gnorm=1.35 tok/s=111707\n2026-12-27 01:58:54,535 INFO step 1280/1525 tokens=20971520 loss=2.4331 lr=4.80e-05 gnorm=1.38 tok/s=111638\n2026-12-27 01:58:56,453 INFO eval step=1282 tokens=21004288 val_loss=2.4447 val_ppl=11.53 (1.6s)\n2026-12-27 01:58:59,844 INFO eval step=1282 tokens=21004288 probe_losses={'bucket_00': 2.0148, 'bucket_01': 2.1468, 'bucket_02': 2.248, 'bucket_03': 2.3185, 'bucket_04': 2.3813, 'bucket_05': 2.4454, 'bucket_06': 2.5313, 'bucket_07': 2.6184, 'bucket_08': 2.7452, 'bucket_09': 3.0071}\n2026-12-27 01:59:01,055 INFO step 1290/1525 tokens=21135360 loss=2.4184 lr=4.66e-05 gnorm=1.49 tok/s=111725\n2026-12-27 01:59:02,536 INFO step 1300/1525 tokens=21299200 loss=2.4556 lr=4.53e-05 gnorm=1.48 tok/s=111601\n2026-12-27 01:59:04,016 INFO step 1310/1525 tokens=21463040 loss=2.4794 lr=4.40e-05 gnorm=1.46 tok/s=111615\n2026-12-27 01:59:05,496 INFO step 1320/1525 tokens=21626880 loss=2.4400 lr=4.27e-05 gnorm=1.35 tok/s=111639\n2026-12-27 01:59:06,985 INFO step 1330/1525 tokens=21790720 loss=2.4489 lr=4.15e-05 gnorm=1.33 tok/s=110945\n2026-12-27 01:59:08,467 INFO step 1340/1525 tokens=21954560 loss=2.4458 lr=4.04e-05 gnorm=1.42 tok/s=111514\n2026-12-27 01:59:10,534 INFO eval step=1343 tokens=22003712 val_loss=2.4303 val_ppl=11.36 (1.6s)\n2026-12-27 01:59:14,468 INFO eval step=1343 tokens=22003712 probe_losses={'bucket_00': 2.0015, 'bucket_01': 2.1333, 'bucket_02': 2.2339, 'bucket_03': 2.3036, 'bucket_04': 2.3669, 'bucket_05': 2.4303, 'bucket_06': 2.5155, 'bucket_07': 2.6025, 'bucket_08': 2.7285, 'bucket_09': 2.9935}\n2026-12-27 01:59:15,532 INFO step 1350/1525 tokens=22118400 loss=2.4387 lr=3.93e-05 gnorm=1.31 tok/s=111482\n2026-12-27 01:59:17,013 INFO step 1360/1525 tokens=22282240 loss=2.4366 lr=3.83e-05 gnorm=1.38 tok/s=111534\n2026-12-27 01:59:18,495 INFO step 1370/1525 tokens=22446080 loss=2.4158 lr=3.73e-05 gnorm=1.44 tok/s=111453\n2026-12-27 01:59:19,976 INFO step 1380/1525 tokens=22609920 loss=2.4828 lr=3.64e-05 gnorm=1.37 tok/s=111615\n2026-12-27 01:59:21,456 INFO step 1390/1525 tokens=22773760 loss=2.4222 lr=3.56e-05 gnorm=1.37 tok/s=111612\n2026-12-27 01:59:22,939 INFO step 1400/1525 tokens=22937600 loss=2.4429 lr=3.48e-05 gnorm=1.43 tok/s=111393\n2026-12-27 01:59:25,149 INFO eval step=1404 tokens=23003136 val_loss=2.4188 val_ppl=11.23 (1.6s)\n2026-12-27 01:59:29,145 INFO eval step=1404 tokens=23003136 probe_losses={'bucket_00': 1.9893, 'bucket_01': 2.1223, 'bucket_02': 2.2221, 'bucket_03': 2.2915, 'bucket_04': 2.3554, 'bucket_05': 2.4168, 'bucket_06': 2.5034, 'bucket_07': 2.5886, 'bucket_08': 2.7164, 'bucket_09': 2.9803}\n2026-12-27 01:59:30,062 INFO step 1410/1525 tokens=23101440 loss=2.4464 lr=3.41e-05 gnorm=1.42 tok/s=111580\n2026-12-27 01:59:31,542 INFO step 1420/1525 tokens=23265280 loss=2.4341 lr=3.34e-05 gnorm=1.47 tok/s=111590\n2026-12-27 01:59:33,022 INFO step 1430/1525 tokens=23429120 loss=2.4273 lr=3.28e-05 gnorm=1.33 tok/s=111607\n2026-12-27 01:59:34,505 INFO step 1440/1525 tokens=23592960 loss=2.4375 lr=3.22e-05 gnorm=1.37 tok/s=111448\n2026-12-27 01:59:35,989 INFO step 1450/1525 tokens=23756800 loss=2.4044 lr=3.18e-05 gnorm=1.34 tok/s=111302\n2026-12-27 01:59:37,473 INFO step 1460/1525 tokens=23920640 loss=2.4104 lr=3.13e-05 gnorm=1.35 tok/s=111330\n2026-12-27 01:59:39,840 INFO eval step=1465 tokens=24002560 val_loss=2.4082 val_ppl=11.11 (1.6s)\n2026-12-27 01:59:43,776 INFO eval step=1465 tokens=24002560 probe_losses={'bucket_00': 1.9798, 'bucket_01': 2.1132, 'bucket_02': 2.2119, 'bucket_03': 2.2821, 'bucket_04': 2.345, 'bucket_05': 2.4067, 'bucket_06': 2.4933, 'bucket_07': 2.58, 'bucket_08': 2.7067, 'bucket_09': 2.9713}\n2026-12-27 01:59:44,548 INFO step 1470/1525 tokens=24084480 loss=2.3957 lr=3.10e-05 gnorm=1.39 tok/s=111167\n2026-12-27 01:59:46,038 INFO step 1480/1525 tokens=24248320 loss=2.4271 lr=3.06e-05 gnorm=1.36 tok/s=110883\n2026-12-27 01:59:47,524 INFO step 1490/1525 tokens=24412160 loss=2.4367 lr=3.04e-05 gnorm=1.45 tok/s=111132\n2026-12-27 01:59:49,011 INFO step 1500/1525 tokens=24576000 loss=2.3914 lr=3.02e-05 gnorm=1.44 tok/s=111171\n2026-12-27 01:59:50,906 INFO step 1510/1525 tokens=24739840 loss=2.4331 lr=3.01e-05 gnorm=1.31 tok/s=111528\n2026-12-27 01:59:52,388 INFO step 1520/1525 tokens=24903680 loss=2.4173 lr=3.00e-05 gnorm=1.38 tok/s=111497\n2026-12-27 01:59:53,133 INFO step 1525/1525 tokens=24985600 loss=2.4703 lr=3.00e-05 gnorm=1.33 tok/s=111047\n2026-12-27 02:00:09,846 INFO eval step=1525 tokens=24985600 val_loss=2.4021 val_ppl=11.05 (16.7s)\n2026-12-27 02:00:26,700 INFO eval step=1525 tokens=24985600 test_loss=2.4044\n2026-12-27 02:00:30,649 INFO eval step=1525 tokens=24985600 probe_losses={'bucket_00': 1.9735, 'bucket_01': 2.107, 'bucket_02': 2.2069, 'bucket_03': 2.2766, 'bucket_04': 2.3378, 'bucket_05': 2.4029, 'bucket_06': 2.4876, 'bucket_07': 2.5738, 'bucket_08': 2.7015, 'bucket_09': 2.9643}\n2026-12-27 02:00:30,676 INFO training done: step=1525 tokens=24985600 wall=432.8s train=265.8s eval=167.0s overall_tok/s=57725\n2026-12-27 02:00:31,357 INFO checkpoint saved: final.pt (131.5 MB)\n2026-12-27 02:00:31,810 INFO summary -> C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_D_seed202_25M\\summary.json\n{\n  \"status\": \"completed_validated\",\n  \"run_dir\": \"C:\\\\Users\\\\THE HM\\\\Desktop\\\\research\\\\curriculum-lm-lab\\\\results\\\\main_D_seed202_25M\",\n  \"run_name\": \"main_D_seed202_25M\",\n  \"arm\": \"D\",\n  \"seed\": 202,\n  \"sampler_type\": \"adaptive\",\n  \"step\": 1525,\n  \"tokens_seen\": 24985600,\n  \"final_validation_loss\": 2.4020637661066218,\n  \"final_test_loss\": 2.4044263493278573,\n  \"wall_time_seconds\": 433.5242427,\n  \"tokens_per_sec_overall\": 57633.68527695462,\n  \"peak_vram_mb\": 4457.37841796875,\n  \"exposure\": {\n    \"unique_blocks_sampled\": 47651,\n    \"never_seen_fraction\": 0.953905607630324,\n    \"repeat_rate\": 0.023545081967213114,\n    \"exposure_entropy_nats\": 10.762630731517424,\n    \"max_over_mean_exposure\": 63.551434426229505,\n    \"l1_bucket_distribution_error\": 0.005702655509063348\n  }\n}\n",
+        "stderr_tail": "",
+        "elapsed_s": 446.8972915999998
+      },
+      "validation": {
+        "valid": true,
+        "run_name": "main_D_seed202_25M",
+        "arm": "D",
+        "seed": 202,
+        "sampler_type": "adaptive",
+        "step": 1525,
+        "tokens_seen": 24985600,
+        "budget_requested_tokens": 25000000,
+        "final_validation_loss": 2.4020637661066218,
+        "final_validation_perplexity": 11.045949129173897,
+        "final_test_loss": 2.4044263493278573,
+        "best_validation_loss": 2.4020637661066218,
+        "wall_time_seconds": 433.5242427,
+        "train_time_seconds": 265.80624820000014,
+        "eval_time_seconds": 167.03456329999992,
+        "tokens_per_sec_overall": 57633.68527695462,
+        "peak_vram_mb": 4457.37841796875,
+        "probe": {
+          "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+          "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+          "probe_seed": 9001,
+          "probe_blocks_per_bucket": 128
+        },
+        "git": {
+          "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+          "dirty": false
+        },
+        "exposure": {
+          "total_block_draws": 48800,
+          "unique_blocks_sampled": 47651,
+          "never_seen_fraction": 0.953905607630324,
+          "repeat_rate": 0.023545081967213114,
+          "exposure_entropy_nats": 10.762630731517424,
+          "max_over_mean_exposure": 63.551434426229505,
+          "l1_bucket_distribution_error": 0.005702655509063348,
+          "draws_per_bucket": {
+            "bucket_00": 4907,
+            "bucket_01": 4918,
+            "bucket_02": 4907,
+            "bucket_03": 4915,
+            "bucket_04": 4893,
+            "bucket_05": 4962,
+            "bucket_06": 4921,
+            "bucket_07": 4866,
+            "bucket_08": 4799,
+            "bucket_09": 4712
+          },
+          "actual_bucket_distribution": {
+            "bucket_00": 0.1005532786885246,
+            "bucket_01": 0.10077868852459017,
+            "bucket_02": 0.1005532786885246,
+            "bucket_03": 0.1007172131147541,
+            "bucket_04": 0.10026639344262295,
+            "bucket_05": 0.10168032786885246,
+            "bucket_06": 0.10084016393442623,
+            "bucket_07": 0.09971311475409836,
+            "bucket_08": 0.09834016393442623,
+            "bucket_09": 0.09655737704918033
+          },
+          "intended_bucket_distribution": {
+            "bucket_00": 0.0995846553298003,
+            "bucket_01": 0.10056343192005461,
+            "bucket_02": 0.10015499567057173,
+            "bucket_03": 0.10067401839091723,
+            "bucket_04": 0.1000792873045117,
+            "bucket_05": 0.10084831779672396,
+            "bucket_06": 0.10063331009518389,
+            "bucket_07": 0.10024521750052709,
+            "bucket_08": 0.09914507094806058,
+            "bucket_09": 0.09807169504364893
+          }
+        }
+      }
+    },
+    {
+      "run_name": "main_A_seed303_25M",
+      "arm": "A",
+      "seed": 303,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_a_random.yaml",
+      "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_A_seed303_25M",
+      "status": "completed_validated",
+      "process": {
+        "returncode": 0,
+        "stdout_tail": "2026-12-27 02:06:22,472 INFO step 1270/1525 tokens=20807680 loss=2.4142 lr=4.95e-05 gnorm=1.53 tok/s=111535\n2026-12-27 02:06:23,954 INFO step 1280/1525 tokens=20971520 loss=2.4530 lr=4.80e-05 gnorm=1.42 tok/s=111462\n2026-12-27 02:06:25,869 INFO eval step=1282 tokens=21004288 val_loss=2.4122 val_ppl=11.16 (1.6s)\n2026-12-27 02:06:29,765 INFO eval step=1282 tokens=21004288 probe_losses={'bucket_00': 1.9846, 'bucket_01': 2.1171, 'bucket_02': 2.2154, 'bucket_03': 2.2886, 'bucket_04': 2.3515, 'bucket_05': 2.4126, 'bucket_06': 2.4999, 'bucket_07': 2.5841, 'bucket_08': 2.7072, 'bucket_09': 2.9773}\n2026-12-27 02:06:30,978 INFO step 1290/1525 tokens=21135360 loss=2.3906 lr=4.66e-05 gnorm=1.43 tok/s=111414\n2026-12-27 02:06:32,469 INFO step 1300/1525 tokens=21299200 loss=2.4194 lr=4.53e-05 gnorm=1.42 tok/s=110833\n2026-12-27 02:06:33,954 INFO step 1310/1525 tokens=21463040 loss=2.4081 lr=4.40e-05 gnorm=1.47 tok/s=111404\n2026-12-27 02:06:35,439 INFO step 1320/1525 tokens=21626880 loss=2.4052 lr=4.27e-05 gnorm=1.32 tok/s=111347\n2026-12-27 02:06:36,926 INFO step 1330/1525 tokens=21790720 loss=2.4187 lr=4.15e-05 gnorm=1.37 tok/s=111112\n2026-12-27 02:06:38,470 INFO step 1340/1525 tokens=21954560 loss=2.4268 lr=4.04e-05 gnorm=1.44 tok/s=106980\n2026-12-27 02:06:40,539 INFO eval step=1343 tokens=22003712 val_loss=2.3985 val_ppl=11.01 (1.6s)\n2026-12-27 02:06:43,606 INFO eval step=1343 tokens=22003712 probe_losses={'bucket_00': 1.9689, 'bucket_01': 2.103, 'bucket_02': 2.2004, 'bucket_03': 2.2734, 'bucket_04': 2.3373, 'bucket_05': 2.399, 'bucket_06': 2.4884, 'bucket_07': 2.5708, 'bucket_08': 2.6932, 'bucket_09': 2.9641}\n2026-12-27 02:06:44,670 INFO step 1350/1525 tokens=22118400 loss=2.4254 lr=3.93e-05 gnorm=1.33 tok/s=111323\n2026-12-27 02:06:46,152 INFO step 1360/1525 tokens=22282240 loss=2.3894 lr=3.83e-05 gnorm=1.33 tok/s=111599\n2026-12-27 02:06:47,634 INFO step 1370/1525 tokens=22446080 loss=2.3857 lr=3.73e-05 gnorm=1.35 tok/s=111452\n2026-12-27 02:06:49,115 INFO step 1380/1525 tokens=22609920 loss=2.3890 lr=3.64e-05 gnorm=1.35 tok/s=111623\n2026-12-27 02:06:50,594 INFO step 1390/1525 tokens=22773760 loss=2.4006 lr=3.56e-05 gnorm=1.42 tok/s=111739\n2026-12-27 02:06:52,078 INFO step 1400/1525 tokens=22937600 loss=2.3764 lr=3.48e-05 gnorm=1.33 tok/s=111406\n2026-12-27 02:06:54,291 INFO eval step=1404 tokens=23003136 val_loss=2.3878 val_ppl=10.89 (1.6s)\n2026-12-27 02:06:58,040 INFO eval step=1404 tokens=23003136 probe_losses={'bucket_00': 1.9604, 'bucket_01': 2.0922, 'bucket_02': 2.1914, 'bucket_03': 2.2641, 'bucket_04': 2.3266, 'bucket_05': 2.3879, 'bucket_06': 2.4759, 'bucket_07': 2.5586, 'bucket_08': 2.6833, 'bucket_09': 2.9533}\n2026-12-27 02:06:59,055 INFO step 1410/1525 tokens=23101440 loss=2.3585 lr=3.41e-05 gnorm=1.41 tok/s=104539\n2026-12-27 02:07:01,124 INFO step 1420/1525 tokens=23265280 loss=2.3840 lr=3.34e-05 gnorm=1.45 tok/s=111439\n2026-12-27 02:07:02,608 INFO step 1430/1525 tokens=23429120 loss=2.3652 lr=3.28e-05 gnorm=1.50 tok/s=111367\n2026-12-27 02:07:04,096 INFO step 1440/1525 tokens=23592960 loss=2.3955 lr=3.22e-05 gnorm=1.39 tok/s=111183\n2026-12-27 02:07:05,585 INFO step 1450/1525 tokens=23756800 loss=2.3832 lr=3.18e-05 gnorm=1.39 tok/s=110916\n2026-12-27 02:07:07,515 INFO step 1460/1525 tokens=23920640 loss=2.3556 lr=3.13e-05 gnorm=1.42 tok/s=85433\n2026-12-27 02:07:09,874 INFO eval step=1465 tokens=24002560 val_loss=2.3779 val_ppl=10.78 (1.6s)\n2026-12-27 02:07:13,731 INFO eval step=1465 tokens=24002560 probe_losses={'bucket_00': 1.9483, 'bucket_01': 2.0824, 'bucket_02': 2.1804, 'bucket_03': 2.2509, 'bucket_04': 2.3159, 'bucket_05': 2.3761, 'bucket_06': 2.4652, 'bucket_07': 2.5483, 'bucket_08': 2.6729, 'bucket_09': 2.9448}\n2026-12-27 02:07:14,499 INFO step 1470/1525 tokens=24084480 loss=2.3447 lr=3.10e-05 gnorm=1.41 tok/s=111514\n2026-12-27 02:07:15,985 INFO step 1480/1525 tokens=24248320 loss=2.3636 lr=3.06e-05 gnorm=1.51 tok/s=111267\n2026-12-27 02:07:17,468 INFO step 1490/1525 tokens=24412160 loss=2.3854 lr=3.04e-05 gnorm=1.36 tok/s=111373\n2026-12-27 02:07:18,950 INFO step 1500/1525 tokens=24576000 loss=2.3760 lr=3.02e-05 gnorm=1.50 tok/s=111572\n2026-12-27 02:07:20,430 INFO step 1510/1525 tokens=24739840 loss=2.3725 lr=3.01e-05 gnorm=1.33 tok/s=111533\n2026-12-27 02:07:21,918 INFO step 1520/1525 tokens=24903680 loss=2.3660 lr=3.00e-05 gnorm=1.29 tok/s=111113\n2026-12-27 02:07:22,659 INFO step 1525/1525 tokens=24985600 loss=2.3863 lr=3.00e-05 gnorm=1.37 tok/s=111739\n2026-12-27 02:07:39,347 INFO eval step=1525 tokens=24985600 val_loss=2.3678 val_ppl=10.67 (16.7s)\n2026-12-27 02:07:55,913 INFO eval step=1525 tokens=24985600 test_loss=2.3706\n2026-12-27 02:07:59,581 INFO eval step=1525 tokens=24985600 probe_losses={'bucket_00': 1.9393, 'bucket_01': 2.0725, 'bucket_02': 2.1708, 'bucket_03': 2.2422, 'bucket_04': 2.305, 'bucket_05': 2.3664, 'bucket_06': 2.4557, 'bucket_07': 2.5388, 'bucket_08': 2.6641, 'bucket_09': 2.9353}\n2026-12-27 02:07:59,609 INFO training done: step=1525 tokens=24985600 wall=433.0s train=266.7s eval=166.3s overall_tok/s=57703\n2026-12-27 02:08:05,292 INFO checkpoint saved: final.pt (131.5 MB)\n2026-12-27 02:08:06,288 INFO summary -> C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_A_seed303_25M\\summary.json\n{\n  \"status\": \"completed_validated\",\n  \"run_dir\": \"C:\\\\Users\\\\THE HM\\\\Desktop\\\\research\\\\curriculum-lm-lab\\\\results\\\\main_A_seed303_25M\",\n  \"run_name\": \"main_A_seed303_25M\",\n  \"arm\": \"A\",\n  \"seed\": 303,\n  \"sampler_type\": \"random\",\n  \"step\": 1525,\n  \"tokens_seen\": 24985600,\n  \"final_validation_loss\": 2.3677787542297977,\n  \"final_test_loss\": 2.370620978769483,\n  \"wall_time_seconds\": 438.6864747,\n  \"tokens_per_sec_overall\": 56955.48221908069,\n  \"peak_vram_mb\": 4457.37841796875,\n  \"exposure\": {\n    \"unique_blocks_sampled\": 47679,\n    \"never_seen_fraction\": 0.953878522301866,\n    \"repeat_rate\": 0.022971311475409838,\n    \"exposure_entropy_nats\": 10.763483517027677,\n    \"max_over_mean_exposure\": 84.73524590163935,\n    \"l1_bucket_distribution_error\": 0.018524590163934415\n  }\n}\n",
+        "stderr_tail": "",
+        "elapsed_s": 452.49750399999994
+      },
+      "validation": {
+        "valid": true,
+        "run_name": "main_A_seed303_25M",
+        "arm": "A",
+        "seed": 303,
+        "sampler_type": "random",
+        "step": 1525,
+        "tokens_seen": 24985600,
+        "budget_requested_tokens": 25000000,
+        "final_validation_loss": 2.3677787542297977,
+        "final_validation_perplexity": 10.673657117326163,
+        "final_test_loss": 2.370620978769483,
+        "best_validation_loss": 2.3677787542297977,
+        "wall_time_seconds": 438.6864747,
+        "train_time_seconds": 266.69552819999996,
+        "eval_time_seconds": 166.30520880000006,
+        "tokens_per_sec_overall": 56955.48221908069,
+        "peak_vram_mb": 4457.37841796875,
+        "probe": {
+          "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+          "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+          "probe_seed": 9001,
+          "probe_blocks_per_bucket": 128
+        },
+        "git": {
+          "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+          "dirty": false
+        },
+        "exposure": {
+          "total_block_draws": 48800,
+          "unique_blocks_sampled": 47679,
+          "never_seen_fraction": 0.953878522301866,
+          "repeat_rate": 0.022971311475409838,
+          "exposure_entropy_nats": 10.763483517027677,
+          "max_over_mean_exposure": 84.73524590163935,
+          "l1_bucket_distribution_error": 0.018524590163934415,
+          "draws_per_bucket": {
+            "bucket_00": 4661,
+            "bucket_01": 4931,
+            "bucket_02": 4813,
+            "bucket_03": 4935,
+            "bucket_04": 5099,
+            "bucket_05": 4771,
+            "bucket_06": 4823,
+            "bucket_07": 4883,
+            "bucket_08": 4980,
+            "bucket_09": 4904
+          },
+          "actual_bucket_distribution": {
+            "bucket_00": 0.09551229508196721,
+            "bucket_01": 0.10104508196721311,
+            "bucket_02": 0.09862704918032787,
+            "bucket_03": 0.10112704918032787,
+            "bucket_04": 0.10448770491803279,
+            "bucket_05": 0.09776639344262295,
+            "bucket_06": 0.09883196721311475,
+            "bucket_07": 0.10006147540983606,
+            "bucket_08": 0.10204918032786885,
+            "bucket_09": 0.10049180327868852
+          },
+          "intended_bucket_distribution": {
+            "bucket_00": 0.1,
+            "bucket_01": 0.1,
+            "bucket_02": 0.1,
+            "bucket_03": 0.1,
+            "bucket_04": 0.1,
+            "bucket_05": 0.1,
+            "bucket_06": 0.1,
+            "bucket_07": 0.1,
+            "bucket_08": 0.1,
+            "bucket_09": 0.1
+          }
+        }
+      }
+    },
+    {
+      "run_name": "main_B_seed303_25M",
+      "arm": "B",
+      "seed": 303,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_b_easy_to_hard.yaml",
+      "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_B_seed303_25M",
+      "status": "completed_validated",
+      "process": {
+        "returncode": 0,
+        "stdout_tail": " 02:13:40,546 INFO step 1270/1525 tokens=20807680 loss=2.5113 lr=4.95e-05 gnorm=1.44 tok/s=111491\n2026-12-27 02:13:42,027 INFO step 1280/1525 tokens=20971520 loss=2.5561 lr=4.80e-05 gnorm=1.49 tok/s=111525\n2026-12-27 02:13:43,941 INFO eval step=1282 tokens=21004288 val_loss=2.3982 val_ppl=11.00 (1.6s)\n2026-12-27 02:13:47,860 INFO eval step=1282 tokens=21004288 probe_losses={'bucket_00': 1.9748, 'bucket_01': 2.1083, 'bucket_02': 2.2023, 'bucket_03': 2.2738, 'bucket_04': 2.3355, 'bucket_05': 2.3972, 'bucket_06': 2.4851, 'bucket_07': 2.5684, 'bucket_08': 2.6888, 'bucket_09': 2.9546}\n2026-12-27 02:13:49,068 INFO step 1290/1525 tokens=21135360 loss=2.4938 lr=4.66e-05 gnorm=1.36 tok/s=111809\n2026-12-27 02:13:50,549 INFO step 1300/1525 tokens=21299200 loss=2.5265 lr=4.53e-05 gnorm=1.47 tok/s=111560\n2026-12-27 02:13:52,031 INFO step 1310/1525 tokens=21463040 loss=2.5023 lr=4.40e-05 gnorm=1.70 tok/s=111422\n2026-12-27 02:13:53,511 INFO step 1320/1525 tokens=21626880 loss=2.5210 lr=4.27e-05 gnorm=1.40 tok/s=111635\n2026-12-27 02:13:54,993 INFO step 1330/1525 tokens=21790720 loss=2.5082 lr=4.15e-05 gnorm=1.33 tok/s=111478\n2026-12-27 02:13:56,676 INFO step 1340/1525 tokens=21954560 loss=2.5543 lr=4.04e-05 gnorm=1.33 tok/s=111515\n2026-12-27 02:13:59,013 INFO eval step=1343 tokens=22003712 val_loss=2.3828 val_ppl=10.84 (1.6s)\n2026-12-27 02:14:02,084 INFO eval step=1343 tokens=22003712 probe_losses={'bucket_00': 1.9591, 'bucket_01': 2.0921, 'bucket_02': 2.1871, 'bucket_03': 2.2582, 'bucket_04': 2.3202, 'bucket_05': 2.3792, 'bucket_06': 2.4695, 'bucket_07': 2.5533, 'bucket_08': 2.6729, 'bucket_09': 2.9401}\n2026-12-27 02:14:03,147 INFO step 1350/1525 tokens=22118400 loss=2.5363 lr=3.93e-05 gnorm=1.46 tok/s=94158\n2026-12-27 02:14:04,635 INFO step 1360/1525 tokens=22282240 loss=2.5144 lr=3.83e-05 gnorm=1.45 tok/s=111076\n2026-12-27 02:14:06,115 INFO step 1370/1525 tokens=22446080 loss=2.4922 lr=3.73e-05 gnorm=1.45 tok/s=111604\n2026-12-27 02:14:08,068 INFO step 1380/1525 tokens=22609920 loss=2.5032 lr=3.64e-05 gnorm=1.36 tok/s=111539\n2026-12-27 02:14:09,549 INFO step 1390/1525 tokens=22773760 loss=2.5218 lr=3.56e-05 gnorm=1.53 tok/s=111581\n2026-12-27 02:14:11,033 INFO step 1400/1525 tokens=22937600 loss=2.5047 lr=3.48e-05 gnorm=1.39 tok/s=111369\n2026-12-27 02:14:13,246 INFO eval step=1404 tokens=23003136 val_loss=2.3709 val_ppl=10.71 (1.6s)\n2026-12-27 02:14:17,058 INFO eval step=1404 tokens=23003136 probe_losses={'bucket_00': 1.9472, 'bucket_01': 2.0797, 'bucket_02': 2.1758, 'bucket_03': 2.2455, 'bucket_04': 2.3091, 'bucket_05': 2.3669, 'bucket_06': 2.4573, 'bucket_07': 2.5408, 'bucket_08': 2.6605, 'bucket_09': 2.9249}\n2026-12-27 02:14:17,972 INFO step 1410/1525 tokens=23101440 loss=2.5040 lr=3.41e-05 gnorm=1.39 tok/s=111598\n2026-12-27 02:14:19,454 INFO step 1420/1525 tokens=23265280 loss=2.5155 lr=3.34e-05 gnorm=1.41 tok/s=111489\n2026-12-27 02:14:20,930 INFO step 1430/1525 tokens=23429120 loss=2.4882 lr=3.28e-05 gnorm=1.38 tok/s=111933\n2026-12-27 02:14:22,412 INFO step 1440/1525 tokens=23592960 loss=2.5285 lr=3.22e-05 gnorm=1.44 tok/s=111474\n2026-12-27 02:14:23,892 INFO step 1450/1525 tokens=23756800 loss=2.5168 lr=3.18e-05 gnorm=1.36 tok/s=111579\n2026-12-27 02:14:25,374 INFO step 1460/1525 tokens=23920640 loss=2.4913 lr=3.13e-05 gnorm=1.50 tok/s=111504\n2026-12-27 02:14:27,735 INFO eval step=1465 tokens=24002560 val_loss=2.3616 val_ppl=10.61 (1.6s)\n2026-12-27 02:14:31,664 INFO eval step=1465 tokens=24002560 probe_losses={'bucket_00': 1.9411, 'bucket_01': 2.0714, 'bucket_02': 2.1674, 'bucket_03': 2.2355, 'bucket_04': 2.3006, 'bucket_05': 2.3577, 'bucket_06': 2.4475, 'bucket_07': 2.5297, 'bucket_08': 2.6492, 'bucket_09': 2.9147}\n2026-12-27 02:14:32,432 INFO step 1470/1525 tokens=24084480 loss=2.4915 lr=3.10e-05 gnorm=1.44 tok/s=111526\n2026-12-27 02:14:33,917 INFO step 1480/1525 tokens=24248320 loss=2.4917 lr=3.06e-05 gnorm=1.41 tok/s=111332\n2026-12-27 02:14:35,407 INFO step 1490/1525 tokens=24412160 loss=2.5253 lr=3.04e-05 gnorm=1.64 tok/s=110858\n2026-12-27 02:14:36,891 INFO step 1500/1525 tokens=24576000 loss=2.5017 lr=3.02e-05 gnorm=1.41 tok/s=111316\n2026-12-27 02:14:38,371 INFO step 1510/1525 tokens=24739840 loss=2.5141 lr=3.01e-05 gnorm=1.41 tok/s=111664\n2026-12-27 02:14:39,856 INFO step 1520/1525 tokens=24903680 loss=2.5183 lr=3.00e-05 gnorm=1.40 tok/s=111243\n2026-12-27 02:14:40,600 INFO step 1525/1525 tokens=24985600 loss=2.5394 lr=3.00e-05 gnorm=1.40 tok/s=111298\n2026-12-27 02:14:57,296 INFO eval step=1525 tokens=24985600 val_loss=2.3537 val_ppl=10.52 (16.7s)\n2026-12-27 02:15:13,864 INFO eval step=1525 tokens=24985600 test_loss=2.3562\n2026-12-27 02:15:17,797 INFO eval step=1525 tokens=24985600 probe_losses={'bucket_00': 1.9348, 'bucket_01': 2.0644, 'bucket_02': 2.1586, 'bucket_03': 2.2284, 'bucket_04': 2.2935, 'bucket_05': 2.3512, 'bucket_06': 2.4389, 'bucket_07': 2.5206, 'bucket_08': 2.6415, 'bucket_09': 2.9055}\n2026-12-27 02:15:17,823 INFO training done: step=1525 tokens=24985600 wall=416.6s train=251.0s eval=165.7s overall_tok/s=59969\n2026-12-27 02:15:22,010 INFO checkpoint saved: final.pt (131.5 MB)\n2026-12-27 02:15:23,594 INFO summary -> C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_B_seed303_25M\\summary.json\n{\n  \"status\": \"completed_validated\",\n  \"run_dir\": \"C:\\\\Users\\\\THE HM\\\\Desktop\\\\research\\\\curriculum-lm-lab\\\\results\\\\main_B_seed303_25M\",\n  \"run_name\": \"main_B_seed303_25M\",\n  \"arm\": \"B\",\n  \"seed\": 303,\n  \"sampler_type\": \"easy_to_hard\",\n  \"step\": 1525,\n  \"tokens_seen\": 24985600,\n  \"final_validation_loss\": 2.3537165545495897,\n  \"final_test_loss\": 2.356235781050006,\n  \"wall_time_seconds\": 420.8334581,\n  \"tokens_per_sec_overall\": 59371.70447873818,\n  \"peak_vram_mb\": 4457.37841796875,\n  \"exposure\": {\n    \"unique_blocks_sampled\": 47620,\n    \"never_seen_fraction\": 0.9539355949582595,\n    \"repeat_rate\": 0.02418032786885246,\n    \"exposure_entropy_nats\": 10.761717926811974,\n    \"max_over_mean_exposure\": 63.551434426229505,\n    \"l1_bucket_distribution_error\": 0.017764756571034268\n  }\n}\n",
+        "stderr_tail": "",
+        "elapsed_s": 435.33716279999953
+      },
+      "validation": {
+        "valid": true,
+        "run_name": "main_B_seed303_25M",
+        "arm": "B",
+        "seed": 303,
+        "sampler_type": "easy_to_hard",
+        "step": 1525,
+        "tokens_seen": 24985600,
+        "budget_requested_tokens": 25000000,
+        "final_validation_loss": 2.3537165545495897,
+        "final_validation_perplexity": 10.52461242381284,
+        "final_test_loss": 2.356235781050006,
+        "best_validation_loss": 2.3537165545495897,
+        "wall_time_seconds": 420.8334581,
+        "train_time_seconds": 250.9602784,
+        "eval_time_seconds": 165.6841498,
+        "tokens_per_sec_overall": 59371.70447873818,
+        "peak_vram_mb": 4457.37841796875,
+        "probe": {
+          "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+          "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+          "probe_seed": 9001,
+          "probe_blocks_per_bucket": 128
+        },
+        "git": {
+          "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+          "dirty": false
+        },
+        "exposure": {
+          "total_block_draws": 48800,
+          "unique_blocks_sampled": 47620,
+          "never_seen_fraction": 0.9539355949582595,
+          "repeat_rate": 0.02418032786885246,
+          "exposure_entropy_nats": 10.761717926811974,
+          "max_over_mean_exposure": 63.551434426229505,
+          "l1_bucket_distribution_error": 0.017764756571034268,
+          "draws_per_bucket": {
+            "bucket_00": 5980,
+            "bucket_01": 5309,
+            "bucket_02": 4560,
+            "bucket_03": 4330,
+            "bucket_04": 4235,
+            "bucket_05": 3978,
+            "bucket_06": 4164,
+            "bucket_07": 4665,
+            "bucket_08": 5385,
+            "bucket_09": 6194
+          },
+          "actual_bucket_distribution": {
+            "bucket_00": 0.12254098360655738,
+            "bucket_01": 0.10879098360655738,
+            "bucket_02": 0.09344262295081968,
+            "bucket_03": 0.08872950819672132,
+            "bucket_04": 0.0867827868852459,
+            "bucket_05": 0.08151639344262294,
+            "bucket_06": 0.08532786885245902,
+            "bucket_07": 0.09559426229508197,
+            "bucket_08": 0.1103483606557377,
+            "bucket_09": 0.1269262295081967
+          },
+          "intended_bucket_distribution": {
+            "bucket_00": 0.12692615537673513,
+            "bucket_01": 0.10840660456672861,
+            "bucket_02": 0.09526253312852831,
+            "bucket_03": 0.08684217556168347,
+            "bucket_04": 0.08272799772623333,
+            "bucket_05": 0.08271599288130856,
+            "bucket_06": 0.08680556575140418,
+            "bucket_07": 0.09519950300888734,
+            "bucket_08": 0.10831402870907436,
+            "bucket_09": 0.12679944328941675
+          }
+        }
+      }
+    },
+    {
+      "run_name": "main_C_seed303_25M",
+      "arm": "C",
+      "seed": 303,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_c_hard_to_easy.yaml",
+      "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_C_seed303_25M",
+      "status": "completed_validated",
+      "process": {
+        "returncode": 0,
+        "stdout_tail": "2-27 02:21:12,760 INFO step 1270/1525 tokens=20807680 loss=2.3433 lr=4.95e-05 gnorm=1.47 tok/s=112075\n2026-12-27 02:21:14,235 INFO step 1280/1525 tokens=20971520 loss=2.3193 lr=4.80e-05 gnorm=1.35 tok/s=111928\n2026-12-27 02:21:16,142 INFO eval step=1282 tokens=21004288 val_loss=2.4166 val_ppl=11.21 (1.6s)\n2026-12-27 02:21:20,062 INFO eval step=1282 tokens=21004288 probe_losses={'bucket_00': 1.9777, 'bucket_01': 2.1176, 'bucket_02': 2.2182, 'bucket_03': 2.2914, 'bucket_04': 2.355, 'bucket_05': 2.4179, 'bucket_06': 2.5058, 'bucket_07': 2.5918, 'bucket_08': 2.7103, 'bucket_09': 2.9803}\n2026-12-27 02:21:21,265 INFO step 1290/1525 tokens=21135360 loss=2.3092 lr=4.66e-05 gnorm=1.38 tok/s=112208\n2026-12-27 02:21:22,742 INFO step 1300/1525 tokens=21299200 loss=2.2870 lr=4.53e-05 gnorm=1.37 tok/s=111889\n2026-12-27 02:21:24,220 INFO step 1310/1525 tokens=21463040 loss=2.2814 lr=4.40e-05 gnorm=1.26 tok/s=111722\n2026-12-27 02:21:25,699 INFO step 1320/1525 tokens=21626880 loss=2.3274 lr=4.27e-05 gnorm=1.31 tok/s=111726\n2026-12-27 02:21:27,178 INFO step 1330/1525 tokens=21790720 loss=2.2914 lr=4.15e-05 gnorm=1.38 tok/s=111752\n2026-12-27 02:21:28,655 INFO step 1340/1525 tokens=21954560 loss=2.2893 lr=4.04e-05 gnorm=1.36 tok/s=111897\n2026-12-27 02:21:30,713 INFO eval step=1343 tokens=22003712 val_loss=2.4050 val_ppl=11.08 (1.6s)\n2026-12-27 02:21:34,653 INFO eval step=1343 tokens=22003712 probe_losses={'bucket_00': 1.9646, 'bucket_01': 2.103, 'bucket_02': 2.2051, 'bucket_03': 2.2793, 'bucket_04': 2.3415, 'bucket_05': 2.4033, 'bucket_06': 2.4932, 'bucket_07': 2.581, 'bucket_08': 2.7014, 'bucket_09': 2.9721}\n2026-12-27 02:21:35,714 INFO step 1350/1525 tokens=22118400 loss=2.2915 lr=3.93e-05 gnorm=1.43 tok/s=111802\n2026-12-27 02:21:37,192 INFO step 1360/1525 tokens=22282240 loss=2.2835 lr=3.83e-05 gnorm=1.41 tok/s=111795\n2026-12-27 02:21:38,670 INFO step 1370/1525 tokens=22446080 loss=2.2710 lr=3.73e-05 gnorm=1.39 tok/s=111750\n2026-12-27 02:21:40,148 INFO step 1380/1525 tokens=22609920 loss=2.2602 lr=3.64e-05 gnorm=1.38 tok/s=111752\n2026-12-27 02:21:41,626 INFO step 1390/1525 tokens=22773760 loss=2.2663 lr=3.56e-05 gnorm=1.35 tok/s=111784\n2026-12-27 02:21:43,103 INFO step 1400/1525 tokens=22937600 loss=2.2466 lr=3.48e-05 gnorm=1.33 tok/s=111807\n2026-12-27 02:21:45,311 INFO eval step=1404 tokens=23003136 val_loss=2.3926 val_ppl=10.94 (1.6s)\n2026-12-27 02:21:49,233 INFO eval step=1404 tokens=23003136 probe_losses={'bucket_00': 1.954, 'bucket_01': 2.0912, 'bucket_02': 2.1934, 'bucket_03': 2.2677, 'bucket_04': 2.3293, 'bucket_05': 2.3926, 'bucket_06': 2.4808, 'bucket_07': 2.5701, 'bucket_08': 2.6894, 'bucket_09': 2.9623}\n2026-12-27 02:21:50,149 INFO step 1410/1525 tokens=23101440 loss=2.2587 lr=3.41e-05 gnorm=1.37 tok/s=111531\n2026-12-27 02:21:51,627 INFO step 1420/1525 tokens=23265280 loss=2.2618 lr=3.34e-05 gnorm=1.35 tok/s=111785\n2026-12-27 02:21:53,514 INFO step 1430/1525 tokens=23429120 loss=2.2359 lr=3.28e-05 gnorm=1.38 tok/s=87394\n2026-12-27 02:21:54,995 INFO step 1440/1525 tokens=23592960 loss=2.2654 lr=3.22e-05 gnorm=1.47 tok/s=111536\n2026-12-27 02:21:56,474 INFO step 1450/1525 tokens=23756800 loss=2.2384 lr=3.18e-05 gnorm=1.40 tok/s=111752\n2026-12-27 02:21:57,953 INFO step 1460/1525 tokens=23920640 loss=2.2255 lr=3.13e-05 gnorm=1.45 tok/s=111675\n2026-12-27 02:22:00,309 INFO eval step=1465 tokens=24002560 val_loss=2.3829 val_ppl=10.84 (1.6s)\n2026-12-27 02:22:04,183 INFO eval step=1465 tokens=24002560 probe_losses={'bucket_00': 1.9421, 'bucket_01': 2.0826, 'bucket_02': 2.184, 'bucket_03': 2.2561, 'bucket_04': 2.3204, 'bucket_05': 2.3841, 'bucket_06': 2.4728, 'bucket_07': 2.5603, 'bucket_08': 2.6806, 'bucket_09': 2.9543}\n2026-12-27 02:22:04,953 INFO step 1470/1525 tokens=24084480 loss=2.2092 lr=3.10e-05 gnorm=1.43 tok/s=111509\n2026-12-27 02:22:06,437 INFO step 1480/1525 tokens=24248320 loss=2.2376 lr=3.06e-05 gnorm=1.41 tok/s=111374\n2026-12-27 02:22:07,918 INFO step 1490/1525 tokens=24412160 loss=2.2216 lr=3.04e-05 gnorm=1.60 tok/s=111543\n2026-12-27 02:22:09,398 INFO step 1500/1525 tokens=24576000 loss=2.2294 lr=3.02e-05 gnorm=1.49 tok/s=111731\n2026-12-27 02:22:10,879 INFO step 1510/1525 tokens=24739840 loss=2.2464 lr=3.01e-05 gnorm=1.52 tok/s=111623\n2026-12-27 02:22:12,359 INFO step 1520/1525 tokens=24903680 loss=2.2241 lr=3.00e-05 gnorm=1.36 tok/s=111566\n2026-12-27 02:22:13,102 INFO step 1525/1525 tokens=24985600 loss=2.1994 lr=3.00e-05 gnorm=1.43 tok/s=111405\n2026-12-27 02:22:29,788 INFO eval step=1525 tokens=24985600 val_loss=2.3759 val_ppl=10.76 (16.7s)\n2026-12-27 02:22:46,380 INFO eval step=1525 tokens=24985600 test_loss=2.3789\n2026-12-27 02:22:50,393 INFO eval step=1525 tokens=24985600 probe_losses={'bucket_00': 1.9331, 'bucket_01': 2.0732, 'bucket_02': 2.1765, 'bucket_03': 2.249, 'bucket_04': 2.3131, 'bucket_05': 2.3768, 'bucket_06': 2.4658, 'bucket_07': 2.5533, 'bucket_08': 2.6745, 'bucket_09': 2.9493}\n2026-12-27 02:22:50,420 INFO training done: step=1525 tokens=24985600 wall=431.2s train=263.5s eval=167.7s overall_tok/s=57941\n2026-12-27 02:22:54,549 INFO checkpoint saved: final.pt (131.5 MB)\n2026-12-27 02:22:54,988 INFO summary -> C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_C_seed303_25M\\summary.json\n{\n  \"status\": \"completed_validated\",\n  \"run_dir\": \"C:\\\\Users\\\\THE HM\\\\Desktop\\\\research\\\\curriculum-lm-lab\\\\results\\\\main_C_seed303_25M\",\n  \"run_name\": \"main_C_seed303_25M\",\n  \"arm\": \"C\",\n  \"seed\": 303,\n  \"sampler_type\": \"hard_to_easy\",\n  \"step\": 1525,\n  \"tokens_seen\": 24985600,\n  \"final_validation_loss\": 2.3758896720931033,\n  \"final_test_loss\": 2.3789054671805743,\n  \"wall_time_seconds\": 435.3566429,\n  \"tokens_per_sec_overall\": 57391.107072287086,\n  \"peak_vram_mb\": 4457.37841796875,\n  \"exposure\": {\n    \"unique_blocks_sampled\": 47662,\n    \"never_seen_fraction\": 0.9538949669655726,\n    \"repeat_rate\": 0.02331967213114754,\n    \"exposure_entropy_nats\": 10.762986105094214,\n    \"max_over_mean_exposure\": 63.551434426229505,\n    \"l1_bucket_distribution_error\": 0.016171026057687707\n  }\n}\n",
+        "stderr_tail": "",
+        "elapsed_s": 449.5420565000004
+      },
+      "validation": {
+        "valid": true,
+        "run_name": "main_C_seed303_25M",
+        "arm": "C",
+        "seed": 303,
+        "sampler_type": "hard_to_easy",
+        "step": 1525,
+        "tokens_seen": 24985600,
+        "budget_requested_tokens": 25000000,
+        "final_validation_loss": 2.3758896720931033,
+        "final_validation_perplexity": 10.760582318544472,
+        "final_test_loss": 2.3789054671805743,
+        "best_validation_loss": 2.3758896720931033,
+        "wall_time_seconds": 435.3566429,
+        "train_time_seconds": 263.49662279999995,
+        "eval_time_seconds": 167.72992830000004,
+        "tokens_per_sec_overall": 57391.107072287086,
+        "peak_vram_mb": 4457.37841796875,
+        "probe": {
+          "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+          "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+          "probe_seed": 9001,
+          "probe_blocks_per_bucket": 128
+        },
+        "git": {
+          "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+          "dirty": false
+        },
+        "exposure": {
+          "total_block_draws": 48800,
+          "unique_blocks_sampled": 47662,
+          "never_seen_fraction": 0.9538949669655726,
+          "repeat_rate": 0.02331967213114754,
+          "exposure_entropy_nats": 10.762986105094214,
+          "max_over_mean_exposure": 63.551434426229505,
+          "l1_bucket_distribution_error": 0.016171026057687707,
+          "draws_per_bucket": {
+            "bucket_00": 5983,
+            "bucket_01": 5314,
+            "bucket_02": 4595,
+            "bucket_03": 4267,
+            "bucket_04": 4242,
+            "bucket_05": 3946,
+            "bucket_06": 4190,
+            "bucket_07": 4671,
+            "bucket_08": 5333,
+            "bucket_09": 6259
+          },
+          "actual_bucket_distribution": {
+            "bucket_00": 0.12260245901639344,
+            "bucket_01": 0.10889344262295082,
+            "bucket_02": 0.09415983606557377,
+            "bucket_03": 0.08743852459016394,
+            "bucket_04": 0.08692622950819671,
+            "bucket_05": 0.08086065573770491,
+            "bucket_06": 0.08586065573770492,
+            "bucket_07": 0.0957172131147541,
+            "bucket_08": 0.1092827868852459,
+            "bucket_09": 0.12825819672131147
+          },
+          "intended_bucket_distribution": {
+            "bucket_00": 0.12679944328941675,
+            "bucket_01": 0.10831402870907436,
+            "bucket_02": 0.09519950300888735,
+            "bucket_03": 0.08680556575140416,
+            "bucket_04": 0.08271599288130856,
+            "bucket_05": 0.08272799772623335,
+            "bucket_06": 0.08684217556168347,
+            "bucket_07": 0.09526253312852831,
+            "bucket_08": 0.10840660456672861,
+            "bucket_09": 0.12692615537673513
+          }
+        }
+      }
+    },
+    {
+      "run_name": "main_D_seed303_25M",
+      "arm": "D",
+      "seed": 303,
+      "config_path": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\configs\\arm_d_adaptive.yaml",
+      "run_dir": "C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_D_seed303_25M",
+      "status": "completed_validated",
+      "process": {
+        "returncode": 0,
+        "stdout_tail": "026-12-27 02:28:37,466 INFO step 1270/1525 tokens=20807680 loss=2.4157 lr=4.95e-05 gnorm=1.56 tok/s=112113\n2026-12-27 02:28:40,062 INFO step 1280/1525 tokens=20971520 loss=2.4589 lr=4.80e-05 gnorm=1.41 tok/s=112119\n2026-12-27 02:28:41,970 INFO eval step=1282 tokens=21004288 val_loss=2.4112 val_ppl=11.15 (1.6s)\n2026-12-27 02:28:45,894 INFO eval step=1282 tokens=21004288 probe_losses={'bucket_00': 1.9832, 'bucket_01': 2.1161, 'bucket_02': 2.2142, 'bucket_03': 2.2862, 'bucket_04': 2.3505, 'bucket_05': 2.4099, 'bucket_06': 2.4982, 'bucket_07': 2.5828, 'bucket_08': 2.7064, 'bucket_09': 2.9762}\n2026-12-27 02:28:47,101 INFO step 1290/1525 tokens=21135360 loss=2.4000 lr=4.66e-05 gnorm=1.46 tok/s=111943\n2026-12-27 02:28:48,575 INFO step 1300/1525 tokens=21299200 loss=2.4248 lr=4.53e-05 gnorm=1.43 tok/s=112098\n2026-12-27 02:28:50,062 INFO step 1310/1525 tokens=21463040 loss=2.4146 lr=4.40e-05 gnorm=1.47 tok/s=111153\n2026-12-27 02:28:51,541 INFO step 1320/1525 tokens=21626880 loss=2.4097 lr=4.27e-05 gnorm=1.31 tok/s=111685\n2026-12-27 02:28:53,020 INFO step 1330/1525 tokens=21790720 loss=2.4272 lr=4.15e-05 gnorm=1.44 tok/s=111711\n2026-12-27 02:28:54,497 INFO step 1340/1525 tokens=21954560 loss=2.4304 lr=4.04e-05 gnorm=1.43 tok/s=111901\n2026-12-27 02:28:56,554 INFO eval step=1343 tokens=22003712 val_loss=2.3969 val_ppl=10.99 (1.6s)\n2026-12-27 02:29:00,460 INFO eval step=1343 tokens=22003712 probe_losses={'bucket_00': 1.9683, 'bucket_01': 2.1016, 'bucket_02': 2.199, 'bucket_03': 2.2715, 'bucket_04': 2.3356, 'bucket_05': 2.3968, 'bucket_06': 2.4864, 'bucket_07': 2.5686, 'bucket_08': 2.691, 'bucket_09': 2.961}\n2026-12-27 02:29:01,519 INFO step 1350/1525 tokens=22118400 loss=2.4174 lr=3.93e-05 gnorm=1.33 tok/s=111905\n2026-12-27 02:29:02,998 INFO step 1360/1525 tokens=22282240 loss=2.4022 lr=3.83e-05 gnorm=1.34 tok/s=111699\n2026-12-27 02:29:04,477 INFO step 1370/1525 tokens=22446080 loss=2.3999 lr=3.73e-05 gnorm=1.35 tok/s=111750\n2026-12-27 02:29:05,957 INFO step 1380/1525 tokens=22609920 loss=2.3964 lr=3.64e-05 gnorm=1.38 tok/s=111623\n2026-12-27 02:29:07,436 INFO step 1390/1525 tokens=22773760 loss=2.3922 lr=3.56e-05 gnorm=1.43 tok/s=111732\n2026-12-27 02:29:08,918 INFO step 1400/1525 tokens=22937600 loss=2.3866 lr=3.48e-05 gnorm=1.38 tok/s=111557\n2026-12-27 02:29:11,125 INFO eval step=1404 tokens=23003136 val_loss=2.3864 val_ppl=10.87 (1.6s)\n2026-12-27 02:29:14,990 INFO eval step=1404 tokens=23003136 probe_losses={'bucket_00': 1.9583, 'bucket_01': 2.0914, 'bucket_02': 2.1892, 'bucket_03': 2.262, 'bucket_04': 2.3247, 'bucket_05': 2.3857, 'bucket_06': 2.474, 'bucket_07': 2.5563, 'bucket_08': 2.6818, 'bucket_09': 2.9518}\n2026-12-27 02:29:15,904 INFO step 1410/1525 tokens=23101440 loss=2.3705 lr=3.41e-05 gnorm=1.42 tok/s=111823\n2026-12-27 02:29:17,384 INFO step 1420/1525 tokens=23265280 loss=2.3849 lr=3.34e-05 gnorm=1.48 tok/s=111643\n2026-12-27 02:29:18,866 INFO step 1430/1525 tokens=23429120 loss=2.3589 lr=3.28e-05 gnorm=1.42 tok/s=111508\n2026-12-27 02:29:20,354 INFO step 1440/1525 tokens=23592960 loss=2.4021 lr=3.22e-05 gnorm=1.38 tok/s=111107\n2026-12-27 02:29:21,834 INFO step 1450/1525 tokens=23756800 loss=2.3768 lr=3.18e-05 gnorm=1.41 tok/s=111623\n2026-12-27 02:29:23,313 INFO step 1460/1525 tokens=23920640 loss=2.3493 lr=3.13e-05 gnorm=1.35 tok/s=111675\n2026-12-27 02:29:25,673 INFO eval step=1465 tokens=24002560 val_loss=2.3771 val_ppl=10.77 (1.6s)\n2026-12-27 02:29:29,410 INFO eval step=1465 tokens=24002560 probe_losses={'bucket_00': 1.9472, 'bucket_01': 2.0815, 'bucket_02': 2.1796, 'bucket_03': 2.2489, 'bucket_04': 2.3153, 'bucket_05': 2.375, 'bucket_06': 2.4628, 'bucket_07': 2.5476, 'bucket_08': 2.6722, 'bucket_09': 2.9426}\n2026-12-27 02:29:30,176 INFO step 1470/1525 tokens=24084480 loss=2.3411 lr=3.10e-05 gnorm=1.43 tok/s=111898\n2026-12-27 02:29:31,656 INFO step 1480/1525 tokens=24248320 loss=2.3700 lr=3.06e-05 gnorm=1.44 tok/s=111672\n2026-12-27 02:29:33,133 INFO step 1490/1525 tokens=24412160 loss=2.3589 lr=3.04e-05 gnorm=1.39 tok/s=111795\n2026-12-27 02:29:34,613 INFO step 1500/1525 tokens=24576000 loss=2.3810 lr=3.02e-05 gnorm=1.45 tok/s=111633\n2026-12-27 02:29:36,094 INFO step 1510/1525 tokens=24739840 loss=2.3694 lr=3.01e-05 gnorm=1.42 tok/s=111563\n2026-12-27 02:29:37,573 INFO step 1520/1525 tokens=24903680 loss=2.3660 lr=3.00e-05 gnorm=1.34 tok/s=111681\n2026-12-27 02:29:38,315 INFO step 1525/1525 tokens=24985600 loss=2.3771 lr=3.00e-05 gnorm=1.41 tok/s=111545\n2026-12-27 02:29:54,993 INFO eval step=1525 tokens=24985600 val_loss=2.3664 val_ppl=10.66 (16.7s)\n2026-12-27 02:30:11,561 INFO eval step=1525 tokens=24985600 test_loss=2.3691\n2026-12-27 02:30:15,126 INFO eval step=1525 tokens=24985600 probe_losses={'bucket_00': 1.9376, 'bucket_01': 2.0706, 'bucket_02': 2.1691, 'bucket_03': 2.2396, 'bucket_04': 2.3035, 'bucket_05': 2.3645, 'bucket_06': 2.4535, 'bucket_07': 2.5369, 'bucket_08': 2.6625, 'bucket_09': 2.9335}\n2026-12-27 02:30:15,152 INFO training done: step=1525 tokens=24985600 wall=425.1s train=256.4s eval=168.8s overall_tok/s=58769\n2026-12-27 02:30:18,203 INFO checkpoint saved: final.pt (131.5 MB)\n2026-12-27 02:30:18,652 INFO summary -> C:\\Users\\THE HM\\Desktop\\research\\curriculum-lm-lab\\results\\main_D_seed303_25M\\summary.json\n{\n  \"status\": \"completed_validated\",\n  \"run_dir\": \"C:\\\\Users\\\\THE HM\\\\Desktop\\\\research\\\\curriculum-lm-lab\\\\results\\\\main_D_seed303_25M\",\n  \"run_name\": \"main_D_seed303_25M\",\n  \"arm\": \"D\",\n  \"seed\": 303,\n  \"sampler_type\": \"adaptive\",\n  \"step\": 1525,\n  \"tokens_seen\": 24985600,\n  \"final_validation_loss\": 2.3663642942555407,\n  \"final_test_loss\": 2.369092151546815,\n  \"wall_time_seconds\": 428.1987329,\n  \"tokens_per_sec_overall\": 58350.47555456587,\n  \"peak_vram_mb\": 4457.37841796875,\n  \"exposure\": {\n    \"unique_blocks_sampled\": 47685,\n    \"never_seen_fraction\": 0.9538727183029108,\n    \"repeat_rate\": 0.022848360655737705,\n    \"exposure_entropy_nats\": 10.763650203832935,\n    \"max_over_mean_exposure\": 63.551434426229505,\n    \"l1_bucket_distribution_error\": 0.01845519782460653\n  }\n}\n",
+        "stderr_tail": "",
+        "elapsed_s": 441.8415673999998
+      },
+      "validation": {
+        "valid": true,
+        "run_name": "main_D_seed303_25M",
+        "arm": "D",
+        "seed": 303,
+        "sampler_type": "adaptive",
+        "step": 1525,
+        "tokens_seen": 24985600,
+        "budget_requested_tokens": 25000000,
+        "final_validation_loss": 2.3663642942555407,
+        "final_validation_perplexity": 10.65857032889929,
+        "final_test_loss": 2.369092151546815,
+        "best_validation_loss": 2.3663642942555407,
+        "wall_time_seconds": 428.1987329,
+        "train_time_seconds": 256.39081169999986,
+        "eval_time_seconds": 168.75520100000014,
+        "tokens_per_sec_overall": 58350.47555456587,
+        "peak_vram_mb": 4457.37841796875,
+        "probe": {
+          "candidate_buckets_sha1": "6a427de930b47f581a26f9e87ae4dc1578ce1625",
+          "probe_sets_sha1": "efcbc310b85b8be9ae4f6e8aab548443539c2a8b",
+          "probe_seed": 9001,
+          "probe_blocks_per_bucket": 128
+        },
+        "git": {
+          "commit": "5ce272bb10e9ac5c774f9daf71c0ce3308cf8cfe",
+          "dirty": false
+        },
+        "exposure": {
+          "total_block_draws": 48800,
+          "unique_blocks_sampled": 47685,
+          "never_seen_fraction": 0.9538727183029108,
+          "repeat_rate": 0.022848360655737705,
+          "exposure_entropy_nats": 10.763650203832935,
+          "max_over_mean_exposure": 63.551434426229505,
+          "l1_bucket_distribution_error": 0.01845519782460653,
+          "draws_per_bucket": {
+            "bucket_00": 4652,
+            "bucket_01": 4960,
+            "bucket_02": 4816,
+            "bucket_03": 4945,
+            "bucket_04": 5102,
+            "bucket_05": 4813,
+            "bucket_06": 4839,
+            "bucket_07": 4909,
+            "bucket_08": 4913,
+            "bucket_09": 4851
+          },
+          "actual_bucket_distribution": {
+            "bucket_00": 0.09532786885245902,
+            "bucket_01": 0.10163934426229508,
+            "bucket_02": 0.09868852459016393,
+            "bucket_03": 0.10133196721311476,
+            "bucket_04": 0.10454918032786885,
+            "bucket_05": 0.09862704918032787,
+            "bucket_06": 0.09915983606557377,
+            "bucket_07": 0.10059426229508196,
+            "bucket_08": 0.10067622950819673,
+            "bucket_09": 0.09940573770491803
+          },
+          "intended_bucket_distribution": {
+            "bucket_00": 0.09962646185450358,
+            "bucket_01": 0.10061189688976406,
+            "bucket_02": 0.10011406625523352,
+            "bucket_03": 0.10057905566305066,
+            "bucket_04": 0.09996156271730616,
+            "bucket_05": 0.10081897281451352,
+            "bucket_06": 0.10047137667657718,
+            "bucket_07": 0.10028480763974186,
+            "bucket_08": 0.09927992639981235,
+            "bucket_09": 0.098251873089497
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "total_jobs": 12,
+    "finished_jobs": 12,
+    "complete_valid": 12,
+    "failed_or_incomplete": 0,
+    "pending_jobs": 0,
+    "status_counts": {
+      "completed_validated": 12
+    },
+    "all_valid": true
+  }
+}
